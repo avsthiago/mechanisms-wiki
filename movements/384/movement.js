@@ -12,7 +12,7 @@ M507.define({
   controls: [{ id: "pitch", label: "Thread on the rod", value: "3", options: [["3", "Fine"], ["6", "Coarse"]] }],
   speed: { min: 5, max: 60, value: 10, label: "Turning speed", unit: "rpm" },
   readouts: [{ id: "n", label: "Turns" }, { id: "r", label: "From pin" }, { id: "g", label: "Line gap" }],
-  views: { "3d": [240, 115, 320], front: [115, 70, 350], top: [115, 720, 1] },
+  views: { "3d": [240, 115, 320], front: [115, 22, 420], top: [115, 720, 1] },
   viewLabels: { top: "Paper" },
   target: [115, 25, 0],
   distance: [200, 1600],

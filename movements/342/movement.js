@@ -2,9 +2,9 @@ M507.define({
   number: 342,
   title: "Atmospheric beam engine",
   lede: "An old pumping engine that works by making a vacuum. Steam fills the cylinder, then a spray of cold water turns it back into water and leaves almost nothing behind. The air outside pushes the piston down, and the beam lifts the heavy pump rod at the other end.",
-  alt: "A long timber beam rocks on a pivot on top of a wall. Each end has a curved iron head, an arc centred on the pivot. A chain hangs from the left head to a piston in an open-topped cylinder. A chain hangs from the right head to a heavy pump rod going down into a pump.",
+  alt: "A long timber beam rocks on a pivot on top of a wall. At the left end a curved, slotted iron head hangs below the beam, held by two crossed stays from a post over the pivot. The right end has a plainer curved head. A chain hangs from the left head to a piston in an open-topped cylinder. A chain hangs from the right head to a heavy pump rod going down into a pump.",
   parts: [
-    { key: "beam", color: "#5E7387", name: "Beam and arch heads", note: "A long beam that rocks on a pivot on the wall. The curved heads at its ends are parts of one circle round the pivot." },
+    { key: "beam", color: "#5E7387", name: "Beam and arch heads", note: "A long beam that rocks on a pivot on the wall. The curved edges of the heads at its ends are parts of one circle round the pivot. Two crossed stays and a post over the pivot hold the left head stiff." },
     { key: "chains", color: "#D9B13B", name: "Chains", note: "Each chain is fixed to the top of an arch head and lies along its curve. Watch the red link roll on and off the curve." },
     { key: "piston", color: "#C8873A", name: "Piston", note: "Slides in the cylinder, which is open at the top. The air above presses down on it all the time." },
     { key: "pump", color: "#8E7AA8", name: "Pump rod and weight", note: "A heavy rod that works the pump down in the mine. Its weight pulls the piston back up." },
@@ -14,14 +14,14 @@ M507.define({
   speed: { min: 4, max: 15, value: 10, label: "Speed", unit: " strokes/min" },
   readouts: [{ id: "ph", label: "Stage" }, { id: "p", label: "Under piston" }, { id: "n", label: "Strokes" }],
   closed: { label: "Cylinders" },
-  views: { "3d": [440, 190, 1100], front: [0, 0, 1100], side: [1100, 0, 0] },
+  views: { "3d": [440, 190, 1100], front: [0, 0, 880], side: [1100, 0, 0] },
   target: [0, 0, 0],
   how: [
     "First, steam at about the same pressure as the air is let in under the piston. Now the air pushes on the piston from above and the steam pushes from below, so they cancel. The heavy pump rod sinks and pulls the piston up.",
     "Then a spray of cold water is shot into the cylinder. The steam turns back into a few drops of water and almost nothing is left under the piston. The air above is still pressing down, so it pushes the piston down hard. The beam rocks and lifts the heavy pump rod, and the pump lifts water out of the mine.",
     "The curved heads keep both chains hanging straight down, so the rods go straight up and down. Watch the reading under the piston. Then turn the cold water spray off and see what happens. Choose Closed to see the cylinder and the pump as they look from outside."
   ],
-  note: "This model is rebuilt from Brown's drawing. Brown shows only the cylinder end of the beam. The other end, the wall and its bearings, the pump, the weight, the pipes, the floor and all the sizes were made up, and so were the forces that set the pace. The steam valve and the water drain are left out. The cylinder is drawn see-through so the piston and the steam show.",
+  note: "This model is rebuilt from Brown's drawing. Brown shows only the cylinder end of the beam, with its slotted head, post and stays. The other end, the wall and its bearings, the pump, the weight, the pipes, the floor and all the sizes were made up, and so were the forces that set the pace. The steam valve and the water drain are left out. The cylinder is drawn see-through so the piston and the steam show.",
 
   K: { YP: 110, RA: 160, BM: .3, LC: 232, LINK: 8, XC: -160, YB: -186 },
 
@@ -46,8 +46,32 @@ M507.define({
     var mb = c.mat("beam");
     o.beam = new T.Group(); o.beam.position.set(0, K.YP, 0); scene.add(o.beam);
     P.at(P.box(282, 24, 20, mb), 0, 0, 0, o.beam);
-    [-1, 1].forEach(function (s) {
-      var a0 = s < 0 ? Math.PI : 0, A = Math.PI / 6, sh = new T.Shape();
+    var md = c.mat("beam", "dark");
+    // cylinder end, as Brown draws it: a curved head hanging under the beam end. Its outer edge is an arc round the pivot,
+    // from 30 degrees above the beam to 40 below, so the chain always hangs straight; its inner edges curve back into the beam.
+    var hs = new T.Shape(), j, th, R1 = RA - 2.5, A1 = 30 * Math.PI / 180, A2 = 40 * Math.PI / 180;
+    for (j = 0; j <= 28; j++) { th = Math.PI - A1 + (A1 + A2) * j / 28; if (j) hs.lineTo(R1 * Math.cos(th), R1 * Math.sin(th)); else hs.moveTo(R1 * Math.cos(th), R1 * Math.sin(th)); }
+    [[-108, -108], [-112, -75], [-110, -45], [-95, -20], [-80, -12], [-95, 12], [-110, 30], [-117, 55], [-120, 79]].forEach(function (q) { hs.lineTo(q[0], q[1]); });
+    hs.closePath();
+    var hg = new T.ExtrudeGeometry(hs, { depth: 16, bevelEnabled: false }); hg.translate(0, 0, -8);
+    o.beam.add(P.mesh(hg, mb));                                                    // head z -8..8, inside the timber where they meet
+    var sl = new T.Shape(), r1 = R1 - 15, r2 = R1 - 9;                             // the slot down the head, drawn on its front face
+    sl.absarc(0, 0, r2, Math.PI - 22 * Math.PI / 180, Math.PI + 34 * Math.PI / 180, false); sl.absarc(0, 0, r1, Math.PI + 34 * Math.PI / 180, Math.PI - 22 * Math.PI / 180, true);
+    var sg = new T.ExtrudeGeometry(sl, { depth: .8, bevelEnabled: false, curveSegments: 24 }); sg.translate(0, 0, 8.4);
+    o.beam.add(P.mesh(sg, md));                                                    // z 8.4..9.2, off the face
+    [-14, 6, 26].forEach(function (d) { th = Math.PI + d * Math.PI / 180; P.at(P.cylZ(3, .8, md), (R1 - 26) * Math.cos(th), (R1 - 26) * Math.sin(th), 8.8, o.beam); });   // bolts z 8.4..9.2
+    // king post over the pivot (x -8..8, y 12..92) and two crossed stays from the head
+    P.at(P.box(16, 80, 16, mb), 0, 52, 0, o.beam);
+    function stay(x0, y0, x1, y1, z) {
+      var r = P.rod(2.5, mb); r.span(x0, y0, z, x1, y1, z); o.beam.add(r);
+      P.at(P.cylZ(3.5, z - 7.5, md), x0, y0, (z + 7.5) / 2, o.beam); P.at(P.cylZ(3.5, z - 7.5, md), x1, y1, (z + 7.5) / 2, o.beam);   // pins from the face (z 7.5) out to the stay
+    }
+    stay(-121, 64, -30, 9, 12);                                                    // head top to the beam top, z 12
+    stay(-100, -24, 0, 86, 19);                                                    // head foot to the post top, z 19, in front of the other
+    P.at(P.cylZ(4, 20, md), RA * Math.cos(Math.PI - A1), RA * Math.sin(Math.PI - A1), 0, o.beam);   // chain pin z -10..10, at the head's top
+    // pump end (not in Brown's drawing): a plain arch head
+    (function (s) {
+      var a0 = 0, A = Math.PI / 6, sh = new T.Shape();
       sh.absarc(0, 0, RA - 2.5, a0 - A, a0 + A, false); sh.absarc(0, 0, RA - 20, a0 + A, a0 - A, true);
       var g = new T.ExtrudeGeometry(sh, { depth: 16, bevelEnabled: false, curveSegments: 32 }); g.translate(0, 0, -8);
       o.beam.add(P.mesh(g, mb));
@@ -56,9 +80,8 @@ M507.define({
       var gg = new T.ExtrudeGeometry(gs, { depth: 12, bevelEnabled: false }); gg.translate(0, 0, -6);
       o.beam.add(P.mesh(gg, mb));
       var st = P.rod(3, mb); st.span(s * 128, 70, 0, s * 40, 12, 0); o.beam.add(st);   // stay from the top of the head to the beam top
-      var aa = a0 + s * A;                                     // the chain is fixed at the top end of each head
-      P.at(P.cylZ(4, 20, c.mat("beam", "dark")), RA * Math.cos(aa), RA * Math.sin(aa), 0, o.beam);   // pin z -10..10
-    });
+      P.at(P.cylZ(4, 20, md), RA * Math.cos(A), RA * Math.sin(A), 0, o.beam);   // chain pin z -10..10
+    })(1);
     P.at(P.cylZ(6, 52, mb), 0, 0, 0, o.beam);                 // pivot shaft z -26..26, ends at the bearings' outer faces
     // chains: links 8 long, 10 across (z -5..5), 3 thick, centred on radius RA, so 1 clear of the head's face
     function chain() { var ch = P.linkChain({ count: K.LC / K.LINK, length: K.LINK - .4, height: 10, thick: 3, material: c.mat("chains"), alt: c.mat("chains", "dark"), mark: c.mat("chains", "mark"), markAt: 9 }); scene.add(ch); return ch; }

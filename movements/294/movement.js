@@ -147,7 +147,7 @@
     ],
     note: "This model is rebuilt from Brown's drawing and description. Brown draws only the cylinder here. The escape wheel, the balance wheel, the balance spring and its post, the plate and all the sizes were made up. The bridge that holds the top of the balance in a real watch is left out, and so is the spring that drives the wheel. The escape wheel, balance wheel and balance spring are drawn faint so the cylinder shows clearly. Pick one to see it solid. The rubbing that keeps the swing steady is a simple guess.",
     lying: true,
-    views: { "3d": [70, 75, 165], front: [-3, 60, 640], side: [640, 60, 0] },
+    views: { "3d": [70, 75, 165], front: [-3, 34, 200], side: [640, 60, 0] },
     target: [-3, 60, 0], distance: [60, 1800],
     opacity: function (key, S) { return (key === "cyl" || S.iso === key) ? 1 : .12; }   // the cylinder reads first, as in the drawing; pick a part to see it solid
   }));
