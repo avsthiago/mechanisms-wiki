@@ -46,6 +46,15 @@ def para(t):
     if isinstance(t, str): return esc(t)
     return "".join(esc(x) if isinstance(x, str) else f'<a href="{esc(x["href"])}">{esc(x["text"])}</a>' for x in t)
 
+def quote(text, n, titles, skip):
+    """Brown's text, with the numbers of other figures he names linked to them. Same rule as brownQuote() in engine.js."""
+    out, last = [], 0
+    for x in ([] if n in skip else re.finditer(r"\b(\d{1,3})\b(?! years)", text)):
+        k = int(x.group(1))
+        if k == n or k not in titles: continue
+        out += [esc(text[last:x.start()]), f'<a href="/brown/{k}" title="{esc(titles[k])}">{x.group(1)}</a>']; last = x.end()
+    return "".join(out) + esc(text[last:])
+
 def plain(t): return t if isinstance(t, str) else "".join(x if isinstance(x, str) else x["text"] for x in t)
 
 def head(title, desc, path, image, ld):
@@ -116,6 +125,7 @@ def main():
         '<h1>About</h1>\n' + "\n".join(f"<p>{para(t)}</p>" for t in about) + '\n<p><a href="/">All movements</a></p>'))
     (root / "brown").mkdir(exist_ok=True)
     keep = set()
+    titles, skip = {m["n"]: m.get("title", "") for m in mov}, set(site.get("noRefs") or [])
     for i, m in enumerate(built):
         n, df = m["n"], defs[str(m["n"])]
         title, desc, path, img = df["title"] + ": how it works in 3D | mechanisms.wiki", lead(df.get("lede")), f"/brown/{n}", og_image(n)
@@ -130,7 +140,7 @@ def main():
         if (root / f"ref/{n:03d}.png").exists():
             b.append(f'<img src="/ref/{n:03d}.png" alt="Brown\'s engraving of No. {n}, {esc(df["title"])}" loading="lazy">')
         if df.get("how"): b += ["<h2>How it works</h2>"] + [f"<p>{esc(t)}</p>" for t in df["how"]]
-        if m.get("text"): b += ["<h2>In Brown's words</h2>", f"<blockquote>{esc(m['text'])}</blockquote>"]
+        if m.get("text"): b += ["<h2>In Brown's words</h2>", f"<blockquote>{quote(m['text'], n, titles, skip)}</blockquote>"]
         if df.get("note"): b.append(f"<p>{esc(df['note'])}</p>")
         b.append(f'<p><a href="/brown/{prev["n"]}">Previous: {esc(defs[str(prev["n"])]["title"])}</a> · <a href="/brown/{nxt["n"]}">Next: {esc(defs[str(nxt["n"])]["title"])}</a></p>')
         f = root / f"brown/{n}.html"; keep.add(f.name)

@@ -1,5 +1,8 @@
 /* Site-wide settings. about: paragraphs for the About page; a paragraph may be a list of text and {text, href} links. menu: links in the top-right menu; leave href empty until the link exists. */
 window.SITE = {
+  /* Numbers in Brown's text that name another figure ("A modification of 64") are shown as links to it. In these texts the numbers are
+     counts, valves or teeth instead, so none are linked. A movement's own number and a number followed by "years" are never linked. */
+  noRefs: [15, 19, 20, 21, 22, 264, 452, 466, 468, 507],
   menu: [
     { label: "About", href: "/about" },
     { label: "GitHub", href: "https://github.com/avsthiago/mechanisms-wiki" }
