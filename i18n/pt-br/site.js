@@ -5,7 +5,7 @@
 window.I18N = {
   lang: "pt-br", html: "pt-BR", decimal: ",",
   ui: {
-    menu: "Menu", notSet: "Link ainda não definido", "menu.About": "Sobre", "menu.GitHub": "GitHub",
+    menu: "Menu", notSet: "Link ainda não definido", "menu.About": "Sobre", "menu.Feedback": "Sugestões", "menu.GitHub": "GitHub",
     light: "Tema claro", dark: "Tema escuro", homeAll: "Início: todos os mecanismos", brandHome: "mechanisms.wiki, início", siteNav: "Site",
     prev: "Anterior", next: "Próximo", no: "Nº ", noneYet: "Nenhum ainda",
     randomShow: "Mostrar um mecanismo ao acaso", random: "Mecanismo ao acaso",
@@ -32,6 +32,7 @@ window.I18N = {
     brownWords: "Nas palavras de Brown", brownWordsTr: "Nas palavras de Brown (tradução)", original: "Texto original de Brown, em inglês",
     fig: "Figura {n} de Brown", figAlt: "Gravura de Brown para o Nº {n}, {title}", figShow: "Mostrar a {lab} em tamanho grande",
     figClose: ". Toque em qualquer lugar ou aperte Esc para fechar.",
+    reportQ: "Algo errado com este modelo? ", report: "Avise aqui",
     engShow: "Mostrar o desenho de Brown", engHide: "Mostrar o modelo 3D",
     no3d: "A biblioteca 3D não carregou. Recarregue a página para tentar de novo."
   },

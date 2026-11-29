@@ -91,6 +91,7 @@ svg{display:block}
 .sheet blockquote{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--rule);color:var(--soft);max-width:60ch}
 /* a translated quote: Brown's English folds out underneath */
 .sheet .orig{margin:-6px 0 14px;max-width:60ch}
+.sheet .report{margin:18px 0 6px;font-size:.92em;color:var(--soft)}   /* the link to report a problem, under the note */
 .sheet .orig summary{cursor:pointer;color:var(--soft);font-size:.92em}
 .sheet .orig blockquote{margin-top:8px}
 .note{font-size:14px;color:var(--soft);line-height:1.5;margin-top:22px !important}
