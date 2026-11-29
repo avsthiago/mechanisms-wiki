@@ -34,3 +34,15 @@ body:
     id: expected
     attributes:
       label: What you expected
+  - type: input
+    id: address
+    attributes:
+      label: Page address
+      description: Filled in when you use the link on the movement's page.
+      placeholder: "https://mechanisms.wiki/brown/417"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "Safari 18 on iPhone, Chrome 131 on Windows..."
+

@@ -551,7 +551,16 @@
       h("p", { "class": "lede", text: def.lede || "" }),
       h("h2", { text: T("how", "How it works") })].concat((def.how || []).map(function (t) { return h("p", { text: t }); }), [
       e0.text ? h("h2", { text: def._text ? T("brownWordsTr", "In Brown's words") : T("brownWords", "In Brown's words") }) : null, figure(), quote,
-      def.note ? h("p", { "class": "note", text: def.note }) : null]).forEach(function (k) { if (k) read.appendChild(k); });
+      def.note ? h("p", { "class": "note", text: def.note }) : null, reportLink()]).forEach(function (k) { if (k) read.appendChild(k); });
+    // a way to tell the owner something is wrong: a GitHub issue with the movement's number, address and browser filled in
+    function reportLink() {
+      var base = (window.SITE || {}).issues; if (!base) return null;
+      var ua = navigator.userAgent, br = (/(Edg|Firefox|Chrome|Safari)\/[\d.]+/.exec(ua) || [ua.slice(0, 60)])[0] + (/Mobi/.test(ua) ? ", mobile" : "");
+      var q = { template: "movement-problem.yml", title: "No. " + def.number + ": " + def.title, number: String(def.number),
+        address: location.origin + location.pathname + (LANG ? " (" + LANGS[LANG].name + ")" : ""), browser: br };
+      var href = base + "?" + Object.keys(q).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&");
+      return h("p", { "class": "report" }, [T("reportQ", "Something wrong with this model? "), h("a", { href: href, target: "_blank", rel: "noopener", text: T("report", "Report it") }), "."]);
+    }
     app().appendChild(h("nav", { "class": "bar", "aria-label": T("movementsNav", "Movements") }, [goLink(def.number, -1), randBtn(def.number), goLink(def.number, 1)]));
     if (drawingOn) drawing.parentNode.classList.add("show-drawing");   // the drawing was chosen before the page was put together
 

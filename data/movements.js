@@ -2,9 +2,13 @@
 window.SITE = {
   /* Numbers in Brown's text that name another figure ("A modification of 64") are shown as links to it. In these texts the numbers are
      counts, valves or teeth instead, so none are linked. A movement's own number and a number followed by "years" are never linked. */
+  /* Where "Report it" on a movement page sends the reader: a new GitHub issue from .github/ISSUE_TEMPLATE/movement-problem.yml,
+     with the movement number, page address and browser filled in. */
+  issues: "https://github.com/avsthiago/mechanisms-wiki/issues/new",
   noRefs: [15, 19, 20, 21, 22, 264, 452, 466, 468, 507],
   menu: [
     { label: "About", href: "/about" },
+    { label: "Feedback", href: "https://github.com/avsthiago/mechanisms-wiki/issues/new/choose" },
     { label: "GitHub", href: "https://github.com/avsthiago/mechanisms-wiki" }
   ],
   /* Families for the buttons on the contents page, in display order: [id, full name, short button label]. The full name is searched and shown on hover. A family shows once a movement uses it. */
