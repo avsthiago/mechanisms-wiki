@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var M = window.M507 = {}, defs = {}, pending = 0, current = null;
+  var drawingPref = false;   // Brown's drawing shown in place of the model: kept when moving to another movement, until a view button or Reset
   var THUMB = /[?&]thumb\b/.test(location.search);      // scripts/thumbs.py: draw the model on a see-through background
   var popped = false, homeKey = "", homeY = { key: null, y: 0 };   // so Back returns to the same place in the contents
   window.addEventListener("popstate", function () { popped = true; route(); });
@@ -85,7 +86,7 @@
     return h("blockquote", {}, kids);
   }
   function icon(path, size) { var sp = document.createElement("span"); sp.setAttribute("aria-hidden", "true"); sp.innerHTML = '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; return sp; }
-  var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>' };
+  var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', picture: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 15.5-4.500-4.500L7 19.500"/>' };
   // Light or dark, chosen in the menu and remembered on this device. Light is the default.
   function look() { return document.documentElement.getAttribute("data-look") === "dark" ? "dark" : "light"; }
   function setLook(v) {
@@ -516,11 +517,28 @@
       if (tabParts._sum.textContent !== pt) tabParts._sum.textContent = pt;
     }
     summary();
+    // Brown's engraving in place of the model: the button beside the view buttons (under them on a phone) flips between the two,
+    // so the drawing and the model can be compared in the same spot. A view button brings the model back. Left out when there is no engraving.
+    var drawingOn = false, drawing = h("div", { "class": "drawing", hidden: "" }, [h("img", { src: figSrc(), alt: figAlt(), decoding: "async" })]);
+    var engBtn = h("button", { "class": "eng-btn", id: "engraving", type: "button", "aria-pressed": "false" }, [icon(IC.picture, 20)]);
+    function showDrawing(on) {
+      drawingOn = drawingPref = on; drawing.hidden = !on; engBtn.setAttribute("aria-pressed", String(on));
+      var t = on ? T("engHide", "Show the 3D model") : T("engShow", "Show Brown's drawing"); engBtn.setAttribute("aria-label", t); engBtn.title = t;
+      if (drawing.parentNode) drawing.parentNode.classList.toggle("show-drawing", on);
+    }
+    engBtn.addEventListener("click", function () { showDrawing(!drawingOn); });
+    var keepDrawing = drawingPref; showDrawing(false);
+    (function () {
+      var probe = new Image();
+      probe.onload = function () { if (keepDrawing && engBtn.parentNode) { drawingOn = false; showDrawing(true); } };   // came here from a movement shown as a drawing
+      probe.onerror = function () { if (engBtn.parentNode) engBtn.parentNode.removeChild(engBtn); drawingPref = keepDrawing; };   // no engraving: show the model, but keep the choice for the next one
+      probe.src = figSrc();
+    })();
     app().appendChild(topStrip(def.number, def.title));
     app().appendChild(h("main", { "class": "mv" }, [
-      h("section", { "class": "stage", "aria-label": T("model3d", "3D model") }, [h("div", { "class": "canvas" }, [view,
+      h("section", { "class": "stage", "aria-label": T("model3d", "3D model") }, [h("div", { "class": "canvas" }, [view, drawing,
         def.readouts ? h("dl", { "class": "hud" }, def.readouts.map(function (r) { return h("div", {}, [h("dt", { text: r.label }), h("dd", { id: "r-" + r.id, text: "–" })]); })) : null,
-        h("div", { "class": "views", role: "group", "aria-label": T("camera", "Camera view") }, vbtns), resetBtn, play])]),
+        h("div", { "class": "camtools" }, [h("div", { "class": "views", role: "group", "aria-label": T("camera", "Camera view") }, vbtns), engBtn]), resetBtn, play])]),
       h("section", { "class": "sheet" }, [read, drawer])]));
     // Brown's words: in a translation, the translated text, with his English one tap away
     var quote = !e0.text ? null : !def._text ? brownQuote(e0.text, e0.n) : h("div", { "class": "quote-tr" }, [brownQuote(def._text, e0.n),
@@ -533,20 +551,23 @@
     app().appendChild(h("nav", { "class": "bar", "aria-label": T("movementsNav", "Movements") }, [goLink(def.number, -1), randBtn(def.number), goLink(def.number, 1)]));
 
     // Brown's engraving, shown with his words; a tap opens it full size in a dialog (Escape or a tap closes it).
+    function figSrc() { return "/ref/" + ("00" + def.number).slice(-3) + ".png"; }
+    function figLab() { return T("fig", "Brown's figure {n}", { n: def.number }); }
+    function figAlt() { return T("figAlt", "Brown's engraving for No. {n}, {title}", { n: def.number, title: def.title }); }
+    /** The engraving full size in a dialog; a tap or Escape closes it and focus goes back to the button that opened it. */
+    function openFig(back) {
+      var lab = figLab(), dlg = h("dialog", { "class": "fig-dlg", "aria-label": lab }, [h("img", { src: figSrc(), alt: figAlt() }), h("p", { text: lab + T("figClose", ". Tap anywhere or press Escape to close.") })]);
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("close", function () { if (dlg.parentNode) dlg.parentNode.removeChild(dlg); if (back) back.focus(); });
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    }
     function figure() {
-      var src = "/ref/" + ("00" + def.number).slice(-3) + ".png", lab = T("fig", "Brown's figure {n}", { n: def.number });
-      var img = h("img", { src: src, alt: T("figAlt", "Brown's engraving for No. {n}, {title}", { n: def.number, title: def.title }), loading: "lazy" });
+      var lab = figLab(), img = h("img", { src: figSrc(), alt: figAlt(), loading: "lazy" });
       var btn = h("button", { type: "button", "class": "fig-open", "aria-label": T("figShow", "Show {lab} full size", { lab: lab }) }, [img]);
       var fig = h("figure", { "class": "fig" }, [btn, h("figcaption", { text: lab })]);
       img.addEventListener("error", function () { if (fig.parentNode) fig.parentNode.removeChild(fig); });
-      btn.addEventListener("click", function () {
-        var big = h("img", { src: src, alt: img.alt });
-        var dlg = h("dialog", { "class": "fig-dlg", "aria-label": lab }, [big, h("p", { text: lab + T("figClose", ". Tap anywhere or press Escape to close.") })]);
-        document.body.appendChild(dlg);
-        dlg.addEventListener("click", function () { dlg.close(); });
-        dlg.addEventListener("close", function () { if (dlg.parentNode) dlg.parentNode.removeChild(dlg); btn.focus(); });
-        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-      });
+      btn.addEventListener("click", function () { openFig(btn); });
       return fig;
     }
 
@@ -634,7 +655,8 @@
     cam.position.fromArray(def.views[VN[0]]); ctl.update();
     var fly = null;
     function pressView(name) { VN.forEach(function (n, i) { vbtns[i].setAttribute("aria-pressed", String(n === name)); }); }
-    VN.forEach(function (n, i) { vbtns[i].addEventListener("click", function () { fly = (function () {   // swing round the target on a sphere instead of cutting straight through the model
+    VN.forEach(function (n, i) { vbtns[i].addEventListener("click", function () { if (drawingOn) showDrawing(false); });   // a view button brings the model back
+    vbtns[i].addEventListener("click", function () { fly = (function () {   // swing round the target on a sphere instead of cutting straight through the model
       var T = ctl.target, a = new THREE.Spherical().setFromVector3(cam.position.clone().sub(T)), b = new THREE.Spherical().setFromVector3(new THREE.Vector3().fromArray(def.views[n]).sub(T));
       var dth = b.theta - a.theta; while (dth > Math.PI) dth -= 2 * Math.PI; while (dth < -Math.PI) dth += 2 * Math.PI;
       return { a: a, b: b, dth: dth, t: 0 };
@@ -642,7 +664,7 @@
     ctl.addEventListener("start", function () { fly = null; pressView(null); camMoved = true; });
     VN.forEach(function (n, i) { if (i) vbtns[i].addEventListener("click", function () { camMoved = true; }); });
     function isDirty() {
-      if (S.iso || camMoved || !S.playing || (def.speed !== false && S.rpm !== rpm0)) return true;
+      if (S.iso || camMoved || drawingOn || !S.playing || (def.speed !== false && S.rpm !== rpm0)) return true;
       return (def.controls || []).some(function (c) { return !(c.pauseOnInput && S.playing) && S.controls[c.id] !== c.value; });   // a slider the motion itself sweeps is not a change
     }
     resetBtn.addEventListener("click", function () {
@@ -705,7 +727,7 @@
         sp.makeSafe(); cam.position.setFromSpherical(sp).add(ctl.target);
         if (fly.t >= 1) fly = null;
       }
-      oneSided(); ctl.update(); renderer.render(scene, cam);
+      oneSided(); ctl.update(); if (!drawingOn) renderer.render(scene, cam);   // hidden under the engraving: keep moving, skip drawing
       raf = requestAnimationFrame(tick);
     }
     raf = requestAnimationFrame(tick);

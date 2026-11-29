@@ -32,6 +32,7 @@ window.I18N = {
     brownWords: "Nas palavras de Brown", brownWordsTr: "Nas palavras de Brown (tradução)", original: "Texto original de Brown, em inglês",
     fig: "Figura {n} de Brown", figAlt: "Gravura de Brown para o Nº {n}, {title}", figShow: "Mostrar a {lab} em tamanho grande",
     figClose: ". Toque em qualquer lugar ou aperte Esc para fechar.",
+    engShow: "Mostrar o desenho de Brown", engHide: "Mostrar o modelo 3D",
     no3d: "A biblioteca 3D não carregou. Recarregue a página para tentar de novo."
   },
   about: [

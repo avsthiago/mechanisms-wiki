@@ -65,10 +65,19 @@ svg{display:block}
 .hud dt{color:var(--soft)}
 .hud dd{margin:0;font-weight:700}
 @media (max-width:939px){.hud{display:none}}   /* on a phone the model area is small, so the readouts are left out to keep it clear */
-.views{position:absolute;right:12px;top:10px;display:flex;border-radius:999px;padding:3px;gap:2px;background:var(--plate);border:1px solid var(--rule)}
+.camtools{position:absolute;right:12px;top:10px;display:flex;align-items:center;gap:6px}   /* the view buttons and Brown's drawing */
+.views{display:flex;border-radius:999px;padding:3px;gap:2px;background:var(--plate);border:1px solid var(--rule)}
+.eng-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--plate);border:1px solid var(--rule);color:var(--ink)}
+.eng-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* Brown's engraving shown where the model is, on its paper colour in both themes; the buttons stay on top */
+.drawing{position:absolute;inset:0;box-sizing:border-box;padding:60px 16px 16px;background:#fbfaf6}
+.drawing[hidden]{display:none}
+.drawing img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}   /* fills the padded box and scales down to fit it at any size */
+.show-drawing .hud{display:none}
+@media (max-width:600px){.drawing{padding:16px 64px 16px 16px}}
 .views button{font-size:13px;padding:5px 8px;border-radius:999px;min-height:32px;display:flex;align-items:center;justify-content:center;line-height:0}
 .views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-@media (max-width:600px){.views{flex-direction:column;top:50%;transform:translateY(-50%);right:8px}}
+@media (max-width:600px){.camtools{flex-direction:column;top:50%;transform:translateY(-50%);right:8px}.views{flex-direction:column}}
 
 /* reading: number, name, short description, then the explanation */
 .sheet{padding:22px 16px calc(var(--bar) + var(--drawer) + 36px);max-width:640px}
@@ -137,7 +146,7 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--ink)}
   .mv{display:grid;grid-template-columns:minmax(0,1fr) var(--side);align-items:start}
   .stage{height:calc(100vh - var(--top) - var(--bar));border-bottom:0;border-right:1px solid var(--rule)}
   .hud{left:24px;top:18px;font-size:14px}
-  .views{right:16px;top:14px}
+  .camtools{right:16px;top:14px}
   #play{right:16px;bottom:16px}
   #reset{right:70px;bottom:16px}
 
