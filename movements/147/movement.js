@@ -30,7 +30,7 @@ M507.define({
     var o = this.o = { ths: 0, phi: 0, pd: 0, ws: 0 };
     // spindle with plate and inclines (turns with the engine)
     o.shaft = new T.Group(); scene.add(o.shaft);
-    P.at(P.cylY(14, 95, c.mat("drive")), 0, -17.5, 0, o.shaft);                          // spindle y -65..30, starts on the base top (y -65), ends inside the sleeve
+    P.at(P.cylY(14, 260, c.mat("drive")), 0, -100, 0, o.shaft);                          // spindle y -230..30, up from the engine through the holes in the floor plate and base, ends inside the sleeve
     P.at(P.cylY(155, 12, c.mat("drive")), 0, -26, 0, o.shaft);                            // plate y -32..-20
     P.at(P.box(2, 17, 5, c.mat("drive", "dark")), 15, -48.5, 0, o.shaft);                 // stripe on the spindle, x 14..16, y -57..-40
     P.at(P.box(6, 1, 80, c.mat("drive", "dark")), 0, -19, -70, o.shaft);                  // stripe on the plate, y -19.5..-18.5, lifted 0.5
@@ -74,9 +74,12 @@ M507.define({
     P.at(P.cylY(3.5, 110, c.mat("out")), 0, -55, 0, o.rod);                               // rod hangs from the lever, y -110..0
     P.at(P.sphere(7, c.mat("out")), 0, -110, 0, o.rod);
     // fixed parts
-    P.at(P.cylY(20, 115, c.mat("drive")), 0, -172.5, 0, scene);                           // drive stem y -230..-115, ends on the floor plate
-    P.at(P.box(460, 10, 120, c.fixed), 70, -110, 0, scene);                               // floor plate x -160..300, y -115..-105, z -60..60
-    P.at(P.box(300, 40, 120, c.fixed), 0, -85, 0, scene);                                 // base x -150..150, y -105..-65, z -60..60, on the plate
+    // floor plate x -160..300, y -115..-105, and base x -150..150, y -105..-65, both z -60..60, with a round hole (r 16) the spindle (r 14) runs through
+    var hole = []; for (k = 0; k < 24; k++) hole.push([16 * Math.cos(k * Math.PI / 12), 16 * Math.sin(k * Math.PI / 12)]);
+    [[-160, 300, -115, 10], [-150, 150, -105, 40]].forEach(function (b) {
+      var pl = P.outlinePlate({ points: [[b[0], -60], [b[1], -60], [b[1], 60], [b[0], 60]], holes: [hole], depth: b[3], z0: b[2], material: c.fixed });
+      pl.rotation.x = -Math.PI / 2; scene.add(pl);                                         // local z b[2]..b[2]+depth becomes y; local y becomes -z
+    });
     P.at(P.box(24, 371, 8, c.fixed), 285, 80.5, -12, scene);                              // post x 273..297, y -105..266, z -16..-8, on the plate; outside the fans (radius 270)
     this.place(0);
   },

@@ -77,7 +77,7 @@ M507.define({
     var o = this.o, G = this.G, TP = 2 * Math.PI, A = +S.controls.stroke;
     if (A !== o.A) this.makeDrum(c, A);
     o.th += S.w * dt;
-    var phi = Math.PI / 2 - o.th;                       // the angle round the drum that is at the top, under the pin
+    var phi = -o.th;                                    // the angle round the drum that is at the top, under the pin (groovedDrum: phi 0 is +Y; turning by th brings -th to the top)
     var x = this.pathX(phi, A), h = .002;
     o.drum.rotation.x = o.th;
     o.fol.position.x = x;

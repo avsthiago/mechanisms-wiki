@@ -6,19 +6,18 @@ M507.define({
   parts: [
     { key: "drive", color: "#5E7387", name: "Shaft and pinions", note: "One shaft carries two small gears, called pinions. One pinion touches each toothed arm, so one turn of the shaft moves both." },
     { key: "driven", color: "#C8873A", name: "Jaw with outside teeth", note: "The left jaw. Its arm has teeth on the outer edge, and the upper pinion pushes them. Watch the red tip." },
-    { key: "out", color: "#4FA58A", name: "Jaw with inside teeth", note: "The right jaw. Its arm is a curved rim with teeth on the inner edge, and the lower pinion pushes them." },
-    { key: "crank", color: "#D9B13B", name: "Handle", note: "Turns the shaft. In a real machine a hand lever or an engine would do this." }
+    { key: "out", color: "#4FA58A", name: "Jaw with inside teeth", note: "The right jaw. Its arm is a curved rim with teeth on the inner edge, and the lower pinion pushes them." }
   ],
   controls: [{ id: "work", label: "Between the jaws", value: "none", options: [["none", "Nothing"], ["rod", "Thin rod"], ["bar", "Thick bar"]] }],
   readouts: [{ id: "turns", label: "Shaft" }, { id: "gap", label: "Jaw gap" }],
   views: { "3d": [380, 130, 740], front: [0, -20, 760], side: [760, -20, 0] },
   target: [0, -30, 0],
   how: [
-    "Turn the handle and the shaft turns both pinions. The upper pinion pushes the arm with outside teeth one way. The lower pinion pushes the rim with inside teeth the other way. So the two jaws swing towards each other.",
-    "The pinions are small and the arms are big, so the shaft turns about four times for each turn of a jaw. Each jaw moves slowly but pushes with about four times the force of the handle. That is why the jaws grip so hard.",
-    "Try Nothing, then Thin rod, then Thick bar. The jaws stop when they touch it, and the handle stops with them. Watch the gap and the shaft turns."
+    "The shaft turns both pinions. The upper pinion pushes the arm with outside teeth one way. The lower pinion pushes the rim with inside teeth the other way. So the two jaws swing towards each other.",
+    "The pinions are small and the arms are big, so the shaft turns about four times for each turn of a jaw. Each jaw moves slowly but pushes with about four times the force that turns the shaft. That is why the jaws grip so hard.",
+    "Try Nothing, then Thin rod, then Thick bar. The jaws stop when they touch it, and the shaft stops with them. Watch the gap and the shaft turns."
   ],
-  note: "This model is rebuilt from Brown's drawing. Brown shows the two jaws, the two toothed arms and the shaft. The pin, the plate, the handle, the sizes and the number of teeth were made up. The two arms sit one behind the other so they do not touch. The shaft swings back and forth, because the arms only have a short run of teeth. The rod and the bar were added to show the jaws gripping.",
+  note: "This model is rebuilt from Brown's drawing. Brown shows the two jaws, the two toothed arms and the shaft. The pin, the plate, the sizes and the number of teeth were made up. The two arms sit one behind the other so they do not touch. The shaft swings back and forth, because the arms only have a short run of teeth. The rod and the bar were added to show the jaws gripping.",
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, MD = 6, D = 135, RJ = 72, TH = 5, PSI = 130 * Math.PI / 180;
@@ -64,8 +63,6 @@ M507.define({
     o.pp1 = o.p1.pitch; o.pp2 = o.p2.pitch;
     o.hg = new T.Group(); o.hg.position.set(0, -D, 0); scene.add(o.hg);
     P.at(P.cylZ(11, 4, c.mat("drive")), 0, 0, 22, o.hg);                                     // hub z 20..24 on the pinion face
-    P.at(P.box(52, 12, 6, c.mat("crank")), 22, 0, 27, o.hg);                                 // arm x -4..48, z 24..30, on the hub
-    P.at(P.cylZ(5, 24, c.mat("crank")), 44, 0, 42, o.hg);                                    // handle z 30..54, on the arm face
     // work piece held by the jaws
     o.work = {};
     [["rod", 6], ["bar", 16]].forEach(function (w) {

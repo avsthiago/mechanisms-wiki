@@ -2,21 +2,20 @@ M507.define({
   number: 69,
   title: "One-tooth driver",
   lede: "A small wheel with one tooth turns a big toothed wheel one tooth at a time. Between pushes, the round edge of the small wheel sits between two teeth and holds the big wheel still. It is a simple way to make a wheel turn very slowly, in steps.",
-  alt: "A big wheel with many pointed teeth all round, and a small round wheel at its upper right, both on short shafts in an upright plate. The small wheel has a short red tooth between two cut-outs, and a crank.",
+  alt: "A big wheel with many pointed teeth all round, and a small round wheel at its upper right, both on short shafts in an upright plate. The small wheel has a short red tooth between two cut-outs.",
   parts: [
-    { key: "drive", color: "#5E7387", name: "Driving gear", note: "A small round wheel with a single tooth between two cut-outs, turned by the crank. Watch the red tooth push the big wheel." },
-    { key: "driven", color: "#C8873A", name: "Driven gear", note: "A big wheel with pointed teeth all round. The dark stripe shows how far it has turned." },
-    { key: "crank", color: "#D9B13B", name: "Crank", note: "The handle that turns the small wheel. In a real machine an engine would do this." }
+    { key: "drive", color: "#5E7387", name: "Driving gear", note: "A small round wheel with a single tooth between two cut-outs. It turns steadily. Watch the red tooth push the big wheel." },
+    { key: "driven", color: "#C8873A", name: "Driven gear", note: "A big wheel with pointed teeth all round. The dark stripe shows how far it has turned." }
   ],
   readouts: [{ id: "in", label: "Driving gear" }, { id: "out", label: "Driven gear" }],
   views: { "3d": [240, 140, 600], front: [-10, 0, 660], side: [660, 0, 0] },
   target: [-10, -10, 0],
   how: [
-    "Turn the crank and the small wheel goes round steadily. Once each turn, its tooth catches a tooth of the big wheel. It pushes the big wheel on by one tooth, then lets go.",
+    "The small wheel goes round steadily. Once each turn, its tooth catches a tooth of the big wheel. It pushes the big wheel on by one tooth, then lets go.",
     "The rest of the time the round edge of the small wheel rests between two teeth, touching both tips. So the big wheel cannot turn either way. The cut-outs beside the tooth let the tips swing past while the big wheel moves.",
-    "The big wheel moves one tooth for each turn of the crank, so it turns very slowly. Count the turns and the teeth moved. Then slow the speed right down to watch the tooth take over from the round edge."
+    "The big wheel moves one tooth for each turn of the small wheel, so it turns very slowly. Count the turns and the teeth moved. Then slow the speed right down to watch the tooth take over from the round edge."
   ],
-  note: "This model is rebuilt from Brown's drawing. The crank, the plate and the sizes were made up, and the cut-outs were worked out so nothing rubs. Brown draws the tooth sticking well out past the round edge. A tooth that long would push the big wheel more than one tooth, and the round edge would then hit a tip. So here the tooth only just reaches past the edge. It gives the big wheel a small knock as it starts to push.",
+  note: "This model is rebuilt from Brown's drawing. The plate and the sizes were made up, and the cut-outs were worked out so nothing rubs. Brown draws the tooth sticking well out past the round edge. A tooth that long would push the big wheel more than one tooth, and the round edge would then hit a tip. So here the tooth only just reaches past the edge. It gives the big wheel a small knock as it starts to push.",
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, D = 150, R = 120, DEPTH = 14, N = 30, ST = 2 * Math.PI / N, CL = .6, DEG = Math.PI / 180;
@@ -38,14 +37,12 @@ M507.define({
     P.at(P.cylZ(6, 38, c.mat("driven")), 0, 0, -11, o.g2);                // shaft z -30..8
     P.at(P.cylZ(12, 4, c.mat("driven")), 0, 0, 10, o.g2);                 // hub z 8..12
     P.at(P.box(80, 5, 1, c.mat("driven", "dark")), 56, 0, 9, o.g2);        // dark stripe x 16..96, z 8.5..9.5, lifted off the face
-    // small one-tooth wheel: disc z -8..8, shaft z -30..30, hub z 8..12, crank arm z 30..36, handle z 36..60
+    // small one-tooth wheel: disc z -8..8, shaft z -30..30, hub z 8..12
     o.g1 = new T.Group(); o.g1.position.set(AX + D * Math.cos(PHI - Math.PI), AY + D * Math.sin(PHI - Math.PI), 0); scene.add(o.g1);
     o.g1.add(plate(dr.driverShape(), c.mat("drive")));
     P.at(P.cylZ(6, 60, c.mat("drive")), 0, 0, 0, o.g1);                   // shaft z -30..30
     P.at(P.cylZ(10, 4, c.mat("drive")), 0, 0, 10, o.g1);                  // hub z 8..12
     P.at(P.box(18, 5, 1, c.mat("drive", "mark")), 20, 0, 9, o.g1);         // red stripe x 11..29 along the tooth, z 8.5..9.5, lifted off the face
-    P.at(P.box(44, 10, 6, c.mat("crank")), -18, 0, 33, o.g1);             // arm x -40..4, z 30..36, on the shaft end
-    P.at(P.cylZ(5, 24, c.mat("crank")), -34, 0, 48, o.g1);                // handle z 36..60, on the arm face
     // supports
     P.at(P.box(330, 270, 10, c.fixed), -10, -15, -35, scene);             // plate x -175..155, y -150..120, z -40..-30; shafts end at z -30
     P.at(P.box(370, 12, 100, c.fixed), -10, -156, -30, scene);            // base x -195..175, y -162..-150, z -80..20; plate stands on y -150

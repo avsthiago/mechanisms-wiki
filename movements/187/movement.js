@@ -92,7 +92,7 @@ M507.define({
     plate([[K.HG - 22, 24], [310, 205], [330, 190], [380, 185], [430, 192], [470, 215], [540, 222], [580, 213]].map(function (a, i) { return i < 1 ? a : m(a); }), 20);
     P.at(P.box(150, 26, 14, c.mat('handle')), K.HG + K.BW + 75, -8, 0, g);   // lower handle: flat bar x HG+BW..+150, y -21..5
     P.at(P.cylZ(13, 14, c.mat('handle')), K.HG + K.BW + 150, -8, 0, g);
-    P.at(P.cylZ(6, 8, c.mat('handle', 'dark')), K.HG + 4, 55, 18, g);    // joint pin
+    P.at(P.cylZ(6, 2, c.mat('handle', 'dark')), K.HG - 22, 24, 22, g);   // joint pin head z 21..23, on the front face of the handle plate where it meets the block
     
     // supports: only what the shaft needs to stand on
     P.at(P.box(110, 12, 50, c.fixed), 0, K.B - 6, -75, scene);                              // base x -55..55, y B-12..B, z -100..-50

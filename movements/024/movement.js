@@ -2,33 +2,30 @@ M507.define({
   number: 24,
   title: "Spur gears",
   lede: "Two gears pass turning from one shaft to the next. The teeth lock together, so they cannot slip. By changing the size of one gear you can make the second shaft turn faster or slower.",
-  alt: "Two flat gears side by side, their teeth locked together. Each turns on a short shaft sticking out of an upright plate. A crank turns the left gear, and a red stripe marks the right gear.",
+  alt: "Two flat gears side by side, their teeth locked together. Each turns on a short shaft sticking out of an upright plate. The left gear drives, and a red stripe marks the right gear.",
   parts: [
-    { key: "drive", color: "#5E7387", name: "Driving gear", note: "Fixed to the crank's shaft. One turn of the crank turns it once." },
-    { key: "driven", color: "#C8873A", name: "Driven gear", note: "Its teeth fit into the gaps of the driving gear. Watch the red stripe to count its turns." },
-    { key: "crank", color: "#D9B13B", name: "Crank", note: "The handle that turns the driving gear. In a real machine an engine or a water wheel would do this." }
+    { key: "drive", color: "#5E7387", name: "Driving gear", note: "Turned by an engine or a water wheel in a real machine. It drives the other gear." },
+    { key: "driven", color: "#C8873A", name: "Driven gear", note: "Its teeth fit into the gaps of the driving gear. Watch the red stripe to count its turns." }
   ],
   controls: [{ id: "size", label: "Driven gear", value: "brown", options: [["brown", "A little bigger"], ["same", "Same size"], ["big", "Twice as big"], ["small", "Half as big"]] }],
   readouts: [{ id: "in", label: "Driving" }, { id: "out", label: "Driven" }],
   views: { "3d": [240, 135, 510], front: [30, 0, 720], side: [720, 0, 0] },
   target: [30, 0, 0],
   how: [
-    "Turn the crank and the left gear turns with it. Its teeth push on the teeth of the right gear, so that gear turns too. The two gears always turn opposite ways. A minus sign in the readout means the other way.",
+    "The left gear turns steadily. Its teeth push on the teeth of the right gear, so that gear turns too. The two gears always turn opposite ways. A minus sign in the readout means the other way.",
     "Each tooth of the driving gear pushes one tooth of the driven gear past the meeting point. So a driven gear with twice as many teeth needs two turns of the driving gear to go round once. It turns at half the speed, but it can push twice as hard.",
     "Try Same size, then Twice as big, then Half as big. Watch the red stripe and count how often it goes round."
   ],
-  note: "This model is rebuilt from Brown's drawing. Brown shows only the two gears. The crank, the plate that holds the shafts, the sizes and the number of teeth were made up. The choice of gear size was added to show what it changes.",
+  note: "This model is rebuilt from Brown's drawing. Brown shows only the two gears. The plate that holds the shafts, the sizes and the number of teeth were made up. The choice of gear size was added to show what it changes.",
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, MD = 6, N1 = 20, XD = -90;
     var o = this.o = { a: 0, N1: N1, sets: {} };
-    // driving gear and crank: gear z -8..8, shaft z -30..30 (starts at the plate face), crank arm z 30..36, handle z 36..60
+    // driving gear: gear z -8..8, shaft z -30..30 (starts at the plate face)
     o.g1 = new T.Group(); o.g1.position.set(XD, 0, 0); scene.add(o.g1);
     var g1 = P.spurGear({ teeth: N1, module: MD, material: c.mat("drive") }); o.g1.add(g1);
     P.at(P.cylZ(6, 60, c.mat("drive")), 0, 0, 0, o.g1);                       // shaft z -30..30
     P.at(P.cylZ(11, 4, c.mat("drive")), 0, 0, 10, o.g1);                      // hub z 8..12, on the gear face
-    P.at(P.box(52, 12, 6, c.mat("crank")), 22, 0, 33, o.g1);                  // arm x -4..48, z 30..36, on the shaft end
-    P.at(P.cylZ(5, 24, c.mat("crank")), 44, 0, 48, o.g1);                     // handle z 36..60, on the arm face
     // driven gears: one for each size, only one shown at a time
     [["brown", 26], ["same", 20], ["big", 40], ["small", 10]].forEach(function (s) {
       var g = new T.Group(), gear = P.spurGear({ teeth: s[1], module: MD, material: c.mat("driven") });

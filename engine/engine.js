@@ -636,7 +636,20 @@
           [[a, b], [b, c], [c, a]].forEach(function (e) { if (e[0] === e[1]) return; var k = e[0] < e[1] ? e[0] + "|" + e[1] : e[1] + "|" + e[0]; edges.set(k, (edges.get(k) || 0) + 1); });
         }
         if (ok) edges.forEach(function (v) { if (v % 2) ok = false; });
+        if (ok && volume(g) < 0) flip(g);   // wound inside out: drawn one-sided it would show only its far, inner faces
         return (seen[g.uuid] = ok);
+      }
+      function volume(g) {   // signed volume: positive when the faces look outward
+        var p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, v = 0, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+        function at(i, out) { var j = ix ? ix.getX(i) : i; return out.set(p.getX(j), p.getY(j), p.getZ(j)); }
+        for (var t = 0; t + 2 < n; t += 3) { at(t, a); at(t + 1, b); at(t + 2, c); v += a.dot(b.cross(c)); }
+        return v;
+      }
+      function flip(g) {     // turn every triangle round and its normals with it
+        var ix = g.index, k, t, i, s;
+        if (ix) { for (t = 0; t + 2 < ix.count; t += 3) { s = ix.getX(t + 1); ix.setX(t + 1, ix.getX(t + 2)); ix.setX(t + 2, s); } ix.needsUpdate = true; }
+        else for (k in g.attributes) { var at = g.attributes[k], A = at.array, z = at.itemSize; for (t = 0; t + 2 < at.count; t += 3) for (i = 0; i < z; i++) { s = A[(t + 1) * z + i]; A[(t + 1) * z + i] = A[(t + 2) * z + i]; A[(t + 2) * z + i] = s; } at.needsUpdate = true; }
+        var nm = g.attributes.normal; if (nm) { for (i = 0; i < nm.array.length; i++) nm.array[i] = -nm.array[i]; nm.needsUpdate = true; }
       }
       // Run after build and again every frame, because some movements swap a mesh's material in step (to turn a
       // part red, say); a swap would otherwise bring back the two-sided original.

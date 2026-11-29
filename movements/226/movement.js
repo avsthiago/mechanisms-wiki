@@ -9,7 +9,7 @@ M507.define({
     { key: "hollow", color: "#E8E2D0", name: "Hollow shaft", note: "A tube that turns loosely round the driven shaft, the opposite way. It has a gear at each end." },
     { key: "frame", color: "#D9B13B", name: "Frame", note: "Fixed to the driven shaft by the pin that the middle gear turns on. It carries the middle gear round the shaft." },
     { key: "middle", color: "#8E7AA8", name: "Middle gear", note: "Turns on a pin in the frame. It is carried round by the frame and spun by the hollow shaft's gear at the same time." },
-    { key: "end", color: "#4FA58A", name: "End gear", note: "Turns loosely on the driven shaft and is driven by the middle gear. Watch the crank on its tube to count its turns." }
+    { key: "end", color: "#4FA58A", name: "End gear", note: "Turns loosely on the driven shaft and is driven by the middle gear. Watch the red mark on the end of its tube to count its turns." }
   ],
   controls: [{ id: "hollow", label: "Hollow shaft", value: "in", options: [["in", "In place"], ["out", "Out, middle gear held"]] }],
   readouts: [{ id: "top", label: "Driving" }, { id: "main", label: "Driven" }, { id: "end", label: "End" }],
@@ -20,7 +20,7 @@ M507.define({
     "The frame is fixed to the driven shaft and carries the middle gear round with it. That alone would take the end gear round once for each turn of the driving shaft. But the hollow shaft turns the other way, so its gear also spins the middle gear on its pin. That spin turns the end gear twice more.",
     "So the end gear makes three turns for each turn of the driving shaft. Take the hollow shaft out and hold the middle gear still, and the end gear only goes round with the frame. Try both and compare the readouts."
   ],
-  note: "This model is rebuilt from Brown's drawing. Brown says the end gear turns twice for each turn of the driving shaft. Following the gears through gives three turns: one with the frame, and two from the spin of the middle gear. So it turns twice as fast as the frame that carries it, and three times as fast as the shafts. The bearings, the stand, the pin through the driven shaft, the crank on the end gear, the hand wheel and the number of teeth were made up.",
+  note: "This model is rebuilt from Brown's drawing. Brown says the end gear turns twice for each turn of the driving shaft. Following the gears through gives three turns: one with the frame, and two from the spin of the middle gear. So it turns twice as fast as the frame that carries it, and three times as fast as the shafts. The bearings, the stand, the pin through the driven shaft, the hand wheel and the number of teeth were made up.",
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, D = Math.PI / 2;
@@ -57,11 +57,10 @@ M507.define({
     gear("hollow", hollow, V(XD, 0, 0), X, Y, "C2");                         // hub back at x -29.05
     P.at(P.cylX(13, 58.1, c.mat("hollow")), 0, 0, 0, hollow);                // tube x -29.05..29.05, hub to hub, round the main shaft (r 8)
 
-    // end gear, left of the middle gear, with a tube out through the frame and a crank on its end
+    // end gear, left of the middle gear, with a tube out through the frame and a red mark on its end
     gear("end", end, V(XD, 0, 0), V(-1, 0, 0), Y, "E");                      // hub back at x -190.95
     P.at(P.cylX(13, 55.05, c.mat("end")), -218.5, 0, 0, end);                // tube x -246..-190.95
-    P.at(P.box(6, 70, 16, c.mat("end")), -249, 22, 0, end);                  // crank x -252..-246, y -13..57, on the tube end
-    P.at(P.cylX(5, 14, c.mat("end", "mark")), -259, 47, 0, end);             // handle x -266..-252, on the crank face
+    P.at(P.box(1, 9, 6, c.mat("end", "mark")), -246.5, 7, 0, end);          // red mark x -247..-246, y 2.5..11.5, on the tube's end face (r 13), lifted 0.5
 
     // frame, fixed to the main shaft by the middle gear's pin; bars z -8..8
     P.at(P.box(12, 192, 16, c.mat("frame")), -208, 0, 0, frame);             // left side x -214..-202, y -96..96, turns on the end gear's tube

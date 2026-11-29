@@ -1,10 +1,10 @@
 M507.define({
   number: 57,
   title: "Belts driving two gears and a wandering pinion",
-  lede: "One small pulley drives two belts. They turn a big ring and a gear inside it in opposite directions. A small gear between them spins and also travels round the centre, so one handle gives three different motions.",
-  alt: "A small pulley with a crank at the top. One belt runs from it round the outside of a big ring with teeth on the inside. A second belt crosses over and runs down to a pulley on a gear in the middle of the ring. A small red gear at the bottom meshes with both and is held by an arm that swings about the centre.",
+  lede: "One small pulley drives two belts. They turn a big ring and a gear inside it in opposite directions. A small gear between them spins and also travels round the centre, so one turning pulley gives three different motions.",
+  alt: "A small pulley at the top. One belt runs from it round the outside of a big ring with teeth on the inside. A second belt crosses over and runs down to a pulley on a gear in the middle of the ring. A small red gear at the bottom meshes with both and is held by an arm that swings about the centre.",
   parts: [
-    { key: "drive", color: "#5E7387", name: "Driving pulley", note: "The small pulley at the top, turned by the crank. Both belts run on it, so it drives everything else." },
+    { key: "drive", color: "#5E7387", name: "Driving pulley", note: "The small pulley at the top. Both belts run on it, so it drives everything else." },
     { key: "ring", color: "#C8873A", name: "Ring", note: "A big ring with teeth on the inside. The plain belt wraps its outer edge, so it turns the same way as the driving pulley. Watch its dark stripe." },
     { key: "pinion", color: "#C2503F", name: "Pinion", note: "A small gear, called a pinion, caught between the ring and the inner gear. Watch it spin on its pin and travel round the centre at the same time." },
     { key: "inner", color: "#4FA58A", name: "Inner gear", note: "A gear in the middle of the ring, with a pulley fixed on its front. The crossed belt turns it the opposite way to the ring." },
@@ -17,7 +17,7 @@ M507.define({
   views: { "3d": [440, 300, 1040], front: [0, 90, 1150], side: [1150, 90, 0] },
   target: [0, 90, 0],
   how: [
-    "Turn the crank and both belts move. The plain belt turns the ring the same way as the crank. The crossed belt turns the inner gear the other way. The red pinion sits between them, with its teeth in both.",
+    "The top pulley turns and both belts move. The plain belt turns the ring the same way as the top pulley. The crossed belt turns the inner gear the other way. The red pinion sits between them, with its teeth in both.",
     "The ring pushes the pinion one way and the inner gear pushes it the other way. If one push is stronger, the pinion's arm is carried round with it. So the pinion spins on its pin and also wanders round the centre.",
     "Try the small pulley, then Arm stands still, then the big pulley. A bigger pulley makes the inner gear turn more slowly. Watch the arm stop, then creep round the same way as the ring."
   ],
@@ -27,13 +27,11 @@ M507.define({
     var T = c.THREE, P = c.P, scene = c.scene, MD = 6, NS = 26, NP = 10, NR = NS + 2 * NP, BT = 4, Y1 = 287, R1 = 50;
     var o = this.o = { a: 0, aR: 0, aS: 0, aC: -Math.PI / 2, s1: 0, s2: 0, NS: NS, NP: NP, NR: NR, BT: BT, Y1: Y1, R1: R1, c: c };
 
-    // driving pulley at (0, Y1): pulley z -8..36 (both belts on it), shaft z -40..36, crank arm z 36..42, handle z 42..66
+    // driving pulley at (0, Y1): pulley z -8..36 (both belts on it), shaft z -40..36
     o.top = new T.Group(); o.top.position.set(0, Y1, 0); scene.add(o.top);
     var tp = P.at(P.pulley({ radius: R1 - BT / 2 - 3, width: 44, rim: 7, hub: 12, material: c.mat("drive") }), 0, 0, 14, o.top);
     tp.spokes[0].material = c.mat("drive", "dark");
-    P.at(P.cylZ(7, 76, c.mat("drive")), 0, 0, -2, o.top);                    // shaft z -40..36, from the post face to the crank
-    P.at(P.box(52, 12, 6, c.mat("drive")), 22, 0, 39, o.top);                 // crank arm x -4..48, z 36..42, on the shaft end
-    P.at(P.cylZ(5, 24, c.mat("drive")), 44, 0, 54, o.top);                    // handle z 42..66, on the arm face
+    P.at(P.cylZ(7, 76, c.mat("drive")), 0, 0, -2, o.top);                    // shaft z -40..36, from the post face to the pulley's front face
     P.at(P.cylZ(16, 20, c.fixed), 0, Y1, -50, scene);                        // post z -60..-40, plate face to shaft end
 
     // ring at the origin: teeth z -8..8, spokes behind z -14..-7.5, hub z -30..-14 on the post
