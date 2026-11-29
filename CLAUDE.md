@@ -22,7 +22,7 @@ The page design was settled with the owner over many rounds. Do not redesign it.
 - `engine/engine.css`: all styling. Movements never add CSS.
 - `movements/NNN/movement.js`: one file per movement, three-digit folder. The only file a new movement needs.
 - `movements/_template/movement.js`: starting point, a working pair of spur gears.
-- `data/movements.js`: `window.SITE` (menu links, families, About text) and `window.MOVEMENTS` (one entry per movement). Set `built: true` when a model exists. `family` is one id from `SITE.families` and puts the movement under that button on the contents page. `text` holds Brown's wording only when checked against the book; it is shown on the page as "In Brown's words".
+- `data/movements.js`: `window.SITE` (menu links, families, About text) and `window.MOVEMENTS` (one entry per movement). Set `built: true` when a model exists. `family` is one id from `SITE.families` and puts the movement under that button on the contents page. `text` holds Brown's wording only when checked against the book; it is shown on the page as "In Brown's words". Numbers in it that name another figure ("A modification of 64") become links to that movement, on the page and in `scripts/pages.py`; list a movement in `SITE.noRefs` when its numbers are counts or sizes instead.
 - `ref/NNN.png` (optional): the original engraving. Look at it before modelling when present.
 - `data/index.js`: `window.INDEX`, Brown's own index (term, movement numbers). Shown at `/brown/index` and searched by the contents page. Not yet proofread against the scan; doubts are listed at the top of the file.
 - `thumbs/NNN.webp`: the card picture on the contents page, made by `scripts/thumbs.py`, with a half-size copy in `thumbs/s/` for ordinary screens.

@@ -61,6 +61,17 @@
     return e;
   }
   function app() { return document.getElementById("app"); }
+  // Brown's text as a blockquote, with the numbers of other figures he names linked to them ("A modification of 64"). Same rule as scripts/pages.py.
+  function brownQuote(text, n) {
+    var kids = [], last = 0, re = /\b(\d{1,3})\b(?! years)/g, x, k, skip = ((window.SITE || {}).noRefs || []).indexOf(n) >= 0;
+    while (!skip && (x = re.exec(text))) {
+      k = +x[1];
+      if (k === n || !entry(k)) continue;
+      kids.push(text.slice(last, x.index), h("a", { href: "/brown/" + k, title: entry(k).title, text: x[1] })); last = re.lastIndex;
+    }
+    kids.push(text.slice(last));
+    return h("blockquote", {}, kids);
+  }
   function icon(path, size) { var sp = document.createElement("span"); sp.setAttribute("aria-hidden", "true"); sp.innerHTML = '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; return sp; }
   var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>' };
   // Light or dark, chosen in the menu and remembered on this device. Light is the default.
@@ -148,7 +159,7 @@
       var e = entry(n) || {};
       seo((e.title || "No. " + n) + " | mechanisms.wiki", "This movement has no model yet.", mPath(n), true);
       app().appendChild(topStrip(n, e.title));
-      app().appendChild(h("section", { "class": "sheet" }, [h("h1", {}, [h("span", { "class": "n", text: "No. " + n }), e.title || "Not built yet"]), h("p", { "class": "lede", text: "This movement has no model yet." }), e.text ? h("blockquote", { text: e.text }) : null]));
+      app().appendChild(h("section", { "class": "sheet" }, [h("h1", {}, [h("span", { "class": "n", text: "No. " + n }), e.title || "Not built yet"]), h("p", { "class": "lede", text: "This movement has no model yet." }), e.text ? brownQuote(e.text, n) : null]));
       app().appendChild(h("nav", { "class": "bar" }, [goLink(n, -1), randBtn(n), goLink(n, 1)]));
     }
     document.body.appendChild(s);
@@ -436,7 +447,7 @@
     [h("h1", {}, [h("span", { "class": "n" }, [h("small", { text: "No. " }), String(def.number)]), def.title]),
       h("p", { "class": "lede", text: def.lede || "" }),
       h("h2", { text: "How it works" })].concat((def.how || []).map(function (t) { return h("p", { text: t }); }), [
-      e0.text ? h("h2", { text: "In Brown's words" }) : null, figure(), e0.text ? h("blockquote", { text: e0.text }) : null,
+      e0.text ? h("h2", { text: "In Brown's words" }) : null, figure(), e0.text ? brownQuote(e0.text, e0.n) : null,
       def.note ? h("p", { "class": "note", text: def.note }) : null]).forEach(function (k) { if (k) read.appendChild(k); });
     app().appendChild(h("nav", { "class": "bar", "aria-label": "Movements" }, [goLink(def.number, -1), randBtn(def.number), goLink(def.number, 1)]));
 
