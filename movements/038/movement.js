@@ -21,27 +21,29 @@ M507.define({
   note: "This model is rebuilt from Brown's drawing. Brown shows only the two cut wheels and the toothed arms between their centres. The plate, the sizes and the number of teeth were made up. A tooth or two is left out at the end of some rows, so that teeth do not hit each other when the speed changes. In a real machine these changes of speed would come as sharp knocks. The choice of arm sizes was added to show what it changes.",
 
   build: function (c) {
-    var T = c.THREE, P = c.P, scene = c.scene, MD = 6, NM = 24, D = NM * MD, RAD = Math.PI / 180;   // equal wheels of pitch radius 72, centres 144 apart
+    var T = c.THREE, P = c.P, scene = c.scene, D = 144, RAD = Math.PI / 180;   // equal wheels of pitch radius 72, centres 144 apart
     var o = this.o = { a: 0, sets: {} };
     // a row of teeth i0..i1 of a full circle of N, then turned by rot degrees; z -8..8
-    function row(N, i0, i1, rot, mat) {
+    function row(N, i0, i1, rot, mat, MD) {
       var st = 360 / N, s = P.gearSector({ teeth: N, module: MD, width: 16, fromDeg: i0 * st - 1, toDeg: i1 * st + 1, material: mat });
       s.rotation.z = rot * RAD; return s;
     }
-    // ns + nb = 2 * NM so each short and long arm meet on the line of centres; t teeth on each arm
-    [["drawn", 12, 36, 3], ["close", 16, 32, 4]].forEach(function (s) {
-      var ns = s[1], nb = s[2], t = s[3], ps = 360 / ns, pb = 360 / nb, pm = 360 / NM, gS = t * ps, gB = t * pb, nm = (360 - gS - gB) / pm;
+    // NM teeth round each wheel; ns + nb = 2 * NM so each short and long arm meet on the line of centres; t teeth on each arm.
+    // As drawn: fine teeth, a 144 degree slice cut from each wheel, a solid wedge for the long arm and a small pinion for the short one.
+    // The counts are chosen so the wheel's own teeth fill a whole number of pitches (nm below comes out whole).
+    [["drawn", 20, 60, 6, 40], ["close", 32, 64, 8, 48]].forEach(function (s) {
+      var ns = s[1], nb = s[2], t = s[3], NM = s[4], MD = D / NM, ps = 360 / ns, pb = 360 / nb, pm = 360 / NM, gS = t * ps, gB = t * pb, nm = Math.round((360 - gS - gB) / pm);
       var L = new T.Group(), R = new T.Group();
       L.position.set(-D / 2, 0, 0); R.position.set(D / 2, 0, 0); scene.add(L); scene.add(R);
       // Teeth are placed by the order they cross the line of centres: driving teeth a quarter pitch after each
       // whole pitch, driven teeth three quarters after, so they sit half a pitch apart. One end tooth is left
       // off four rows so nothing clashes at the changes of speed (checked numerically over a whole turn).
-      L.add(row(nb, 0, t - 2, -(t - .75) * pb, c.mat("fast")));                          // long arm, first tooth left off
-      L.add(row(NM, 0, nm - 2, -gB - (nm - 1.75) * pm, c.mat("drive")));                 // main teeth, last tooth left off
-      L.add(row(ns, 0, t - 1, -gB - nm * pm - (t - .75) * ps, c.mat("slow")));           // short arm
-      R.add(row(ns, 0, t - 1, 180 + .75 * ps, c.mat("fast")));                           // short arm
-      R.add(row(NM, 0, nm - 2, 180 + gS + 1.75 * pm, c.mat("driven")));                  // main teeth, first tooth left off
-      R.add(row(nb, 0, t - 2, 180 + gS + nm * pm + .75 * pb, c.mat("slow")));            // long arm, last tooth left off
+      L.add(row(nb, 0, t - 2, -(t - .75) * pb, c.mat("fast"), MD));                          // long arm, first tooth left off
+      L.add(row(NM, 0, nm - 2, -gB - (nm - 1.75) * pm, c.mat("drive"), MD));                 // main teeth, last tooth left off
+      L.add(row(ns, 0, t - 1, -gB - nm * pm - (t - .75) * ps, c.mat("slow"), MD));           // short arm
+      R.add(row(ns, 0, t - 1, 180 + .75 * ps, c.mat("fast"), MD));                           // short arm
+      R.add(row(NM, 0, nm - 2, 180 + gS + 1.75 * pm, c.mat("driven"), MD));                  // main teeth, first tooth left off
+      R.add(row(nb, 0, t - 2, 180 + gS + nm * pm + .75 * pb, c.mat("slow"), MD));            // long arm, last tooth left off
       P.at(P.cylZ(11, 21, c.mat("drive")), 0, 0, 1.5, L);                                // hub z -9..12, joins the three rows
       P.at(P.cylZ(6, 21, c.mat("drive")), 0, 0, -19.5, L);                               // shaft z -30..-9, plate face to hub
       P.at(P.cylZ(6, 18, c.mat("drive")), 0, 0, 21, L);                                  // shaft z 12..30, hub to shaft end

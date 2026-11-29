@@ -13,7 +13,8 @@ M507.define({
   ],
   controls: [{ id: "teeth", label: "Teeth on the wheel", value: "16", options: [["12", "12"], ["16", "16"], ["20", "20"]] }],
   readouts: [{ id: "n", label: "Strokes" }, { id: "turn", label: "Mirror turned" }],
-  views: { "3d": [40, 800, 290], top: [0, 900, 81], side: [820, 260, 80] },
+  views: { "3d": [40, 800, 290], front: [0, 640, 76], top: [0, 640, 76], side: [820, 260, 80] },
+  viewLabels: { front: "From above, as drawn" },
   target: [0, 20, 65],
   how: [
     "Turn the handle and the top of the bar goes round in a circle. The lower end can only slide between the two pins. So the bar slides back and forth and swings from side to side at the same time, and the mirror scrubs over the bed in a long loop.",
