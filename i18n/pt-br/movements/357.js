@@ -1,0 +1,21 @@
+M507.tr(357, {
+  title: "Regulador giroscópico",
+  lede: "Um regulador mantém uma máquina a vapor numa velocidade constante. Este usa uma roda pesada que gira no lugar das bolas voadoras de costume. Quanto mais rápido a máquina anda, mais a roda tenta ficar em pé, e isso levanta uma haste que fecha a válvula de vapor.",
+  alt: "Uma roda pesada inclinada dentro de uma armação que gira em torno de um eixo em pé. O eixo da roda é em duas peças ligadas por uma junta universal, com um pequeno pinhão na ponta de fora que rola sobre um anel fixo de dentes. Uma haste dobrada saindo do eixo levanta uma haste em pé, que move uma alavanca e uma mola no alto do suporte.",
+  parts: {
+    frame: { name: "Armação giratória", note: "A máquina a gira por uma polia de correia e duas engrenagens cônicas embaixo. Ela leva a roda e o eixo dela em volta." },
+    wheel: { name: "Roda pesada", note: "Gira no próprio eixo enquanto a armação a leva em volta. Observe a listra vermelha para ver que ela gira, e observe quanto a roda se inclina." },
+    axle: { name: "Eixo e pinhão", note: "O eixo é em duas peças ligadas por uma junta universal, então a metade da roda pode se inclinar. A engrenagem pequena na outra metade é chamada pinhão." },
+    ring: { name: "Anel de dentes", note: "Não se mexe. O pinhão rola em volta dele, e é isso que faz a roda girar." },
+    rods: { name: "Hastes, alavanca e mola", note: "Uma haste dobrada liga a ponta do eixo à haste da válvula, em pé. A haste da válvula inclina uma alavanca no alto, e a alavanca aperta a mola." }
+  },
+  speed: { label: "Velocidade da máquina" },
+  readouts: { w: "Roda", t: "Inclinação da roda", v: "Haste da válvula" },
+  how: [
+    "Observe a engrenagem pequena à esquerda, chamada pinhão. A armação a leva em volta do anel de dentes, então ela tem de rolar. Isso gira o eixo, e o eixo faz a roda pesada girar. A roda dá várias voltas para cada volta da armação.",
+    "A roda gira e é levada em volta ao mesmo tempo. Uma roda que gira e é balançada assim tenta tombar, para ficar deitada e girar no mesmo sentido da armação. Aqui isso empurra a roda inclinada para a posição em pé. A mola empurra de volta pela alavanca e pelas hastes. Quanto mais rápido a máquina anda, mais forte é o empurrão para tombar, e mais ele aperta a mola.",
+    "Experimente o controle de velocidade da máquina. Vá do lento ao rápido e veja a roda ficar em pé, a haste da válvula subir e a mola encurtar. Numa máquina de verdade, a haste que sobe fecha um pouco a válvula de vapor, e a máquina volta a andar mais devagar."
+  ],
+  note: "Este modelo foi refeito a partir do desenho e da descrição de Brown. O desenho não mostra com clareza como o eixo da roda é articulado, então aqui ele tomba em torno do meio da junta universal, num pequeno berço. O berço, o colar na ponta do eixo, o formato da alavanca e o suporte quadrado simples foram inventados, e todos os tamanhos e números de dentes também. A inclinação é calculada a partir do giro da roda, do peso dela e da mola. As outras peças, além da roda, são tomadas como sem peso, a mola é tomada como empurrando de modo uniforme, e a junta é tomada como passando o giro de modo uniforme. O modelo anda 8 vezes mais devagar que as velocidades mostradas, para você poder acompanhá-lo.",
+  text: "O que se chama regulador giroscópico, para máquinas a vapor, etc., patenteado por Alban Anderson em 1858. A é uma roda pesada, cujo eixo, B, B', é feito em duas peças ligadas por uma junta universal. A roda, A, fica numa peça, B, e um pinhão, I, na outra, B'. A peça B é ligada no meio por uma junta de dobradiça à armação giratória, H, de modo que as variações na inclinação da roda, A, fazem a ponta de fora da peça B subir e descer. A armação, H, é movida por engrenagens cônicas pela máquina, e assim o pinhão, I, é levado em volta do círculo dentado fixo, G, e a roda, A, recebe desse modo uma rápida rotação sobre o seu eixo. Quando a armação, H, e a roda, A, estão em movimento, a tendência da roda, A, é tomar uma posição vertical, mas essa tendência é contrariada por uma mola, L. Quanto maior a velocidade do regulador, mais forte é a tendência acima mencionada, e mais ela vence a força da mola, e vice-versa. A peça B é ligada à haste da válvula pelas hastes, C, D, e a mola, L, é ligada à dita haste por alavancas, N, e pela haste, P."
+});

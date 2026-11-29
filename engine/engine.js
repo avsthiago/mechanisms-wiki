@@ -9,8 +9,15 @@
   var popped = false, homeKey = "", homeY = { key: null, y: 0 };   // so Back returns to the same place in the contents
   window.addEventListener("popstate", function () { popped = true; route(); });
   function pad(n) { return ("00" + n).slice(-3); }
+  /* Language. English lives at /brown/53; a translation at /pt-br/brown/53, with its words in i18n/pt-br/ (site.js for the
+     page, movements/NNN.js for each movement). Every address inside the site keeps the reader's prefix. */
+  var LANGS = { "pt-br": { html: "pt-BR", name: "Português" } }, LANG = (/^\/(pt-br)(?=\/|$)/.exec(location.pathname) || [])[1] || "", PRE = LANG ? "/" + LANG : "";
+  var L = null, trs = {};   // L: the page's words in the reader's language (window.I18N); trs: each movement's translation
+  /** The page's own words: the translation of key k, else the English given. {name} in the text is filled from vars. */
+  function T(k, en, vars) { var s = (L && L.ui && L.ui[k]) || en, v; for (v in vars || {}) s = s.split("{" + v + "}").join(vars[v]); return s; }
+  function mt(m) { return (m && L && L.titles && L.titles[m.n]) || (m && m.title) || ""; }   // a movement's name in the reader's language
   /** Addresses. Brown's movements live under /brown/; another book would get its own prefix. */
-  function mPath(n) { return "/brown/" + n; }
+  function mPath(n) { return PRE + "/brown/" + n; }
   /* Title, description and canonical address of the page shown, kept the same as the files scripts/pages.py writes
      for search engines and link previews. noindex for numbers with no model. */
   var SITE_URL = "https://mechanisms.wiki", HOME_TITLE = "mechanisms.wiki: Brown's 507 mechanical movements in 3D";
@@ -19,13 +26,18 @@
     document.title = title;
     var hd = document.head;
     function tag(sel, make) { var e = hd.querySelector(sel); if (!e) { e = make(); hd.appendChild(e); } return e; }
+    // the same page in every language, for search engines (bare: the address without a language prefix)
+    var bare = path.slice(PRE.length) || "/";
+    [["en", ""], ["x-default", ""]].concat(Object.keys(LANGS).map(function (l) { return [LANGS[l].html, "/" + l]; })).forEach(function (a) {
+      tag('link[rel="alternate"][hreflang="' + a[0] + '"]', function () { var e = document.createElement("link"); e.rel = "alternate"; e.hreflang = a[0]; return e; }).href = SITE_URL + a[1] + (a[1] && bare === "/" ? "/" : bare);
+    });
     tag('meta[name="description"]', function () { var e = document.createElement("meta"); e.name = "description"; return e; }).content = desc;
     tag('link[rel="canonical"]', function () { var e = document.createElement("link"); e.rel = "canonical"; return e; }).href = SITE_URL + path;
     var r = hd.querySelector('meta[name="robots"]');
     if (noindex && !r) { r = document.createElement("meta"); r.name = "robots"; r.content = "noindex"; hd.appendChild(r); }
     if (!noindex && r) r.remove();
   }
-  var INDEX_PATH = "/brown/index", ABOUT_PATH = "/about";
+  var INDEX_PATH = PRE + "/brown/index", ABOUT_PATH = PRE + "/about", HOME_PATH = PRE + "/";
   /** The 3D library, the camera controls and the parts library are only needed to show a movement, so the
       contents page does not wait for them. They download together and run in order; cb runs once they have. */
   var libsWaiting = null, routeTok = 0;
@@ -45,7 +57,7 @@
   // links inside the site are handled here, so the page and its 3D library load once
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[href^='/']");
-    if (!a || a.target || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    if (!a || a.target || a.hasAttribute("data-lang") || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault(); go(a.getAttribute("href"));
   });
   function list() { return (window.MOVEMENTS || []).slice().sort(function (a, b) { return a.n - b.n; }); }
@@ -63,11 +75,11 @@
   function app() { return document.getElementById("app"); }
   // Brown's text as a blockquote, with the numbers of other figures he names linked to them ("A modification of 64"). Same rule as scripts/pages.py.
   function brownQuote(text, n) {
-    var kids = [], last = 0, re = /\b(\d{1,3})\b(?! years)/g, x, k, skip = ((window.SITE || {}).noRefs || []).indexOf(n) >= 0;
+    var kids = [], last = 0, re = /\b(\d{1,3})\b(?! years| anos)/g, x, k, skip = ((window.SITE || {}).noRefs || []).indexOf(n) >= 0;
     while (!skip && (x = re.exec(text))) {
       k = +x[1];
       if (k === n || !entry(k)) continue;
-      kids.push(text.slice(last, x.index), h("a", { href: "/brown/" + k, title: entry(k).title, text: x[1] })); last = re.lastIndex;
+      kids.push(text.slice(last, x.index), h("a", { href: mPath(k), title: mt(entry(k)), text: x[1] })); last = re.lastIndex;
     }
     kids.push(text.slice(last));
     return h("blockquote", {}, kids);
@@ -83,21 +95,27 @@
   try { if (localStorage.getItem("mw-look") === "dark") setLook("dark"); } catch (e) { /* storage unavailable */ }
   function topStrip(n, title, isHome) {
     var site = window.SITE || { menu: [] };
-    var btn = h("button", { "class": "menu-btn", type: "button", "aria-label": "Menu", "aria-expanded": "false", "aria-controls": "site-menu" }, [icon(IC.menu, 24)]);
+    var btn = h("button", { "class": "menu-btn", type: "button", "aria-label": T("menu", "Menu"), "aria-expanded": "false", "aria-controls": "site-menu" }, [icon(IC.menu, 24)]);
     var links = site.menu.map(function (m) {
-      if (!m.href) return h("span", { "class": "off", title: "Link not set yet", text: m.label });
+      var lab = T("menu." + m.label, m.label);
+      if (!m.href) return h("span", { "class": "off", title: T("notSet", "Link not set yet"), text: lab });
       var ext = /^https?:/.test(m.href);
-      return h("a", { href: m.href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null, text: m.label });
+      return h("a", { href: ext ? m.href : PRE + m.href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null, text: lab });
     });
+    // the same page in the other language(s); a full load, so the page's words load with it
+    var here = location.pathname.slice(PRE.length) || "/";
+    links = links.concat([["", "English", "en"]].concat(Object.keys(LANGS).map(function (l) { return [l, LANGS[l].name, LANGS[l].html]; })).filter(function (x) { return x[0] !== LANG; }).map(function (x) {
+      return h("a", { href: (x[0] ? "/" + x[0] : "") + (x[0] && here === "/" ? "/" : here) + location.search, hreflang: x[2], lang: x[2], "data-lang": x[0] || "en", text: x[1] });
+    }));
     // the light/dark switch is an icon only, always in view beside the menu
     var themeBtn = h("button", { "class": "theme-btn", type: "button", id: "theme" });
-    function paintTheme() { var d = look() === "dark", t = d ? "Light theme" : "Dark theme"; themeBtn.textContent = ""; themeBtn.appendChild(icon(d ? IC.sun : IC.moon, 20)); themeBtn.setAttribute("aria-label", t); themeBtn.title = t; }
+    function paintTheme() { var d = look() === "dark", t = d ? T("light", "Light theme") : T("dark", "Dark theme"); themeBtn.textContent = ""; themeBtn.appendChild(icon(d ? IC.sun : IC.moon, 20)); themeBtn.setAttribute("aria-label", t); themeBtn.title = t; }
     themeBtn.addEventListener("click", function () { setLook(look() === "dark" ? "light" : "dark"); paintTheme(); });
     paintTheme();
     var header = h("header", { "class": "top" }, [
-      isHome ? h("span") : h("a", { "class": "tophome", href: "/", "aria-label": "Home: all mechanisms" }, [icon(IC.home, 24)]),
-      h("a", { "class": "brand", href: "/", "aria-label": "mechanisms.wiki, home" }, [h("b", { text: "mechanisms" }), h("span", { text: ".wiki" })]),
-      h("div", { "class": "right" }, [h("nav", { "class": "site-menu", id: "site-menu", "aria-label": "Site" }, links), themeBtn, btn])]);
+      isHome ? h("span") : h("a", { "class": "tophome", href: HOME_PATH, "aria-label": T("homeAll", "Home: all mechanisms") }, [icon(IC.home, 24)]),
+      h("a", { "class": "brand", href: HOME_PATH, "aria-label": T("brandHome", "mechanisms.wiki, home") }, [h("b", { text: "mechanisms" }), h("span", { text: ".wiki" })]),
+      h("div", { "class": "right" }, [h("nav", { "class": "site-menu", id: "site-menu", "aria-label": T("siteNav", "Site") }, links), themeBtn, btn])]);
     btn.addEventListener("click", function (ev) { ev.stopPropagation(); var o = header.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o)); });
     return header;
   }
@@ -113,14 +131,14 @@
   }
   function goLink(n, dir) {
     var m = neighbour(n, dir);
-    var t = h("span", { "class": "t" }, [h("small", { text: dir < 0 ? "Previous" : "Next" }), h("b", {}, [m ? "No. " + m.n : "None yet", m ? h("span", { "class": "nm", text: m.title }) : null])]);
-    return h("a", { "class": "go " + (dir < 0 ? "prev" : "next"), href: m ? mPath(m.n) : null, "aria-disabled": m ? null : "true", title: m ? m.title : null },
+    var t = h("span", { "class": "t" }, [h("small", { text: dir < 0 ? T("prev", "Previous") : T("next", "Next") }), h("b", {}, [m ? T("no", "No. ") + m.n : T("noneYet", "None yet"), m ? h("span", { "class": "nm", text: mt(m) }) : null])]);
+    return h("a", { "class": "go " + (dir < 0 ? "prev" : "next"), href: m ? mPath(m.n) : null, "aria-disabled": m ? null : "true", title: m ? mt(m) : null },
       dir < 0 ? [icon(IC.left, 26), t] : [t, icon(IC.right, 26)]);
   }
 
   /** Centre button of the bottom bar: jump to a random built mechanism other than the current one. */
   function randBtn(n) {
-    var b = h("button", { "class": "homebtn", id: "random", type: "button", "aria-label": "Show a random mechanism", title: "Random mechanism" }, [icon(IC.shuffle, 30)]);
+    var b = h("button", { "class": "homebtn", id: "random", type: "button", "aria-label": T("randomShow", "Show a random mechanism"), title: T("random", "Random mechanism") }, [icon(IC.shuffle, 30)]);
     b.addEventListener("click", function () {
       var pool = list().filter(function (m) { return m.built && m.n !== n; });
       if (pool.length) go(mPath(pool[Math.floor(Math.random() * pool.length)].n));
@@ -135,20 +153,26 @@
     if (om || old === "#index" || old === "#about" || /^#(q|f)=/.test(old)) {
       try { history.replaceState(null, "", om ? mPath(+om[1]) : old === "#index" ? INDEX_PATH : old === "#about" ? ABOUT_PATH : "/?" + old.slice(1)); } catch (e) { /* keep the old address */ }
     }
-    var path = location.pathname.replace(/\/index\.html$/, "/").replace(/(.)\/$/, "$1");
+    var path = (location.pathname.slice(PRE.length) || "/").replace(/\/index\.html$/, "/").replace(/(.)\/$/, "$1");
     var m = /^\/brown\/(\d+)$/.exec(path), n = m ? +m[1] : 0, back = popped;
     popped = false;
     teardown();
     var tok = ++routeTok;
-    if (path === ABOUT_PATH) return about();
-    if (path === INDEX_PATH) return indexPage();
+    if (PRE + path === ABOUT_PATH) return about();
+    if (PRE + path === INDEX_PATH) return indexPage();
     if (!n) return home(back);
     var e0 = entry(n);
     if (e0 && !e0.built) return notBuilt();
     need3d(function () { if (tok === routeTok) movement(); });   // skip if the reader has gone elsewhere meanwhile
     function movement() {
-    if (defs[n]) return start(defs[n]);
+    if (defs[n] && (!LANG || n in trs)) return start(localize(defs[n], trs[n]));
     pending = n;
+    if (LANG && !(n in trs)) {   // the movement's words in the reader's language load beside it; with none, it shows in English
+      var tr = document.createElement("script"); tr.src = "/i18n/" + LANG + "/movements/" + pad(n) + ".js";
+      tr.onload = tr.onerror = function () { if (!(n in trs)) trs[n] = null; ready(n); };
+      document.body.appendChild(tr);
+    }
+    if (defs[n]) return;
     var s = document.createElement("script");
     s.src = "/movements/" + pad(n) + "/movement.js";
     // the host answers a missing file with the contents page, which loads but defines nothing. Only for numbers
@@ -157,33 +181,80 @@
     s.onerror = function () { pending = 0; notBuilt(); };
     function notBuilt() {
       var e = entry(n) || {};
-      seo((e.title || "No. " + n) + " | mechanisms.wiki", "This movement has no model yet.", mPath(n), true);
-      app().appendChild(topStrip(n, e.title));
-      app().appendChild(h("section", { "class": "sheet" }, [h("h1", {}, [h("span", { "class": "n", text: "No. " + n }), e.title || "Not built yet"]), h("p", { "class": "lede", text: "This movement has no model yet." }), e.text ? brownQuote(e.text, n) : null]));
+      seo((mt(e) || T("no", "No. ") + n) + " | mechanisms.wiki", T("noModel", "This movement has no model yet."), mPath(n), true);
+      app().appendChild(topStrip(n, mt(e)));
+      app().appendChild(h("section", { "class": "sheet" }, [h("h1", {}, [h("span", { "class": "n", text: T("no", "No. ") + n }), mt(e) || T("notBuilt", "Not built yet")]), h("p", { "class": "lede", text: T("noModel", "This movement has no model yet.") }), e.text ? brownQuote(e.text, n) : null]));
       app().appendChild(h("nav", { "class": "bar" }, [goLink(n, -1), randBtn(n), goLink(n, 1)]));
     }
     document.body.appendChild(s);
     }
   }
-  M.boot = function (first) { window.addEventListener("hashchange", function () { if (location.hash) route(); });   /* an old #m53 address typed in */ if (first && location.pathname === "/") go(mPath(first), true); else route(); };
-  M.define = function (def) { if (!def.number) def.number = pending; defs[def.number] = def; if (pending === def.number) { pending = 0; start(def); } };
+  M.boot = function (first) {
+    if (LANG && !L) {   // a translated page: its words first (pages written by scripts/pages.py load them already)
+      if (window.I18N && window.I18N.lang === LANG) L = window.I18N;
+      else { var s = document.createElement("script"); s.src = "/i18n/" + LANG + "/site.js"; s.onload = s.onerror = function () { L = window.I18N || { ui: {} }; M.boot(first); }; return void document.head.appendChild(s); }
+    }
+    if (LANG) document.documentElement.lang = LANGS[LANG].html;
+    window.addEventListener("hashchange", function () { if (location.hash) route(); });   /* an old #m53 address typed in */ if (first && location.pathname === "/") go(mPath(first), true); else route();
+  };
+  function ready(n) { if (pending === n && defs[n] && (!LANG || n in trs)) { pending = 0; start(localize(defs[n], trs[n])); } }
+  M.define = function (def) { if (!def.number) def.number = pending; defs[def.number] = def; ready(def.number); };
+  /** A movement's translation: i18n/<lang>/movements/NNN.js calls M507.tr(NNN, {...}); see CLAUDE.md. */
+  M.tr = function (n, t) { trs[n] = t; ready(n); };
+  /* Put a translation's words into a movement's definition, once. Anything it leaves out stays in English. */
+  function localize(def, t) {
+    if (!t || def._loc) return def;
+    def._loc = true;
+    ["title", "lede", "alt", "note"].forEach(function (k) { if (t[k]) def[k] = t[k]; });
+    if (t.how) def.how = t.how;
+    if (t.viewLabels) { def.viewLabels = def.viewLabels || {}; for (var v in t.viewLabels) def.viewLabels[v] = t.viewLabels[v]; }
+    (def.parts || []).forEach(function (p) { var x = (t.parts || {})[p.key]; if (x) { if (x.name) p.name = x.name; if (x.note) p.note = x.note; } });
+    (def.controls || []).forEach(function (c) {
+      var x = (t.controls || {})[c.id]; if (!x) return;
+      if (x.label) c.label = x.label; if (x.unit !== undefined) c.unit = x.unit;
+      (c.options || []).forEach(function (o) { if (x.options && x.options[o[0]]) o[1] = x.options[o[0]]; });
+      (c.presets || []).forEach(function (o) { if (x.presets && x.presets[o[0]] !== undefined) o[1] = x.presets[o[0]]; });
+    });
+    (def.readouts || []).forEach(function (r) { var x = (t.readouts || {})[r.id]; if (x) r.label = x; });
+    if (t.speed && def.speed) { if (t.speed.label) def.speed.label = t.speed.label; if (t.speed.unit !== undefined) def.speed.unit = t.speed.unit; }
+    if (t.closed && def.closed) def.closed = typeof def.closed === "object" ? Object.assign({}, def.closed, { label: t.closed }) : { label: t.closed };
+    def._values = t.values || {}; def._text = t.text || null;
+    return def;
+  }
+  /** Readout values and labels in the scene are made in the movement's code; a translation lists their phrases in `values`. */
+  function tv(def, text) {
+    var V = def._values; if (!V || typeof text !== "string") return text;
+    if (L && L.decimal === ",") text = text.replace(/(\d)\.(\d)/g, "$1,$2");   // 12.5 kg reads 12,5 kg
+    if (V[text] !== undefined) return V[text];
+    Object.keys(V).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) {
+      var out = "", i = 0, j;
+      while ((j = text.indexOf(k, i)) >= 0) {   // whole words only: "in" must not change "spin"
+        var a = text.charAt(j - 1), b = text.charAt(j + k.length);
+        if (/[A-Za-z]/.test(k.charAt(0)) && /[A-Za-z]/.test(a) || /[A-Za-z]/.test(k.charAt(k.length - 1)) && /[A-Za-z]/.test(b)) { out += text.slice(i, j + k.length); i = j + k.length; continue; }
+        out += text.slice(i, j) + V[k]; i = j + k.length;
+      }
+      text = out + text.slice(i);
+    });
+    return text;
+  }
 
   function about() {
-    seo("About | mechanisms.wiki", lead(((window.SITE || {}).about || [""])[0]), ABOUT_PATH);
+    var paras = (L && L.about) || (window.SITE || {}).about || [];
+    seo(T("aboutTitle", "About") + " | mechanisms.wiki", lead(typeof paras[0] === "string" ? paras[0] : (paras[0] || []).map(function (x) { return typeof x === "string" ? x : x.text; }).join("")), ABOUT_PATH);
     app().appendChild(topStrip(0));
     app().appendChild(h("section", { "class": "sheet" }, [
-      h("h1", { text: "About" })].concat(((window.SITE || {}).about || []).map(function (t) {
+      h("h1", { text: T("aboutTitle", "About") })].concat(paras.map(function (t) {
         // a paragraph is text, or a list of text and links: ["Find me on ", {text: "LinkedIn", href: "https://..."}, "."]
         if (typeof t === "string") return h("p", { text: t });
         return h("p", {}, t.map(function (x) { return typeof x === "string" ? x : h("a", { href: x.href, target: "_blank", rel: "noopener", text: x.text }); }));
       }))));
-    app().appendChild(h("nav", { "class": "bar", "aria-label": "Movements" }, [h("span"), randBtn(0), h("span")]));
+    app().appendChild(h("nav", { "class": "bar", "aria-label": T("movementsNav", "Movements") }, [h("span"), randBtn(0), h("span")]));
   }
 
   /* Contents: a search box, one button per family and a card for every movement.
      The search and the family live in the address (/?q=clutch&f=gears) so Back from a movement returns to them. */
   function home(back) {
-    seo(HOME_TITLE, "See how machines move: every mechanism from Henry T. Brown's 1868 book, rebuilt as a working 3D model you can spin round, run and change.", "/");
+    seo(T("homeTitle", HOME_TITLE), T("homeDesc", "See how machines move: every mechanism from Henry T. Brown's 1868 book, rebuilt as a working 3D model you can spin round, run and change."), HOME_PATH);
     var all = list(), site = window.SITE || {}, built = all.filter(function (m) { return m.built; }).length, st = { q: "", f: "" };
     location.search.replace(/^\?/, "").split("&").forEach(function (kv) {
       var p = kv.split("=");
@@ -191,8 +262,12 @@
     });
     // what the search looks through: number, name, both descriptions, the family and Brown's index terms
     var tags = {}, famName = {};
-    (window.INDEX || []).forEach(function (e) { e.n.forEach(function (n) { tags[n] = (tags[n] || "") + " " + (e.of ? e.of + " " : "") + e.t; }); });
-    (site.families || []).forEach(function (f) { famName[f[0]] = f[1]; });
+    (window.INDEX || []).forEach(function (e, i) {
+      var x = (L && L.index && L.index[i]) || {};   // a translation searches the translated terms as well
+      e.n.forEach(function (n) { tags[n] = (tags[n] || "") + " " + (e.of ? e.of + " " : "") + e.t + (x.t ? " " + (x.of || "") + " " + x.t : ""); });
+    });
+    var fams = (site.families || []).map(function (f) { var x = L && L.families && L.families[f[0]]; return x ? [f[0], x[0], x[1]] : f; });
+    fams.forEach(function (f) { famName[f[0]] = f[1]; });
     var hover = window.matchMedia && matchMedia("(hover: hover)").matches;
     var cards = all.map(function (m, k) {
       var pic = h("span", { "class": "pic", "data-n": String(m.n) }, [h("span", { "class": "no", text: String(m.n) })]);   // the number sits in the picture's top-right corner, clear of the number Brown printed top-left
@@ -217,21 +292,21 @@
           e.src = "/ref/" + pad(m.n) + ".png"; pic.insertBefore(e, pic.firstChild);
         });
       }
-      var li = h("li", {}, [h("a", { "class": "card" + (m.built ? "" : " todo"), href: mPath(m.n), title: m.built ? null : "Not built yet" }, [pic,
-        h("span", { "class": "cap" }, [h("b", { text: m.title })])])]);
-      return { m: m, li: li, hay: (m.n + " " + m.title + " " + (m.text || "") + " " + (m.summary || "") + " " + (famName[m.family] || "") + (tags[m.n] || "")).toLowerCase() };
+      var li = h("li", {}, [h("a", { "class": "card" + (m.built ? "" : " todo"), href: mPath(m.n), title: m.built ? null : T("notBuilt", "Not built yet") }, [pic,
+        h("span", { "class": "cap" }, [h("b", { text: mt(m) })])])]);
+      return { m: m, li: li, hay: (m.n + " " + mt(m) + " " + m.title + " " + (m.text || "") + " " + (m.summary || "") + " " + (famName[m.family] || "") + (tags[m.n] || "")).toLowerCase() };
     });
-    var input = h("input", { id: "q", type: "search", placeholder: "Search: gear, pump, 53...", "aria-label": "Search the movements", autocomplete: "off" });
+    var input = h("input", { id: "q", type: "search", placeholder: T("searchPh", "Search: gear, pump, 53..."), "aria-label": T("searchLabel", "Search the movements"), autocomplete: "off" });
     input.value = st.q;
     var form = h("form", { "class": "find", role: "search" }, [icon(IC.search, 20), input]);
-    var surprise = h("button", { "class": "surprise", type: "button", id: "surprise", title: "Open a random movement" }, [icon(IC.shuffle, 22), h("span", { "class": "lbl", text: "Surprise me" })]);
+    var surprise = h("button", { "class": "surprise", type: "button", id: "surprise", title: T("surpriseTitle", "Open a random movement") }, [icon(IC.shuffle, 22), h("span", { "class": "lbl", text: T("surprise", "Surprise me") })]);
     surprise.addEventListener("click", function () {   // a random built movement, from the ones the search and family show
       var pool = cards.filter(function (c) { return !c.li.hidden && c.m.built; });
       if (!pool.length) pool = cards.filter(function (c) { return c.m.built; });
       if (pool.length) go(mPath(pool[Math.floor(Math.random() * pool.length)].m.n));
     });
-    var used = (site.families || []).filter(function (f) { return all.some(function (m) { return m.family === f[0]; }); });
-    var chips = [["", "All"]].concat(used).map(function (f) {
+    var used = fams.filter(function (f) { return all.some(function (m) { return m.family === f[0]; }); });
+    var chips = [["", T("all", "All")]].concat(used).map(function (f) {
       var b = h("button", { type: "button", id: "fam-" + (f[0] || "all"), text: f[2] || f[1], title: f[2] && f[2] !== f[1] ? f[1] : null });
       b.addEventListener("click", function () { st.f = f[0]; apply(); });
       return { id: f[0], b: b };
@@ -244,9 +319,9 @@
         c.li.hidden = !ok; if (ok) shown++;
       });
       chips.forEach(function (c) { c.b.setAttribute("aria-pressed", String(c.id === st.f)); });
-      count.textContent = shown ? shown + (shown === 1 ? " movement" : " movements") : "Nothing matches. Try another word, or look in the index.";
+      count.textContent = shown ? shown + (shown === 1 ? T("one", " movement") : T("many", " movements")) : T("nothing", "Nothing matches. Try another word, or look in the index.");
       homeKey = [st.q ? "q=" + encodeURIComponent(st.q) : "", st.f ? "f=" + st.f : ""].filter(Boolean).join("&");
-      if (location.search.replace(/^\?/, "") !== homeKey) { try { history.replaceState(null, "", "/" + (homeKey ? "?" + homeKey : "")); } catch (e) { /* address not updated, filter still works */ } }
+      if (location.search.replace(/^\?/, "") !== homeKey) { try { history.replaceState(null, "", HOME_PATH + (homeKey ? "?" + homeKey : "")); } catch (e) { /* address not updated, filter still works */ } }
     }
     input.addEventListener("input", function () { st.q = input.value; apply(); });
     form.addEventListener("submit", function (ev) {
@@ -256,10 +331,10 @@
     });
     app().appendChild(topStrip(0, null, true));
     app().appendChild(h("div", { "class": "home-wrap" }, [
-      h("h1", { text: "See how machines move" }),
-      h("p", { "class": "lede" }, ["Henry T. Brown drew " + all.length + " mechanisms in 1868. Here they move: spin each one round, run it, and change how it works. " + (built < all.length ? built + " are ready so far. " : ""), h("a", { href: INDEX_PATH, text: "Browse Brown's index" }), "."]),
+      h("h1", { text: T("homeH1", "See how machines move") }),
+      h("p", { "class": "lede" }, [T("homeLede", "Henry T. Brown drew {all} mechanisms in 1868. Here they move: spin each one round, run it, and change how it works. ", { all: all.length }) + (built < all.length ? T("readySoFar", "{built} are ready so far. ", { built: built }) : ""), h("a", { href: INDEX_PATH, text: T("browseIndex", "Browse Brown's index") }), "."]),
       h("div", { "class": "findrow" }, [form, surprise]),
-      h("div", { "class": "chips fam", role: "group", "aria-label": "Kinds of movement" }, chips.map(function (c) { return c.b; })),
+      h("div", { "class": "chips fam", role: "group", "aria-label": T("kinds", "Kinds of movement") }, chips.map(function (c) { return c.b; })),
       count,
       h("ul", { "class": "grid" }, cards.map(function (c) { return c.li; }))]));
     apply();
@@ -273,50 +348,53 @@
 
   /* Brown's own index, A to Z. Each number is a link; numbers with no model yet are grey. */
   function indexPage() {
-    seo("Brown's index of mechanical movements | mechanisms.wiki", "Henry T. Brown's own index to his 507 mechanical movements, A to Z, with a link to the working 3D model of each.", INDEX_PATH);
+    seo(T("indexTitle", "Brown's index of mechanical movements") + " | mechanisms.wiki", T("indexDesc", "Henry T. Brown's own index to his 507 mechanical movements, A to Z, with a link to the working 3D model of each."), INDEX_PATH);
     var have = {}, letters = [], by = {};
     list().forEach(function (m) { have[m.n] = m; });
-    (window.INDEX || []).forEach(function (e) {
-      var L = (e.of || e.t).charAt(0).replace("Æ", "A");
-      if (!by[L]) { by[L] = []; letters.push(L); }
-      by[L].push(e);
+    // a translation gives each entry's words in the same order; its entries are then sorted again for its own A to Z
+    var ents = (window.INDEX || []).map(function (e, i) { var x = (L && L.index && L.index[i]) || {}; return { t: x.t || e.t, of: x.t ? x.of : e.of, n: e.n }; });
+    if (L && L.index && L.index.length) ents.sort(function (a, b) { return ((a.of || a.t) + " " + (a.of ? a.t : "")).localeCompare((b.of || b.t) + " " + (b.of ? b.t : ""), L.html || "pt"); });
+    ents.forEach(function (e) {
+      var c = (e.of || e.t).charAt(0).replace("Æ", "A").normalize("NFD").charAt(0).toUpperCase();
+      if (!by[c]) { by[c] = []; letters.push(c); }
+      by[c].push(e);
     });
-    var secs = letters.map(function (L) {
-      return h("section", {}, [h("h2", { text: L }), h("ul", { "class": "ix" }, by[L].map(function (e) {
+    var secs = letters.map(function (c) {
+      return h("section", {}, [h("h2", { text: c }), h("ul", { "class": "ix" }, by[c].map(function (e) {
         return h("li", { "class": e.of ? "sub" : null }, [h("span", { "class": "term", text: e.t })].concat(e.n.map(function (n) {
           var m = have[n];
-          return h("a", { href: mPath(n), "class": m && m.built ? null : "todo", title: m ? m.title : "Not built yet", text: String(n) });
+          return h("a", { href: mPath(n), "class": m && m.built ? null : "todo", title: m ? mt(m) : T("notBuilt", "Not built yet"), text: String(n) });
         })));
       }))]);
     });
-    var jump = h("div", { "class": "chips jump", role: "group", "aria-label": "Jump to a letter" }, letters.map(function (L, i) {
-      var b = h("button", { type: "button", text: L, "aria-label": "Go to " + L });
+    var jump = h("div", { "class": "chips jump", role: "group", "aria-label": T("jump", "Jump to a letter") }, letters.map(function (c, i) {
+      var b = h("button", { type: "button", text: c, "aria-label": T("goTo", "Go to ") + c });
       b.addEventListener("click", function () { secs[i].scrollIntoView({ behavior: "smooth", block: "start" }); });
       return b;
     }));
     app().appendChild(topStrip(0));
     app().appendChild(h("section", { "class": "sheet index" }, [
-      h("h1", { text: "Index" }),
-      h("p", { text: "This is the index from the back of Brown's book. The numbers are movements, not pages. Grey numbers have no model yet." }),
+      h("h1", { text: T("indexH1", "Index") }),
+      h("p", { text: T("indexIntro", "This is the index from the back of Brown's book. The numbers are movements, not pages. Grey numbers have no model yet.") }),
       jump].concat(secs)));
-    app().appendChild(h("nav", { "class": "bar", "aria-label": "Movements" }, [h("span"), randBtn(0), h("span")]));
+    app().appendChild(h("nav", { "class": "bar", "aria-label": T("movementsNav", "Movements") }, [h("span"), randBtn(0), h("span")]));
   }
 
   function start(def) {
     var S = {
       playing: true, rpm: (def.speed && def.speed.value) || 8, w: 0, controls: {}, iso: null,
-      set: function (id, t) { var e = document.getElementById("r-" + id); if (e && e.textContent !== t) e.textContent = t; },
+      set: function (id, t) { var e = document.getElementById("r-" + id); t = tv(def, t); if (e && e.textContent !== t) e.textContent = t; },
       setControl: function (id, v) { S.controls[id] = v; var e = document.getElementById(id); if (e && +e.value !== v) { e.value = v; e.dispatchEvent(new Event("sync")); } }
     };
-    seo(def.title + ": how it works in 3D | mechanisms.wiki", lead(def.lede), mPath(def.number));
+    seo(T("mvTitle", "{title}: how it works in 3D", { title: def.title }) + " | mechanisms.wiki", lead(def.lede), mPath(def.number));
     var e0 = entry(def.number) || {};
 
     // ---------- page ----------
     var view = h("div", { id: "view", role: "img", "aria-label": def.alt || def.title });
     var play = h("button", { id: "play", type: "button" });
-    function setPlay(v) { S.playing = v; play.textContent = ""; play.appendChild(icon(v ? IC.pause : IC.play, 22)); play.setAttribute("aria-label", v ? "Pause the motion" : "Play the motion"); }
+    function setPlay(v) { S.playing = v; play.textContent = ""; play.appendChild(icon(v ? IC.pause : IC.play, 22)); play.setAttribute("aria-label", v ? T("pause", "Pause the motion") : T("play", "Play the motion")); }
     setPlay(true);
-    var resetBtn = h("button", { id: "reset", type: "button", "aria-label": "Reset the view, the picked part and the controls", title: "Reset", disabled: "" }, [icon(IC.reset, 22)]);
+    var resetBtn = h("button", { id: "reset", type: "button", "aria-label": T("resetAll", "Reset the view, the picked part and the controls"), title: T("reset", "Reset"), disabled: "" }, [icon(IC.reset, 22)]);
     var rpm0 = S.rpm, camMoved = false;
     play.addEventListener("click", function () { setPlay(!S.playing); });
 
@@ -327,7 +405,7 @@
         b.addEventListener("click", function () { inp.value = p[0]; inp.dispatchEvent(new Event("input")); });
         b._v = p[0]; return b;
       });
-      function sync() { out.textContent = (c.format ? c.format(+inp.value) : inp.value) + (c.unit || ""); chips.forEach(function (b) { b.setAttribute("aria-pressed", String(+inp.value === b._v)); }); }
+      function sync() { out.textContent = tv(def, (c.format ? c.format(+inp.value) : inp.value) + (c.unit || "")); chips.forEach(function (b) { b.setAttribute("aria-pressed", String(+inp.value === b._v)); }); }
       inp.addEventListener("input", function () { onInput(+inp.value); sync(); });
       inp.addEventListener("sync", sync); sync();
       return h("div", { "class": "row" }, [h("label", { "for": c.id }, [c.label, out]), inp, chips.length ? h("div", { "class": "opts" }, chips) : null]);
@@ -336,7 +414,7 @@
     // A movement whose real machine is closed up (a cylinder, a pump barrel, a clock case) sets `closed`. The page then
     // adds one more choice: Open shows the inside, as now; Closed draws the casing solid, as you would see the machine.
     if (def.closed && !(def.controls || []).some(function (c) { return c.id === "case"; }))
-      def.controls = (def.controls || []).concat([{ id: "case", label: (def.closed.label || "Casing"), value: "open", options: [["open", "Open"], ["closed", "Closed"]] }]);
+      def.controls = (def.controls || []).concat([{ id: "case", label: (def.closed.label || T("casing", "Casing")), value: "open", options: [["open", T("open", "Open")], ["closed", T("closed", "Closed")]] }]);
     (def.controls || []).forEach(function (c) {
       S.controls[c.id] = c.value;
       if (c.type === "range") { rows.push(slider(c, function (v) { S.controls[c.id] = v; if (c.pauseOnInput) setPlay(false); })); return; }
@@ -349,12 +427,12 @@
     });
     if (def.speed !== false) {
       var sp = def.speed || {};
-      rows.push(slider({ id: "speed", label: sp.label || "Speed", min: sp.min || 1, max: sp.max || 30, value: S.rpm, unit: sp.unit === undefined ? " rpm" : sp.unit }, function (v) { S.rpm = v; }));
+      rows.push(slider({ id: "speed", label: sp.label || T("speed", "Speed"), min: sp.min || 1, max: sp.max || 30, value: S.rpm, unit: sp.unit === undefined ? " rpm" : sp.unit }, function (v) { S.rpm = v; }));
     }
 
     // Every page has the same four views, opening on 3D. Views a movement leaves out are made by looking at the target
     // from straight in front, above or to the right, as far away as its 3D view.
-    var VN = ["3d", "front", "top", "side"], VL = { "3d": "3D view", front: "Front view", top: "Top view", side: "Side view" };
+    var VN = ["3d", "front", "top", "side"], VL = { "3d": T("v3d", "3D view"), front: T("vFront", "Front view"), top: T("vTop", "Top view"), side: T("vSide", "Side view") };
     (function () {
       var T = def.target || [0, 0, 0], v = def.views, any = v["3d"] || v.front || v.side || v.top;
       var d = Math.hypot(any[0] - T[0], any[1] - T[1], any[2] - T[2]) || 600;
@@ -380,7 +458,7 @@
       var lab = (def.viewLabels && def.viewLabels[n]) || VL[n];
       return h("button", { id: "v-" + n, type: "button", "aria-pressed": String(i === 0), "aria-label": lab, title: lab }, [cubeIcon(n)]);
     });
-    var HINT = "Tap a part to pick it out in the model.";
+    var HINT = T("hint", "Tap a part to pick it out in the model.");
     var cap = h("p", { "class": "cap", id: "cap", "aria-live": "polite", text: HINT });
     var pbtns = def.parts.map(function (p) {
       return h("button", { type: "button", id: "part-" + p.key, "data-k": p.key, "aria-pressed": "false" }, [h("span", { "class": "dot", style: "background:" + (/^#e8e2d0$/i.test(p.color || "") ? "#B8975A" : (p.color || "#8A94A0")) }), p.name]);
@@ -402,8 +480,8 @@
       var b = h("button", { "class": "tab", id: "tab-" + id, type: "button", "aria-expanded": "false", "aria-controls": "panel-" + id }, [icon(ic, 22), h("span", { "class": "tx" }, [h("span", { "class": "ttl", text: title }), sum]), chev]);
       b._sum = sum; return b;
     }
-    var tabParts = tab("parts", IC.layers, "Parts"), tabCtl = tab("ctl", IC.sliders, "Controls");
-    var panelParts = h("div", { "class": "panel", id: "panel-parts", role: "region", "aria-labelledby": "tab-parts" }, [h("div", { "class": "chips", id: "parts", role: "group", "aria-label": "Parts" }, pbtns), cap]);
+    var tabParts = tab("parts", IC.layers, T("parts", "Parts")), tabCtl = tab("ctl", IC.sliders, T("controls", "Controls"));
+    var panelParts = h("div", { "class": "panel", id: "panel-parts", role: "region", "aria-labelledby": "tab-parts" }, [h("div", { "class": "chips", id: "parts", role: "group", "aria-label": T("parts", "Parts") }, pbtns), cap]);
     var panelCtl = h("div", { "class": "panel", id: "panel-ctl", role: "region", "aria-labelledby": "tab-ctl" }, rows);
     var drawer = h("div", { "class": "ctl" }, [tabParts, panelParts, rows.length ? tabCtl : null, rows.length ? panelCtl : null]);
     var read = h("div", { "class": "read" });   // the text; on wide screens it scrolls on its own above the docked sections
@@ -433,34 +511,37 @@
       });
       if (def.speed !== false) parts.push(S.rpm + ((def.speed && def.speed.unit !== undefined) ? def.speed.unit : " rpm"));
       var t = parts.join(", "); if (tabCtl._sum.textContent !== t) tabCtl._sum.textContent = t;
-      var pt = def.parts.length + " to pick out";
+      var pt = T("toPick", "{n} to pick out", { n: def.parts.length });
       def.parts.forEach(function (p) { if (p.key === S.iso) pt = p.name; });
       if (tabParts._sum.textContent !== pt) tabParts._sum.textContent = pt;
     }
     summary();
     app().appendChild(topStrip(def.number, def.title));
     app().appendChild(h("main", { "class": "mv" }, [
-      h("section", { "class": "stage", "aria-label": "3D model" }, [h("div", { "class": "canvas" }, [view,
+      h("section", { "class": "stage", "aria-label": T("model3d", "3D model") }, [h("div", { "class": "canvas" }, [view,
         def.readouts ? h("dl", { "class": "hud" }, def.readouts.map(function (r) { return h("div", {}, [h("dt", { text: r.label }), h("dd", { id: "r-" + r.id, text: "–" })]); })) : null,
-        h("div", { "class": "views", role: "group", "aria-label": "Camera view" }, vbtns), resetBtn, play])]),
+        h("div", { "class": "views", role: "group", "aria-label": T("camera", "Camera view") }, vbtns), resetBtn, play])]),
       h("section", { "class": "sheet" }, [read, drawer])]));
-    [h("h1", {}, [h("span", { "class": "n" }, [h("small", { text: "No. " }), String(def.number)]), def.title]),
+    // Brown's words: in a translation, the translated text, with his English one tap away
+    var quote = !e0.text ? null : !def._text ? brownQuote(e0.text, e0.n) : h("div", { "class": "quote-tr" }, [brownQuote(def._text, e0.n),
+      h("details", { "class": "orig" }, [h("summary", { text: T("original", "Brown's original English") }), h("div", { lang: "en" }, [brownQuote(e0.text, e0.n)])])]);
+    [h("h1", {}, [h("span", { "class": "n" }, [h("small", { text: T("no", "No. ") }), String(def.number)]), def.title]),
       h("p", { "class": "lede", text: def.lede || "" }),
-      h("h2", { text: "How it works" })].concat((def.how || []).map(function (t) { return h("p", { text: t }); }), [
-      e0.text ? h("h2", { text: "In Brown's words" }) : null, figure(), e0.text ? brownQuote(e0.text, e0.n) : null,
+      h("h2", { text: T("how", "How it works") })].concat((def.how || []).map(function (t) { return h("p", { text: t }); }), [
+      e0.text ? h("h2", { text: def._text ? T("brownWordsTr", "In Brown's words") : T("brownWords", "In Brown's words") }) : null, figure(), quote,
       def.note ? h("p", { "class": "note", text: def.note }) : null]).forEach(function (k) { if (k) read.appendChild(k); });
-    app().appendChild(h("nav", { "class": "bar", "aria-label": "Movements" }, [goLink(def.number, -1), randBtn(def.number), goLink(def.number, 1)]));
+    app().appendChild(h("nav", { "class": "bar", "aria-label": T("movementsNav", "Movements") }, [goLink(def.number, -1), randBtn(def.number), goLink(def.number, 1)]));
 
     // Brown's engraving, shown with his words; a tap opens it full size in a dialog (Escape or a tap closes it).
     function figure() {
-      var src = "/ref/" + ("00" + def.number).slice(-3) + ".png", lab = "Brown's figure " + def.number;
-      var img = h("img", { src: src, alt: "Brown's engraving for No. " + def.number + ", " + def.title, loading: "lazy" });
-      var btn = h("button", { type: "button", "class": "fig-open", "aria-label": "Show " + lab + " full size" }, [img]);
+      var src = "/ref/" + ("00" + def.number).slice(-3) + ".png", lab = T("fig", "Brown's figure {n}", { n: def.number });
+      var img = h("img", { src: src, alt: T("figAlt", "Brown's engraving for No. {n}, {title}", { n: def.number, title: def.title }), loading: "lazy" });
+      var btn = h("button", { type: "button", "class": "fig-open", "aria-label": T("figShow", "Show {lab} full size", { lab: lab }) }, [img]);
       var fig = h("figure", { "class": "fig" }, [btn, h("figcaption", { text: lab })]);
       img.addEventListener("error", function () { if (fig.parentNode) fig.parentNode.removeChild(fig); });
       btn.addEventListener("click", function () {
         var big = h("img", { src: src, alt: img.alt });
-        var dlg = h("dialog", { "class": "fig-dlg", "aria-label": lab }, [big, h("p", { text: lab + ". Tap anywhere or press Escape to close." })]);
+        var dlg = h("dialog", { "class": "fig-dlg", "aria-label": lab }, [big, h("p", { text: lab + T("figClose", ". Tap anywhere or press Escape to close.") })]);
         document.body.appendChild(dlg);
         dlg.addEventListener("click", function () { dlg.close(); });
         dlg.addEventListener("close", function () { if (dlg.parentNode) dlg.parentNode.removeChild(dlg); btn.focus(); });
@@ -478,7 +559,7 @@
 
     // ---------- scene ----------
     var THREE = window.THREE;
-    if (!THREE) { view.textContent = "The 3D library could not load. Reload the page to try again."; current = function () { window.removeEventListener("keydown", keys); if (wide && wide.removeEventListener) wide.removeEventListener("change", syncDrawer); }; return; }
+    if (!THREE) { view.textContent = T("no3d", "The 3D library could not load. Reload the page to try again."); current = function () { window.removeEventListener("keydown", keys); if (wide && wide.removeEventListener) wide.removeEventListener("change", syncDrawer); }; return; }
     var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, 10, 8000);
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: THUMB });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -512,6 +593,7 @@
       }
     };
     theme();
+    if (def._values) { var plab = ctx.P.label; ctx.P.label = function (text) { var a = [].slice.call(arguments); a[0] = tv(def, text); return plab.apply(this, a); }; }   // labels drawn in the scene
     var oneSided = function () {};
     def.build(ctx);
     // Part materials are two-sided so open shells (half sections, strips) show both faces. On a closed solid that

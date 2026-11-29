@@ -80,6 +80,10 @@ svg{display:block}
 .sheet p{margin:0 0 14px;max-width:62ch}
 .sheet h2 + p{margin-top:0}
 .sheet blockquote{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--rule);color:var(--soft);max-width:60ch}
+/* a translated quote: Brown's English folds out underneath */
+.sheet .orig{margin:-6px 0 14px;max-width:60ch}
+.sheet .orig summary{cursor:pointer;color:var(--soft);font-size:.92em}
+.sheet .orig blockquote{margin-top:8px}
 .note{font-size:14px;color:var(--soft);line-height:1.5;margin-top:22px !important}
 
 /* drawers: one row on top of the navigation bar, Parts and Controls; each opens upward over the text only */

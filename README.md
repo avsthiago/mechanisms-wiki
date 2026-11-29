@@ -1,3 +1,5 @@
+**English** · [Português (Brasil)](README.pt-BR.md)
+
 <h1 align="center">mechanisms.wiki</h1>
 
 <p align="center">
