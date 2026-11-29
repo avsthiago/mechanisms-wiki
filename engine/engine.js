@@ -527,11 +527,15 @@
       if (drawing.parentNode) drawing.parentNode.classList.toggle("show-drawing", on);
     }
     engBtn.addEventListener("click", function () { showDrawing(!drawingOn); });
-    var keepDrawing = drawingPref; showDrawing(false);
+    // Coming from a movement shown as a drawing: show this one's drawing at once, so the model never flashes up first.
+    var keepDrawing = drawingPref; showDrawing(keepDrawing);
     (function () {
       var probe = new Image();
-      probe.onload = function () { if (keepDrawing && engBtn.parentNode) { drawingOn = false; showDrawing(true); } };   // came here from a movement shown as a drawing
-      probe.onerror = function () { if (engBtn.parentNode) engBtn.parentNode.removeChild(engBtn); drawingPref = keepDrawing; };   // no engraving: show the model, but keep the choice for the next one
+      probe.onerror = function () {   // no engraving: no button, show the model, but keep the choice for the next movement
+        if (engBtn.parentNode) engBtn.parentNode.removeChild(engBtn);
+        if (drawingOn) showDrawing(false);
+        drawingPref = keepDrawing;
+      };
       probe.src = figSrc();
     })();
     app().appendChild(topStrip(def.number, def.title));
@@ -549,6 +553,7 @@
       e0.text ? h("h2", { text: def._text ? T("brownWordsTr", "In Brown's words") : T("brownWords", "In Brown's words") }) : null, figure(), quote,
       def.note ? h("p", { "class": "note", text: def.note }) : null]).forEach(function (k) { if (k) read.appendChild(k); });
     app().appendChild(h("nav", { "class": "bar", "aria-label": T("movementsNav", "Movements") }, [goLink(def.number, -1), randBtn(def.number), goLink(def.number, 1)]));
+    if (drawingOn) drawing.parentNode.classList.add("show-drawing");   // the drawing was chosen before the page was put together
 
     // Brown's engraving, shown with his words; a tap opens it full size in a dialog (Escape or a tap closes it).
     function figSrc() { return "/ref/" + ("00" + def.number).slice(-3) + ".png"; }
