@@ -1,0 +1,24 @@
+M507.tr(506, {
+  title: "Trem epicicloidal com as duas pontas em movimento",
+  lede: "Uma manivela aciona dois conjuntos de engrenagens em sentidos opostos, quase na mesma velocidade. Um braço entre eles, com duas engrenagens pequenas, recolhe só o que sobra. Assim, uma manivela rápida dá um giro bem lento e forte do braço.",
+  alt: "Um eixo na vertical numa armação, com um eixo de acionamento chegando pela esquerda. O eixo de acionamento tem duas engrenagens cônicas, uma grande e uma menor. A grande aciona uma engrenagem grande no alto do eixo vertical, e a menor, uma engrenagem grande embaixo. Entre elas, um braço no eixo vertical leva um par de engrenagens cônicas pequenas que engrenam com uma engrenagem pequena em cima e uma de tamanho médio embaixo.",
+  parts: {
+    crank: { name: "Eixo de acionamento", note: "O eixo na horizontal, com a manivela. Tem duas engrenagens cônicas. Uma aciona a engrenagem grande de cima e a outra, a engrenagem grande de baixo." },
+    lower: { name: "Engrenagens de baixo", note: "Uma engrenagem grande e outra menor em cima dela, unidas. Giram soltas no eixo vertical." },
+    upper: { name: "Engrenagem grande de cima", note: "Acionada pelo eixo de acionamento no sentido contrário ao das engrenagens de baixo. Um tubo desce dela em direção à engrenagem pequena de cima." },
+    f: { name: "Engrenagem pequena de cima", note: "Fica voltada para baixo, sobre a menor das duas engrenagens do braço. Ou ela é unida à engrenagem grande de cima ou fica solta." },
+    planet: { name: "Engrenagens do braço", note: "Duas engrenagens unidas que giram no braço. A maior engrena com as engrenagens de baixo e a menor, com a engrenagem pequena de cima." },
+    arm: { name: "Braço e eixo vertical", note: "O braço é preso ao eixo vertical. Observe a porca vermelha na ponta dele para ver como ele gira devagar." }
+  },
+  controls: { top: { label: "Engrenagem grande de cima", options: { joined: "Unida à engrenagem pequena de cima", shaft: "Presa ao eixo vertical" } } },
+  readouts: { c: "Engrenagens de baixo", f: "Pequena de cima", a: "Braço" },
+  speed: { label: "Velocidade da manivela" },
+  how: [
+    "Gire a manivela. Uma das engrenagens dela aciona a engrenagem grande de cima, e a outra, a engrenagem grande de baixo. Elas são acionadas por bordas opostas, então giram em sentidos opostos. Cada uma leva uma engrenagem menor que fica de frente para o braço, no meio.",
+    "O par de engrenagens do braço fica preso entre as duas. Se a de cima e a de baixo o empurrassem com a mesma força, o par só giraria e o braço ficaria parado. Os dois empurrões não são exatamente iguais, então o braço anda devagar, pela pequena diferença. Isso é a soma de dois movimentos, um deles para trás.",
+    "Brown dá outro jeito de ligar. Prenda a engrenagem grande de cima ao eixo vertical, para ela girar o braço diretamente, e deixe a engrenagem pequena de cima solta. Agora os movimentos se somam em vez de se cancelarem, e a engrenagem pequena de cima gira mais rápido que todas. Experimente os dois e compare os números na tela."
+  ],
+  note: "Este modelo foi refeito a partir do desenho de Brown. O desenho mostra o braço um pouco acima do eixo de acionamento; aqui eles ficam no mesmo nível, e as engrenagens do meio são um pouco menores para o braço poder passar pelas engrenagens do eixo de acionamento. O formato da armação, os tamanhos e o número de dentes foram inventados. O modelo não mostra o pino ou o parafuso que uniria a engrenagem grande de cima à pequena ou ao eixo.",
+  values: {},
+  text: "Outro trem epicicloidal em que nem a primeira nem a última roda é fixa. m, n, é um eixo ao qual está firmemente preso o braço que leva o trem, k, l, que leva as duas rodas, d, e, presas uma à outra, mas girando no próprio braço. As rodas, b e c, são unidas e giram juntas, livremente sobre o eixo, m, n; as rodas, f e g, também são presas uma à outra, mas giram juntas livremente sobre o eixo, m, n. As rodas, c, d, e e f, constituem um trem epicicloidal do qual c é a primeira e f a última roda. Um eixo, A, é empregado como acionador e tem firmemente preso a ele duas rodas, a e h, das quais a primeira engrena com a roda, b, e assim comunica movimento à primeira roda, c, do trem epicicloidal, e a roda, h, aciona a roda, g, que assim dá movimento à última roda, f. O movimento comunicado desse modo às duas pontas do trem produz um movimento resultante do braço, k, l, e do eixo, m, n. Este trem pode ser modificado; por exemplo, suponha-se que as rodas, g e f, sejam desunidas, que g seja fixada ao eixo, m, n, e que f apenas gire solta nele. O eixo acionador, A, comunicará como antes movimento à primeira roda, c, do trem epicicloidal por meio das rodas, a e b, e fará também, por h, a roda, g, o eixo, m, n, e o braço que leva o trem, k, l, girarem, e a rotação resultante será dada à roda solta, f."
+});
