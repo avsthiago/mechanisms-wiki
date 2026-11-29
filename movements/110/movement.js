@@ -37,9 +37,12 @@ M507.define({
     var tip = wl.tip, root = wl.root;                  // 22.5 and 16.8
     P.at(P.cylX(root, 55, c.mat("roller")), 2.5, 0, 0, o.roller);   // smooth middle x -25..30, ends meet the thread cores
     P.at(P.box(40, 1.3, 4, c.mat("roller", "mark")), 2.5, root + .15, 0, o.roller);   // red stripe x -17.5..22.5, y root-0.5..root+0.8
+    // journals (r 8) through the bearing holes (r 10) in both plates: left x -190..-150 meets the drive shaft, right x 150..196 shows past the plate
+    P.at(P.cylX(8, 40, c.mat("roller")), -170, 0, 0, o.roller);
+    P.at(P.cylX(8, 46, c.mat("roller")), 173, 0, 0, o.roller);
     // drive: shaft and disc beyond the left plate
     var drive = new T.Group(); scene.add(drive); o.drive = drive;
-    P.at(P.cylX(8, 40, c.mat("roller")), -210, 0, 0, drive);        // x -230..-190, starts on the plate face
+    P.at(P.cylX(8, 40, c.mat("roller")), -210, 0, 0, drive);        // x -230..-190, from the plate's outer face, where it meets the roller's journal
     P.at(P.cylX(28, 12, c.mat("roller")), -216, 0, 0, drive);       // disc x -222..-210
     P.at(P.box(1.3, 20, 4, c.mat("roller", "mark")), -222.15, 18, 0, drive);   // red stripe x -222.8..-221.5, sunk 0.5 in the disc face
 
@@ -71,8 +74,12 @@ M507.define({
     var eye = P.hoop(8, 1.8, gd); eye.position.set(0, 90, SZ); car.add(eye);   // ring y 80.2..99.8, bottom meets post top
 
     // fixed frame
-    P.at(P.box(40, 180, 90, c.fixed), -170, -10, 0, scene);   // left plate x -190..-150, y -100..80, z -45..45
-    P.at(P.box(40, 180, 90, c.fixed), 170, -10, 0, scene);    // right plate x 150..190
+    // plates x -190..-150 and 150..190, y -100..80, z -45..45, each with a round bearing hole (r 10) the roller's journal runs through
+    var hole = []; for (var i = 0; i < 24; i++) hole.push([10 * Math.cos(i * Math.PI / 12), 10 * Math.sin(i * Math.PI / 12)]);
+    [-190, 150].forEach(function (x0) {
+      var pl = P.outlinePlate({ points: [[-45, -100], [45, -100], [45, 80], [-45, 80]], holes: [hole], depth: 40, z0: x0, material: c.fixed });
+      pl.rotation.y = Math.PI / 2; scene.add(pl);                // local z x0..x0+40 becomes x x0..x0+40
+    });
     P.at(P.box(520, 12, 190, c.fixed), 0, -106, 15, scene);   // base x -260..260, y -112..-100, z -80..110; plates stand on y -100
     [-1, 1].forEach(function (k) {
       var ring = P.hoop(9, 3, c.fixed); ring.rotation.y = Math.PI / 2; ring.position.set(k * 170, SY, SZ); scene.add(ring);   // ring x ±173..±167, inner r 6, rod r 5

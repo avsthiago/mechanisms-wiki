@@ -6,8 +6,8 @@ M507.define({
   parts: [
     { key: "disc", color: "#5E7387", name: "Disc with pins", note: "Turns steadily. Each pin lifts the foot of the drop, then slips out from under it." },
     { key: "star", color: "#C8873A", name: "Star wheel", note: "The counting wheel. It only moves when the pawl pushes it. Watch the red mark to count the jumps." },
-    { key: "pawl", color: "#C2503F", name: "Pawl", note: "A finger that pushes the star, called a pawl. It hangs from the screw on the drop, with its point in a gap of the star." },
-    { key: "drop", color: "#D9B13B", name: "Drop", note: "A lever held by the flat spring at its left end. Its pointed foot rests on a pin. It carries the screw that the pawl hangs from." },
+    { key: "pawl", color: "#C2503F", name: "Pawl", note: "A finger that pushes the star, called a pawl. It hangs from the screw on the drop. Its round belly hangs over the disc, so the pins lift it too." },
+    { key: "drop", color: "#D9B13B", name: "Drop", note: "A lever held by the flat spring at its left end. The pins lift its pointed foot. It carries the screw the pawl hangs from, and a small pin that comes down on the pawl's arm." },
     { key: "spring", color: "#4FA58A", name: "Spring", note: "A flat strip of springy steel. It bends as the drop is lifted, then throws the drop down again." }
   ],
   controls: [{ id: "pins", label: "Pins on the disc", value: "3", options: [["1", "1 pin"], ["2", "2 pins"], ["3", "3 pins"]] }],
@@ -16,16 +16,17 @@ M507.define({
   views: { "3d": [300, 170, 700], front: [-20, 5, 800], side: [800, 20, -15] },
   target: [-20, 5, -15],
   how: [
-    "The disc turns all the time. A pin comes up under the pointed foot of the yellow drop and lifts it slowly. The flat spring at the left bends. The screw rises with the drop and pulls the red pawl up out of its gap. The point of the pawl climbs over one point of the star and falls into the next gap.",
-    "Then the pin slips out from under the foot. Nothing holds the drop up now, so the spring throws it down very fast. The pawl comes down with it and pushes the star round by one point. The star then waits, still, until the next pin arrives.",
+    "The disc turns all the time. A pin comes up under the yellow drop and the round belly of the red pawl and lifts them both slowly. The flat spring at the left bends. The point of the pawl rises up out of its gap.",
+    "The pin slips out from under the pawl's belly first. The pawl falls, and its point drops into the next gap of the star. A moment later the pin slips out from under the drop's foot. The spring throws the drop down very fast. The pawl's point is caught in its gap, so it pushes the star round by one point. The small pin on the drop comes down on the pawl's arm and holds the point deep in the gap. The star then waits, still, until the next pin arrives.",
     "However slowly the disc turns, each jump is just as quick, so the count is easy to read. Try 1 pin, then 3. Count how many points the star moves for each turn of the disc."
   ],
-  note: "This model is rebuilt from Brown's drawing. Brown says the drop and pawl are carried by a spring at the left, so here the whole drop swings on that spring. The big screw rides on the drop and is the pawl's hinge. If the screw were fixed to the plate, the pawl could never reach the next gap. Brown says the pins lift the pawl as well. Here they lift only the drop, and the pawl climbs over the point by itself. The small pin on the drop only rests on the pawl's arm. The plate, the block that holds the spring and all the sizes were made up.",
+  note: "This model is rebuilt from Brown's drawing. Brown says the drop and pawl are carried by a spring at the left, so here the whole drop swings on that spring. The big screw rides on the drop and is the pawl's hinge. If the screw were fixed to the plate, the pawl could never reach the next gap. Brown draws the pawl flat beside the star. Here it sits just in front of the star, and only its point reaches back into the gaps. That way its belly can pass over the star's points when the pawl falls. The plate, the block that holds the spring and all the sizes were made up.",
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, K = this.geom(), o = this.o, i;
     o.pins = [];
-    // Layers along z, back to front: plate face -36; disc -34..-26 with pins reaching to 2; drop -20..-12; star and pawl -8..2.
+    // Layers along z, back to front: plate face -36; disc -34..-26 with pins reaching to 13; drop -20..-12; star -8..2;
+    // pawl 4..12 in front of the star (clear of its face at 2 and its mark at 3.5), with only its point reaching back to -8, into the star's gaps.
     var sp = [];
     for (i = 0; i < K.N; i++) { sp.push([K.RT * Math.cos(i * K.st), K.RT * Math.sin(i * K.st)], [K.RR * Math.cos(i * K.st + K.h), K.RR * Math.sin(i * K.st + K.h)]); }
     o.star = new T.Group(); o.star.position.set(K.SX, K.SY, 0); scene.add(o.star);
@@ -37,16 +38,17 @@ M507.define({
     // drop: swings about the middle of the flat spring. It carries the screw (the pawl's hinge) and the small pin
     o.drop = new T.Group(); o.drop.position.set(K.OX, K.OY, 0); scene.add(o.drop);
     o.drop.add(P.outlinePlate({ points: K.drop, depth: 8, z0: -20, material: c.mat("drop") }));  // drop z -20..-12
-    P.at(P.cylZ(6, 14, c.mat("drop", "dark")), K.hx, K.hy, -5, o.drop);                       // screw shank z -12..2, from the drop's front face through the pawl's eye
-    P.at(P.cylZ(15, 4, c.mat("drop", "dark")), K.hx, K.hy, 4, o.drop);                        // screw head z 2..6, on the pawl's front face
-    var slot = P.at(P.box(24, 3, 1, c.mat("drop", "light")), K.hx, K.hy, 7, o.drop);          // slot z 6.5..7.5, lifted off the head
+    P.at(P.cylZ(6, 24, c.mat("drop", "dark")), K.hx, K.hy, 0, o.drop);                        // screw shank z -12..12, from the drop's front face through the pawl's eye
+    P.at(P.cylZ(15, 4, c.mat("drop", "dark")), K.hx, K.hy, 14, o.drop);                       // screw head z 12..16, on the pawl's front face
+    var slot = P.at(P.box(24, 3, 1, c.mat("drop", "light")), K.hx, K.hy, 17, o.drop);         // slot z 16.5..17.5, lifted off the head
     slot.rotation.z = .9;
-    P.at(P.cylZ(4, 15, c.mat("drop", "dark")), K.stud[0], K.stud[1], -4.5, o.drop);           // small pin z -12..3, from the drop's front face, beside the pawl's arm
+    P.at(P.cylZ(4, 25, c.mat("drop", "dark")), K.stud[0], K.stud[1], .5, o.drop);             // small pin z -12..13, from the drop's front face, above the pawl's arm
 
     // pawl: hangs from the screw, in the star's layer
     var eye = []; for (i = 0; i < 16; i++) eye.push([6.5 * Math.cos(i * Math.PI / 8), 6.5 * Math.sin(i * Math.PI / 8)]);
     o.pawl = new T.Group(); scene.add(o.pawl);
-    o.pawl.add(P.outlinePlate({ points: K.pawl, depth: 10, z0: -8, holes: [eye], material: c.mat("pawl") }));   // pawl z -8..2
+    o.pawl.add(P.outlinePlate({ points: K.pawl, depth: 8, z0: 4, holes: [eye], material: c.mat("pawl") }));     // pawl z 4..12
+    o.pawl.add(P.outlinePlate({ points: K.beak, depth: 12, z0: -8, material: c.mat("pawl") }));                 // its point z -8..4, meeting the back face
 
     // flat spring: one end in a fixed block, the other fixed to the front of the drop's tail
     o.blade = P.flatStrip({ points: this.blade(0), thick: 3, width: 8, material: c.mat("spring") });
@@ -60,9 +62,9 @@ M507.define({
     P.at(P.cylZ(5, 2, c.mat("disc")), 0, 0, -35, o.disc);                                     // shaft z -36..-34, plate face to disc back
     P.at(P.cylZ(14, 4, c.mat("disc")), 0, 0, -24, o.disc);                                    // hub z -26..-22
     P.at(P.box(60, 5, 1, c.mat("disc", "dark")), 46, 0, -25, o.disc);                         // dark stripe z -25.5..-24.5, lifted off the face, from the hub outwards
-    for (i = 0; i < 3; i++) {                                                                  // pins z -26..2, from the disc's face through the drop's layer
+    for (i = 0; i < 3; i++) {                                                                  // pins z -26..13, from the disc's face past the pawl's front
       var pin = P.at(new T.Group(), 0, 0, 0, o.disc); o.pins.push(pin);
-      P.at(P.cylZ(K.rp, 28, c.mat("disc", "dark")), 0, 0, -12, pin);
+      P.at(P.cylZ(K.rp, 39, c.mat("disc", "dark")), 0, 0, -6.5, pin);
     }
 
     // supports
@@ -82,6 +84,7 @@ M507.define({
   // run two pins past, so the model opens exactly as it rests between jumps
   settle: function () {
     var o = this.o; o.th = 0; o.w = 0; o.ps = this.K.gs; o.pv = 0; o.da = 0; o.phi = 47 * Math.PI / 180;
+    while (this.pawlStar(0, o.ps, o.phi)) o.phi -= .005;                     // start with the pawl's point in a gap
     while (o.da < 4 * Math.PI / 3) this.phys(.004, .63, 3);
     o.da = 0; o.phi0 = o.phi;
   },
@@ -89,20 +92,26 @@ M507.define({
   // Shapes and sizes. No drawing here, so the same numbers serve the picture and the contact tests.
   geom: function () {
     var K = this.K = { SX: -46, SY: -66, RT: 92, RR: 68, N: 12, DX: 126, DY: -10, RPIN: 80, rp: 6, OX: -206, OY: 64, HX: -68.8, HY: 143.9,
-      g0: 220 * Math.PI / 180, gs: 12.4 * Math.PI / 180, G: 80, ks: 60, pre: .3, cd: 3 };
+      tip: [51, -156.9], g0: 220 * Math.PI / 180, gs: 6.5 * Math.PI / 180, G: 80, ks: 60, pre: .3, cd: 3 };
     K.st = 2 * Math.PI / K.N; K.h = K.st / 2;
     function arc(cx, cy, r, a0, a1, n) { var p = [], i, a; for (i = 0; i <= n; i++) { a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return p; }
-    // pawl, drawn at rest about its hinge (the screw): eye, arm, lobe, and a narrow beak whose point sits in the star's gap
-    var body = [[72, -18]].concat(arc(94, -74, 38, 95, -38, 10), [[126, -100]], [ [110, -112], [90, -114], [72, -116], [51, -156.9], [52.5, -100], [50, -70]]);
-    K.pawl = arc(0, 0, 22, -75, -365, 20).concat([[50, -10]], body, [[40, -46], [26, -32]]);
-    K.body = body;
-    K.probe = [];
-    var b0 = body.length - 7;                                                // the lobe's underside starts at (126, -100)
-    for (var i = b0; i < b0 + 5; i++) {                                           // points along the lobe's underside and both edges of the beak, about 3 apart
-      var a = body[i], b = body[i + 1], m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3), j;
+    // pawl, drawn at rest about its hinge (the screw), as Brown draws it: a ring round the screw, a thin arm, and a teardrop
+    // with its point at the lower left. The point sits in the star's gap. The round belly hangs over the disc, where the pins lift it:
+    // at rest the belly's lowest curve (centre 97.5, -140.8, radius 22) is world (44, 15), just above the pin where it first lifts the foot.
+    // The pin slides out from under the belly long before it leaves the foot.
+    var cg = Math.cos(K.gs), sg = Math.sin(K.gs), bx = 44 - K.HX, by = 15 - K.HY, B = [cg * bx + sg * by, -sg * bx + cg * by];
+    var T = K.tip, body = [[66, -21], [94, -19], [118, -24], [136, -36], [146, -54], [148, -76], [141, -100], [129, -120]].concat(
+      arc(B[0], B[1], 22, -10, -130, 8), [T, [53, -135], [56, -110], [59, -85], [62, -60], [62, -45]]);
+    K.B = B;
+    K.pawl = arc(0, 0, 22, -75, -365, 20).concat([[50, -10]], body, [[44, -28], [24, -22]]);   // arm top passes y -7.1 at x 40, under the small pin
+    K.body = K.pawl;
+    // the point: the only part in the star's layer, inside the teardrop's outline
+    K.beak = [T, [54, -130], [57, -100], [66, -104], [70, -130], [68, -155.8]];
+    K.probe = [];                                                            // points about 3 apart round the point
+    for (var i = 0; i < K.beak.length; i++) {
+      var a = K.beak[i], b = K.beak[(i + 1) % K.beak.length], m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3), j;
       for (j = 0; j < m; j++) K.probe.push([a[0] + (b[0] - a[0]) * j / m, a[1] + (b[1] - a[1]) * j / m]);
     }
-    K.probe.push(body[b0 + 5]);
     // drop, drawn at rest in world coordinates, then moved so its origin is the spring's bending point
     var foot = [[54, 100], [67, 86], [66, 62], [54, 30], [56, -20], [34, 20], [14, 56]];   // the pointed foot; its tip rides on a pin
     // As Brown draws it, a broad triangle: tail at the left, the screw's boss at the top, the pointed foot at the right, and an arch over the star
@@ -112,7 +121,6 @@ M507.define({
     K.drop = dw.map(loc); K.foot = foot.map(loc);
     K.hx = K.HX - K.OX; K.hy = K.HY - K.OY;
     // the pawl rests turned gs from how it is drawn; the small pin sits on top of its arm in that pose (arm top y -7.1 at x 40, stud radius 4)
-    var cg = Math.cos(K.gs), sg = Math.sin(K.gs);
     K.stud = [K.HX + 40 * cg + 3.1 * sg - K.OX, K.HY + 40 * sg - 3.1 * cg - K.OY];
     this.o = { th: 0, w: 0, ps: 0, pv: 0, phi: 47 * Math.PI / 180, da: 0 };
     return K;
@@ -141,9 +149,10 @@ M507.define({
     for (i = 0; i < n; i++) { var p = this.pinAt(i, n), x = p[0] - K.OX, y = p[1] - K.OY, lx = c * x + s * y, ly = -s * x + c * y; if (lx > 200 && this.pinIn(K.foot, lx, ly)) return true; }
     return false;
   },
+  // does a pin touch the pawl's teardrop?
   pawlPin: function (th, ps, n) {
     var K = this.K, H = this.hinge(th), c = Math.cos(ps), s = Math.sin(ps), i;
-    for (i = 0; i < n; i++) { var p = this.pinAt(i, n), x = p[0] - H[0], y = p[1] - H[1], lx = c * x + s * y, ly = -s * x + c * y; if (lx > 40 && this.pinIn(K.body, lx, ly)) return true; }
+    for (i = 0; i < n; i++) { var p = this.pinAt(i, n), x = p[0] - H[0], y = p[1] - H[1]; if (this.pinIn(K.body, c * x + s * y, -s * x + c * y)) return true; }
     return false;
   },
   pawlStar: function (th, ps, phi) {
@@ -154,7 +163,7 @@ M507.define({
     }
     for (i = 0; i < K.N; i++) {                                              // a point of the star inside the pawl
       var a = phi + i * K.st, x = K.SX + K.RT * Math.cos(a) - H[0], y = K.SY + K.RT * Math.sin(a) - H[1], lx = c * x + s * y, ly = -s * x + c * y;
-      if (lx > 45 && lx < 140 && ly < -15 && ly > -160 && this.pip(K.body, lx, ly)) return true;
+      if (this.pip(K.beak, lx, ly)) return true;
     }
     return false;
   },
@@ -168,30 +177,33 @@ M507.define({
   phys: function (h, wd, n) {
     var K = this.K, o = this.o, self = this;
     o.da += wd * h;
-    // drop: the spring throws it down onto its stop; a pin under the foot holds it up
+    // drop: the spring throws it down onto its stop. A pin holds it up, either under its foot
+    // or under the pawl's tail while the pawl's arm presses up on the small pin.
     o.w += (-K.ks * (o.th + K.pre) - K.cd * o.w) * h;
     var th = o.th + o.w * h;
     if (th < 0) { th = 0; o.w = 0; }
-    if (this.footHit(th, n)) { var t2 = this.seek(function (a) { return self.footHit(a, n); }, th, .3); if (t2 !== null) th = t2; o.w = Math.max(0, (th - o.th) / h); }
-    // pawl: hangs from the screw and falls until its point meets the star; the stud stops it swinging out too far
+    function lift(a) { return self.footHit(a, n) || self.pawlPin(a, a + K.gs, n); }
+    if (lift(th)) { var t2 = this.seek(lift, th, .3); if (t2 !== null) th = t2; o.w = Math.max(0, (th - o.th) / h); }
+    // pawl: hangs from the screw and falls by its weight. The small pin on the drop stops it swinging up past its arm.
+    var top = th + K.gs, phi = o.phi, ps;
     o.pv -= K.G * h;
-    var ps = o.ps + o.pv * h, top = th + K.gs, phi = o.phi;
-    if (ps > top) { ps = top; o.pv = 0; }
+    ps = o.ps + o.pv * h;
+    if (ps >= top) { ps = top; o.pv = 0; }                                   // the small pin carries the pawl, or strikes it as the drop falls
     function hit(a) { return self.pawlStar(th, a, phi) || self.pawlPin(th, a, n); }
     if (hit(ps)) {
       o.pv = 0;
-      var a = this.seek(hit, ps, Math.min(.06, top - ps));                   // swing out a little: riding over a point, or lifted by a pin
-      if (a === null) a = this.seek(hit, ps, -.06);                          // or slide further into the gap
+      var fall = th < o.th, lim = fall ? .03 : 1, up = Math.min(lim, top - ps), a = this.seek(hit, ps, up);   // swing up just clear: resting on the star, or lifted by a pin
+      if (a === null && up < lim && !hit(top)) a = top;
       if (a !== null) ps = a;
-      else {                                                                 // wedged in the gap: the pawl pushes the star round
-        var f = null, d, b, hd = function (x) { return self.pawlStar(th, x, phi - d) || self.pawlPin(th, x, n); };
-        for (d = .003; d < .15 && f === null; d += .003) {                   // smallest turn of the star that lets the point sit in the gap again
-          b = hd(ps) ? this.seek(hd, ps, .012) : ps; if (b === null) b = this.seek(hd, ps, -.012);
-          if (b !== null) { f = d; ps = b; }
+      else if (fall) {                                                       // the point is wedged in its gap as the drop falls: it drives the star
+        var d, f = null, b;
+        for (d = .002; d < .2 && f === null; d += .002) {
+          b = this.pawlStar(th, ps, phi - d) ? this.seek(function (x) { return self.pawlStar(th, x, phi - d); }, ps, Math.min(.012, top - ps)) : ps;
+          if (b !== null && !self.pawlPin(th, b, n)) { f = d; ps = b; }
         }
         if (f !== null) o.phi = phi - f;
-        else { th = o.th; ps = o.ps; o.w = 0; }                              // nothing gives: the drop waits
-      }
+        else { th = o.th; ps = o.ps; o.w = 0; }
+      } else { th = o.th; ps = o.ps; o.w = 0; }                              // nothing gives: the drop waits
     }
     o.th = th; o.ps = ps;
   },

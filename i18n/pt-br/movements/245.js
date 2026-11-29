@@ -13,7 +13,7 @@ M507.tr(245, {
     "Agora o pino está embaixo da parte reta da fenda. O tubo pode ser puxado para cima, reto. Para colocá-lo de volta, empurre até o pino chegar ao fundo da fenda e depois torça para o outro lado.",
     "Depois de torcido, o pino fica sob o teto da parte lateral da fenda, então puxar o tubo não o faz sair. Só uma torção de volta até a ponta aberta o solta. Rode o ciclo e observe o pino a cada vez."
   ],
-  note: "Este modelo foi refeito a partir do desenho de Brown. Brown desenha um pino e uma fenda, com o encaixe cortado ao meio. O encaixe é desenhado como uma casca fina. O tamanho, o comprimento da fenda e a quantidade de torção foram inventados. O encaixe tem um fundo para parecer fechado.",
+  note: "Este modelo foi refeito a partir do desenho de Brown. Brown desenha um pino e uma fenda, com o encaixe cortado ao meio. As paredes do encaixe e do tubo ganharam espessura. O tamanho, o comprimento da fenda e a quantidade de torção foram inventados. O encaixe tem um fundo para parecer fechado.",
   values: {},
   text: "Junta de baioneta. Ao girar a peça A, ela se solta da fenda em forma de L no encaixe B, e então pode ser retirada."
 });

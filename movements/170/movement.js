@@ -21,7 +21,7 @@ M507.define({
     "The arms cross at the hinge. So when the balls swing out, the other ends of the arms swing in. Two short links join those ends to the rod. The rod is pulled down, and the steam valve closes a little. When the engine slows, the balls drop, the rod rises and the valve opens.",
     "Move the speed slider up and watch the balls and the rod. Below a certain speed the balls just hang. Then try a stronger spring on the rod. The balls need more speed to move it."
   ],
-  note: "This model is rebuilt from Brown's drawing. The frame, the bearings, the gear sizes, the ball weight, the rod spring and the rod's top end were made up. Stops keep the balls from touching and from going too high. The curved bar in the drawing is made as two halves that slide past each other. The valve is not shown.",
+  note: "This model is rebuilt from Brown's drawing. The frame, the bearings, the gear sizes, the ball weight, the rod spring and the rod's top end were made up. Stops keep the balls from touching and from going too high. The curved bar in the drawing is made as two halves that slide past each other. The valve is not shown. The turning is drawn four times slower than the speed shown, so your eye can follow it. The balls swing out as they would at the real speed.",
 
   K: { L: 208, LU: 75, LK: 63, R: 44, PMIN: .25, PMAX: .9, M: 1, G: 9.81, B: .8, YA: -300, RG: 36 },
 
@@ -100,7 +100,7 @@ M507.define({
         if (o.phi < K.PMIN) { o.phi = K.PMIN; if (o.pd < 0) o.pd = 0; }
         if (o.phi > K.PMAX) { o.phi = K.PMAX; if (o.pd > 0) o.pd = 0; }
       }
-      o.th += o.ws * dt;
+      o.th += o.ws * dt / 4;                             // drawn four times slower than it runs: at full speed the gear teeth would move about half a tooth per screen frame and seem to run backwards
     }
     var yr = this.place();
     S.set("ang", Math.round(o.phi * 180 / Math.PI) + "°");

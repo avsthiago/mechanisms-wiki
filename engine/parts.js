@@ -26,6 +26,12 @@ window.M507Parts = function (THREE) {
     arc: function (r, tube, angle, m) { return mesh(new THREE.TorusGeometry(r, tube, 10, 32, angle), m); },
     /** Hoop in the XY plane (axis Z). */
     hoop: function (r, tube, m) { return mesh(new THREE.TorusGeometry(r, tube, 12, 72), m); },
+    /** Hollow tube on the Y axis, centred on the origin: wall from radius rIn to rOut, length len, ends closed by flat rings.
+        For a pin that slides or turns inside it (a guide, a sleeve, a bushing). */
+    tubeY: function (rIn, rOut, len, m) {
+      var h = len / 2, pts = [new THREE.Vector2(rIn, -h), new THREE.Vector2(rOut, -h), new THREE.Vector2(rOut, h), new THREE.Vector2(rIn, h), new THREE.Vector2(rIn, -h)];
+      return mesh(new THREE.LatheGeometry(pts, 40), m);
+    },
 
     /** Spur gear. Axis local Z, centred on the origin.
         o: {teeth, module (default 8), width (default 16), bore (default 0), holes (optional list of THREE.Path cut

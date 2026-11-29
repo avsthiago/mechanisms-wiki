@@ -2,11 +2,10 @@ M507.define({
   number: 115,
   title: "Two pinions and a double rack",
   lede: "Two equal small gears, called pinions, sit one above the other, with their teeth locked together. A frame with teeth on its top and bottom edges surrounds them. When the pinions turn, both edges of the frame are pushed the same way, so the frame slides along evenly.",
-  alt: "Two gears stacked one above the other, meshed together, inside an oval frame. The frame has teeth along its inner top and bottom edges, and each gear meshes with one of them. A handle on the upper gear rocks to and fro, and a red stripe marks each gear.",
+  alt: "Two gears stacked one above the other, meshed together, inside an oval frame. The frame has teeth along its inner top and bottom edges, and each gear meshes with one of them. The upper gear rocks to and fro, and a red stripe marks each gear.",
   parts: [
     { key: "pin", color: "#5E7387", name: "Two pinions", note: "Two gears of the same size, locked together, so they turn opposite ways. Watch the red stripes." },
-    { key: "rack", color: "#C8873A", name: "Double rack", note: "A frame with a row of teeth on its top edge and another on its bottom edge. Each row meshes with one pinion, and the whole frame slides sideways." },
-    { key: "handle", color: "#D9B13B", name: "Handle", note: "Rocks the upper pinion to and fro. In a real machine an engine or a lever would do this." }
+    { key: "rack", color: "#C8873A", name: "Double rack", note: "A frame with a row of teeth on its top edge and another on its bottom edge. Each row meshes with one pinion, and the whole frame slides sideways." }
   ],
   controls: [{ type: "range", id: "swing", label: "How far the pinions turn", min: 0.1, max: 0.25, step: 0.05, value: 0.2, unit: " turns",
     presets: [[0.1, "Short"], [0.15, "Medium"], [0.25, "Long"]] }],
@@ -14,11 +13,11 @@ M507.define({
   views: { front: [0, 0, 1000], "3d": [450, 230, 800], side: [900, 0, 0] },
   target: [0, 0, 0],
   how: [
-    "Rock the handle and the upper pinion turns. Its teeth push on the teeth of the lower pinion, so that one turns the opposite way. Each pinion pushes on its own row of teeth in the frame.",
+    "The upper pinion rocks to and fro. Its teeth push on the teeth of the lower pinion, so that one turns the opposite way. Each pinion pushes on its own row of teeth in the frame.",
     "The top of one pinion and the bottom of the other move in the same direction. So both rows of teeth are pushed the same way, with equal force and equal speed. The frame stays straight and does not twist. The red stripes show that the pinions turn opposite ways, and the minus sign in the readout means left.",
     "Try Short, then Medium, then Long. A longer turn of the pinions carries the frame further, in a straight line. Watch the frame and the readouts."
   ],
-  note: "This model is rebuilt from Brown's drawing. Brown shows the gears, the oval frame and short rod ends. The handle, the back post, the guides for the rod ends, the base, the sizes and the number of teeth were made up. The frame has rod ends so it can be guided. The pinions and the frame rock to and fro instead of turning round, and the choice of how far they turn was added.",
+  note: "This model is rebuilt from Brown's drawing. Brown shows the gears, the oval frame and short rod ends. The back post, the guides for the rod ends, the base, the sizes and the number of teeth were made up. The frame has rod ends so it can be guided. The pinions and the frame rock to and fro instead of turning round, and the choice of how far they turn was added.",
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, MD = 6, NP = 12, RP = NP * MD / 2, PI = Math.PI * MD;
@@ -34,8 +33,6 @@ M507.define({
     });
     P.at(P.cylZ(6, 60, c.mat("pin")), 0, 0, 0, o.g1);                         // upper shaft z -30..30, starts at the plate face
     P.at(P.cylZ(6, 38, c.mat("pin")), 0, 0, -11, o.g2);                       // lower shaft z -30..8, plate face to gear face
-    P.at(P.box(52, 12, 6, c.mat("handle")), 22, 0, 33, o.g1);                 // arm x -4..48, z 30..36, on the shaft end
-    P.at(P.cylZ(5, 24, c.mat("handle")), 44, 0, 48, o.g1);                    // handle z 36..60, on the arm face
     // frame: an oval ring. x is measured from the frame centre. Top rack 10 teeth (x -5P..5P), bottom rack 11 teeth (x -5.5P..5.5P); the wheels have a tooth at the top and a gap at the bottom, so the racks are half a pitch apart
     var fr = o.frame = new T.Group(); scene.add(fr);
     var rt = P.rack({ teeth: 10, module: MD, body: 16, thick: 16, material: c.mat("rack") });

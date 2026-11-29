@@ -1,7 +1,7 @@
 M507.tr(132, {
   title: "Prensa de barras inclinadas",
   lede: "Duas barras inclinadas ficam entre um disco de cima e um disco de baixo. Quando o disco de cima é girado, as barras se endireitam e empurram o disco de baixo para baixo. Uma pequena volta da alavanca dá um aperto forte, por isso era usado em prensas.",
-  alt: "Uma armação de aspecto de pedra, sobre duas colunas, segura um disco redondo de cima sob a viga. Uma alavanca comprida sai para o lado a partir do disco de cima. Duas barras cruzadas descem do disco de cima até um disco menor sobre um prato largo e plano. Um pequeno bloco fica no chão, embaixo.",
+  alt: "Uma armação de aspecto de pedra, sobre duas colunas, segura um disco redondo de cima sob a viga. Uma alavanca comprida sai para o lado a partir do disco de cima. Duas barras cruzadas descem do disco de cima até um disco menor sobre um prato largo e plano. Um pequeno bloco fica no chão, embaixo. No meio, um pino desliza dentro de um tubo e guia o disco de baixo.",
   parts: {
     lever: { name: "Alavanca e disco de cima", note: "O disco de cima só pode girar. Ele não sobe nem desce. A alavanca o gira. Observe a listra vermelha na borda dele." },
     bars: { name: "Barras inclinadas", note: "Duas barras rígidas de comprimento fixo. Cada ponta fica num furo de um disco. No começo elas ficam inclinadas e depois vão ficando cada vez mais em pé." },

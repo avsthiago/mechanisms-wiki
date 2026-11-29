@@ -19,36 +19,71 @@ M507.define({
     "On one swing the pawl catches the side of a tooth and pushes the wheel round. On the other swing it slides up the other side of the tooth and drops into the next gap. The wheel stands still while that happens, so it moves in steps.",
     "To turn the wheel the other way, set the pawl on the other side. It then catches the other side of the teeth. Try Right side, then Left side, and watch the red mark. Planing machines use this to feed the work a little at a time."
   ],
-  note: "This model is rebuilt from Brown's drawing. Brown shows the rod cut off at the top, so a small crank was added to move it. The plate, the base, the pins, the sizes and the number of teeth were made up. The pawl is a straight arm. When the pawl is moved to the other side, the machine waits.",
+  note: "This model is rebuilt from Brown's drawing. Brown shows the rod cut off at the top, so a small crank was added to move it. The plate, the base, the pins, the sizes and the number of teeth were made up. The shape of the pawl was made up too: a short bar with a finger that points at the wheel's centre. The side of the finger that faces the pin slopes, so it can slide over the teeth. When the pawl is moved to the other side, the machine waits.",
 
+  // Kinematics are solved in the "right side" frame. For the pawl on the left side, mirror x: the lever angle, the wheel
+  // angle and the pawl angle all change sign (the pawl angle becomes pi minus it), and the same rule applies.
   init: function () {
-    var K = this.K = { N: 28, R: 130, D: 18, TIP: .34, FL: .14, RV: 165, LP: 70, A0: Math.PI / 2, RP: 150, AP: -12 * Math.PI / 180, ROD: 250, rho: 32 };
-    K.st = 2 * Math.PI / K.N; K.uw = (K.TIP / 2 + K.FL) * K.st;              // uw: where the wall of a gap lies, past the tooth centre
+    var K = this.K = { N: 28, R: 130, D: 18, TIP: .36, FL: .07, RV: 165, A0: Math.PI / 2, RP: 150, AP: -12 * Math.PI / 180, ROD: 250, rho: 20, GAP: .4 };
+    K.st = 2 * Math.PI / K.N;
     K.px0 = K.RP * Math.cos(K.AP); K.py0 = K.RP * Math.sin(K.AP);
     K.cx = K.px0; K.cy = K.py0 + K.ROD;                                       // crank centre straight above the pin at rest
-    var o = this.o = { g: 0, psi: 0, phi: 0, m: 1, k: 0, dp: 0, rn: K.R - K.D, flip: -1, from: 0, to: 0, th: 0, cogN: 0, dead: 0 };
-    o.dp = this.reach(K.RV, K.LP, K.R - K.D);
-    o.phi = K.A0 - o.dp - .5 * K.st;                                         // nose sits in the middle of a gap
-    this.seat(1);
-    o.phi0 = o.phi;
+    // The pawl, drawn with the lever at rest: a bar from the pin out to the right, then a finger pointing at the wheel's centre.
+    // Its square face looks away from the pin and pushes a tooth; the face towards the pin slopes, so it rides over the teeth.
+    var al = 62 * Math.PI / 180, u = [Math.cos(al), Math.sin(al)], t = [Math.sin(al), -Math.cos(al)], V = [0, K.RV];
+    function w(r, s) { return [u[0] * r + t[0] * s, u[1] * r + t[1] * s]; }
+    var tip = w(115, 0), th0 = K.th0 = Math.atan2(tip[1] - V[1], tip[0] - V[0]);
+    var pts = [[0, K.RV - 7], w(146, -9), w(116, -3.2), w(114, 3.2), w(168, 3.2), w(176, -4), [45, 178], [0, K.RV + 7]];
+    K.Q = pts.map(function (p) {                                             // pawl outline in its own frame: pin at the origin, x towards the finger
+      var x = p[0] - V[0], y = p[1] - V[1];
+      return [x * Math.cos(th0) + y * Math.sin(th0), -x * Math.sin(th0) + y * Math.cos(th0)];
+    });
+    var o = this.o = { g: 0, psi: 0, phi: 0, m: 1, th: 0, flip: -1, from: 0, to: 0 };
+    this.crank(0);
+    o.pc = o.psi; o.fc = al - 14.5 * K.st; o.tc = th0 + o.pc + .3;                   // wheel set with a gap under the finger; pawl lifted, then let fall
+    this.settle();
+    o.phi = o.fc; o.phi0 = o.phi; o.th = o.tc;
   },
-  reach: function (rp, L, r) { return Math.acos(Math.max(-1, Math.min(1, (rp * rp + r * r - L * L) / (2 * rp * r)))); },
-  rimAt: function (u) {
-    var K = this.K, h = K.TIP / 2, s = u / K.st; s = Math.abs(s - Math.round(s));
-    return s <= h ? K.R : s <= h + K.FL ? K.R - K.D * (s - h) / K.FL : K.R - K.D;
+  // nearest distance from the pawl to the wheel's teeth (0 if they cross), all in the right-side frame
+  clr: function (psi, phi, th) {
+    var K = this.K, Q = K.Q, a = K.A0 + psi, vx = K.RV * Math.cos(a), vy = K.RV * Math.sin(a), c = Math.cos(th), s = Math.sin(th);
+    var cp = Math.cos(-phi), sp = Math.sin(-phi), P = [], lo = 1e9, hi = -1e9, i, j;
+    for (i = 0; i < Q.length; i++) {
+      var wx = vx + c * Q[i][0] - s * Q[i][1], wy = vy + s * Q[i][0] + c * Q[i][1], lx = cp * wx - sp * wy, ly = sp * wx + cp * wy, an = Math.atan2(ly, lx);
+      P.push([lx, ly]); if (an < lo) lo = an; if (an > hi) hi = an;
+    }
+    var W = [], h = K.TIP / 2, f = K.FL, R = K.R, r = K.R - K.D;
+    function pt(rr, ang) { W.push([rr * Math.cos(ang), rr * Math.sin(ang)]); }
+    for (i = Math.floor(lo / K.st) - 1; i <= Math.ceil(hi / K.st) + 1; i++) { var cc = i * K.st; pt(R, cc - h * K.st); pt(R, cc + h * K.st); pt(r, cc + (h + f) * K.st); pt(r, cc + (1 - h - f) * K.st); }
+    var m = 1e9;
+    for (i = 0; i < P.length; i++) { var p0 = P[i], p1 = P[(i + 1) % P.length]; for (j = 0; j + 1 < W.length; j++) m = Math.min(m, this.sd(p0, p1, W[j], W[j + 1])); }
+    return m;
   },
-  // Work in "mirrored" angles for the backwards click: negate the pivot angle and the wheel angle, and the rule is the same.
-  // seat: the nose rests on the wheel for mode m at the present positions; pick the gap it is in.
-  seat: function (m) {
-    var K = this.K, s = this.o, i, ap = m * (K.A0 + s.psi), pv = m * s.phi, u;
-    s.dp = this.reach(K.RV, K.LP, K.R - K.D);
-    for (i = 0; i < 8; i++) { u = ap - s.dp - pv; s.dp = this.reach(K.RV, K.LP, this.rimAt(u)); }
-    u = ap - s.dp - pv;
-    s.m = m; s.pv = pv; s.k = Math.floor((u - K.uw) / K.st); s.rn = this.rimAt(u);
+  sd: function (a, b, c, d) {                                                // distance between two segments
+    function cr(p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }
+    function ps(p, q, r) { var dx = r[0] - q[0], dy = r[1] - q[1], k = ((p[0] - q[0]) * dx + (p[1] - q[1]) * dy) / (dx * dx + dy * dy || 1); k = Math.max(0, Math.min(1, k)); return Math.hypot(q[0] + k * dx - p[0], q[1] + k * dy - p[1]); }
+    if ((cr(a, b, c) > 0) !== (cr(a, b, d) > 0) && (cr(c, d, a) > 0) !== (cr(c, d, b) > 0)) return 0;
+    return Math.min(ps(a, c, d), ps(b, c, d), ps(c, a, b), ps(d, a, b));
   },
-  // advance the crank by dg
-  phys: function (dg) {
-    var K = this.K, o = this, s = this.o, i, m = s.m;
+  // move x (a field of o) by steps of dx until the pawl is clear, then close in on the edge; false if it never clears
+  clear: function (key, dx, n) {
+    var o = this.o, K = this, i, x0 = o[key];
+    for (i = 1; i <= n; i++) { o[key] = x0 + i * dx; if (K.clr(o.pc, o.fc, o.tc) >= K.K.GAP) break; }
+    if (i > n) { o[key] = x0; return false; }
+    var bad = x0 + (i - 1) * dx, ok = o[key];
+    for (i = 0; i < 14; i++) { var mid = (bad + ok) / 2; o[key] = mid; if (K.clr(o.pc, o.fc, o.tc) >= K.K.GAP) ok = mid; else bad = mid; }
+    o[key] = ok; return true;
+  },
+  // the pawl falls towards the wheel until it rests on it
+  settle: function () {
+    var o = this.o, K = this, i, ok = o.tc;
+    for (i = 0; i < 120; i++) { o.tc = ok - .004; if (K.clr(o.pc, o.fc, o.tc) < K.K.GAP) break; ok = o.tc; }
+    var bad = o.tc; if (i === 120) { o.tc = ok; return; }
+    for (i = 0; i < 14; i++) { var mid = (bad + ok) / 2; o.tc = mid; if (K.clr(o.pc, o.fc, o.tc) >= K.K.GAP) ok = mid; else bad = mid; }
+    o.tc = ok;
+  },
+  crank: function (dg) {                                                     // turn the crank by dg and find the lever angle
+    var K = this.K, s = this.o, i;
     s.g += dg;
     var kx = K.cx + K.rho * Math.cos(s.g), ky = K.cy + K.rho * Math.sin(s.g);
     for (i = 0; i < 8; i++) {
@@ -57,23 +92,20 @@ M507.define({
       s.psi -= f / df;
     }
     s.kx = kx; s.ky = ky;
-    var ap = m * (K.A0 + s.psi), u = ap - s.dp - s.pv;
-    while (u >= (s.k + 1) * K.st + K.uw) s.k++;
-    var lo = s.k * K.st + K.uw;
-    if (u < lo) {                                                            // the nose meets the wall of the gap: it pushes the wheel on
-      s.dp = o.reach(K.RV, K.LP, K.R - K.D);
-      s.pv = ap - s.dp - lo;
-      u = lo;
-    }
-    var hi = ap - s.pv - o.reach(K.RV, K.LP, K.R), lw = Math.min(lo, hi);   // the nose sits where u = ap - pv - reach(rim at u); bisect, since the flanks are steep
-    var ra = ap - s.pv - o.reach(K.RV, K.LP, K.R - K.D);
-    if (u > lo) { var a0 = Math.max(lo, Math.min(hi, ra)), a1 = Math.max(lo, Math.max(hi, ra)); for (i = 0; i < 40; i++) { var mid = (a0 + a1) / 2; if (mid - (ap - s.pv - o.reach(K.RV, K.LP, o.rimAt(mid))) > 0) a1 = mid; else a0 = mid; } u = Math.max(lo, (a0 + a1) / 2); s.dp = o.reach(K.RV, K.LP, o.rimAt(u)); }
-    s.rn = o.rimAt(u);
-    s.phi = m * s.pv;
   },
-  aim: function (m) {                                                        // direction the click points, for mode m, at the present state
-    var K = this.K, s = this.o, a = K.A0 + s.psi, an = a - m * s.dp, px = K.RV * Math.cos(a), py = K.RV * Math.sin(a);
-    return Math.atan2(s.rn * Math.sin(an) - py, s.rn * Math.cos(an) - px);
+  // advance the crank by dg. The pawl rides with the lever. Swinging away from its pin, it pushes the tooth in front and
+  // the wheel turns; swinging back, the sloped face lifts it over the teeth and the wheel stays put. Then it falls to rest.
+  phys: function (dg) {
+    var o = this.o, m = o.m;
+    this.crank(dg);
+    var pc = m * o.psi, d = pc - o.pc;
+    o.pc = pc; o.tc += d;
+    if (this.clr(o.pc, o.fc, o.tc) < this.K.GAP) {
+      if (d < 0) { if (!this.clear("tc", .002, 4) && !this.clear("fc", -.001, 200)) this.clear("tc", .003, 300); }
+      else this.clear("tc", .003, 300);
+    }
+    this.settle();
+    o.phi = m * o.fc; o.th = m > 0 ? o.tc : Math.PI - o.tc;
   },
 
   build: function (c) {
@@ -105,8 +137,10 @@ M507.define({
 
     // pawl
     o.cg = new T.Group(); scene.add(o.cg);
-    o.pawl = P.pawl({ length: K.LP, thick: 7, width: 14, side: 1, material: c.mat("click") });
-    o.cg.add(o.pawl);                                                        // body z -17..-3, boss -18..-2
+    var ps = new T.Shape(); K.Q.forEach(function (q, i) { if (i) ps.lineTo(q[0], q[1]); else ps.moveTo(q[0], q[1]); });
+    var pg = new T.ExtrudeGeometry(ps, { depth: 12, bevelEnabled: false }); pg.translate(0, 0, -6);
+    o.pawl = new T.Group(); o.pawl.add(new T.Mesh(pg, c.mat("click"))); o.pawl.add(P.cylZ(7, 16, c.mat("click")));
+    o.cg.add(o.pawl);                                                        // body z -16..-4, boss -18..-2
     o.cg.position.z = -10;
 
     // crank and rod
@@ -134,7 +168,7 @@ M507.define({
     var a = K.A0 + o.psi, px = K.RV * Math.cos(a), py = K.RV * Math.sin(a);
     o.cg.position.set(px, py, -10);
     var th, fl;
-    if (o.flip < 0) { th = this.aim(o.m); fl = o.m > 0 ? 0 : Math.PI; }
+    if (o.flip < 0) { th = o.th; fl = o.m > 0 ? 0 : Math.PI; }
     else {                                                                   // thrown over: swing up and round the outside while turning over
       var e = o.flip * o.flip * (3 - 2 * o.flip); th = o.from + (o.to - o.from) * e; fl = o.fromFlip + (o.toFlip - o.fromFlip) * e;
     }
@@ -148,9 +182,12 @@ M507.define({
   step: function (c, dt, S) {
     var o = this.o, K = this.K, want = S.controls.dir === "back" ? -1 : 1, i;
     if (o.flip < 0 && want !== o.m) {                                        // start throwing the click over
-      var th0 = this.aim(o.m), st = { m: o.m, k: o.k, pv: o.pv, dp: o.dp, rn: o.rn, phi: o.phi };
-      this.seat(want);
-      var th1 = this.aim(want);
+      var th0 = o.th;
+      o.m = want; o.pc = want * o.psi; o.fc = want * o.phi; o.tc = K.th0 + o.pc + .35;
+      if (this.clr(o.pc, o.fc, o.tc) < K.GAP) this.clear("tc", .01, 300);
+      this.settle();
+      o.th = want > 0 ? o.tc : Math.PI - o.tc;
+      var th1 = o.th;
       o.from = th0; o.fromFlip = want < 0 ? 0 : Math.PI; o.toFlip = want < 0 ? Math.PI : 0;
       o.to = want < 0 ? th1 + (th0 > th1 ? 2 * Math.PI : 0) : th1 - (th0 < th1 ? 2 * Math.PI : 0);
       if (want < 0 && o.to < th0) o.to += 2 * Math.PI;
@@ -165,7 +202,7 @@ M507.define({
       for (i = 0; i < n; i++) this.phys(S.w * dt / n);
     }
     this.place();
-    var dy = o.ky - (K.cy), tt = Math.round((o.phi - o.phi0) / K.st);
+    var dy = o.ky - K.cy, tt = Math.round((o.phi - o.phi0) / K.st);
     S.set("rod", (dy >= 0 ? "+" : "−") + Math.abs(Math.round(dy)) + " mm");
     S.set("cog", (tt > 0 ? "+" : tt < 0 ? "−" : "") + Math.abs(tt) + (Math.abs(tt) === 1 ? " tooth" : " teeth"));
   }

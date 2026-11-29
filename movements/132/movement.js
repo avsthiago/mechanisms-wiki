@@ -2,7 +2,7 @@ M507.define({
   number: 132,
   title: "Press with slanting bars",
   lede: "Two slanting bars stand between a top disc and a bottom disc. When the top disc is turned, the bars lean upright and push the bottom disc down. A short twist of the lever gives a strong squeeze, so this was used in presses.",
-  alt: "A stone-like frame on two columns holds a round top disc under its beam. A long lever sticks out sideways from the top disc. Two crossing bars run down from the top disc to a smaller disc on a wide flat platen. A small block sits on the floor below.",
+  alt: "A stone-like frame on two columns holds a round top disc under its beam. A long lever sticks out sideways from the top disc. Two crossing bars run down from the top disc to a smaller disc on a wide flat platen, round a pin in the middle that slides in a tube. A small block sits on the floor below.",
   parts: [
     { key: "lever", color: "#5E7387", name: "Lever and top disc", note: "The top disc can only turn. It cannot move up or down. The lever turns it. Watch the red stripe on its rim." },
     { key: "bars", color: "#D9B13B", name: "Slanting bars", note: "Two stiff bars of fixed length. Each end sits in a hole in a disc. They lean at first, then stand more and more upright." },
@@ -38,6 +38,9 @@ M507.define({
     P.at(P.cylX(7, 122, c.mat("lever")), 89, 95, 0, o.spin);                // lever x 28..150, y 88..102
     P.at(P.sphere(7, c.mat("lever")), 150, 95, 0, o.spin);                  // rounded tip
     P.at(P.box(6, 20, 1.5, c.mat("lever", "mark")), 0, 41, 50.75, o.spin);  // red stripe on the rim, lifted off the rim
+    // centre pin, as Brown draws a post between the discs: y -25..30, r 6, hanging from the top disc into the tube on the bottom disc.
+    // The bars pass at least 16 from the axis (5 thick), so pin and tube (r 9) stay clear of them.
+    P.at(P.cylY(6, 55, c.mat("lever")), 0, 2.5, 0, o.spin);
     [0, 180].forEach(function (deg) {
       var a = (K.DELTA0 > 0 ? 135 - K.DELTA0 + deg : 0) * rad;
       P.at(P.cylY(9, 1, c.mat("lever", "dark")), K.R * Math.cos(a), 29.5, K.R * Math.sin(a), o.spin);   // hole, y 29..30
@@ -46,6 +49,7 @@ M507.define({
     // platen: small disc y -44..-30, platen y -77..-44; group moves down
     o.platen = new T.Group(); scene.add(o.platen);
     P.at(P.cylY(50, 14, c.mat("platen")), 0, -37, 0, o.platen);             // y -44..-30
+    P.at(P.tubeY(7, 9, 55, c.mat("platen")), 0, -2.5, 0, o.platen);         // guide tube y -30..25 on the disc, bore r 7 round the pin (r 6); the pin stays in it all the way down
     P.at(P.box(170, 33, 80, c.mat("platen")), 0, -60.5, 0, o.platen);       // x -85..85, y -77..-44, z -40..40
     [-1, 1].forEach(function (s) {
       P.at(P.box(6, 33, 30, c.mat("platen")), s * 88, -60.5, -30, o.platen);   // lug x 85..91 touches the column face, z -45..-15

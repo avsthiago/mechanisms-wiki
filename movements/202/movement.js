@@ -5,19 +5,18 @@ M507.define({
   alt: "A big upright wheel with very many fine teeth, seen face on. Under it a long screw on a level shaft has its thread in the teeth along the bottom. One tooth of the wheel is red.",
   parts: [
     { key: "worm", color: "#5E7387", name: "Worm", note: "A long screw on a level shaft, also called an endless screw. Its many threads sit in many teeth at once. Watch the red stripes on its shaft to count turns." },
-    { key: "wheel", color: "#C8873A", name: "Worm wheel", note: "A big wheel with very fine teeth. Watch the red tooth creep round, a tiny step for each turn of the worm." },
-    { key: "crank", color: "#D9B13B", name: "Crank", note: "The handle that turns the worm. In a real machine an engine would do this." }
+    { key: "wheel", color: "#C8873A", name: "Worm wheel", note: "A big wheel with very fine teeth. Watch the red tooth creep round, a tiny step for each turn of the worm." }
   ],
   controls: [{ id: "starts", label: "Worm", value: "1", options: [["1", "One thread"], ["2", "Two threads"]] }],
   readouts: [{ id: "in", label: "Worm" }, { id: "out", label: "Wheel" }],
   views: { "3d": [230, 125, 470], front: [0, -10, 640], side: [620, -10, 0] },
   target: [0, -15, 0],
   how: [
-    "Turn the crank and the long screw, called a worm, spins on its shaft. Its thread seems to slide sideways along the shaft. Here the thread is fine and the worm is long, so about ten threads sit in ten teeth of the wheel at the same moment.",
+    "The long screw, called a worm, spins on its shaft. Its thread seems to slide sideways along the shaft. Here the thread is fine and the worm is long, so about ten threads sit in ten teeth of the wheel at the same moment.",
     "One turn of the worm moves the wheel on by just one tooth. Because many teeth carry the push together, each one takes only a small share. That is why this kind of worm is used when the work is heavy, or when the wheel must turn steadily.",
     "Some worms have two threads wound side by side. Then each turn moves the wheel on by two teeth, so it goes twice as fast. Try One thread, then Two threads, and watch the red tooth."
   ],
-  note: "This model is rebuilt from Brown's drawing. The crank, the plate and bearings that hold the shafts, the sizes and the number of teeth were made up. The wheel has plain straight teeth. A real wheel of this kind has its teeth hollowed round the worm so the screw wraps around it. The worm with two threads was added for comparison.",
+  note: "This model is rebuilt from Brown's drawing. The plate and bearings that hold the shafts, the sizes and the number of teeth were made up. The wheel has plain straight teeth. A real wheel of this kind has its teeth hollowed round the worm so the screw wraps around it. The worm with two threads was added for comparison.",
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, MD = 3, N = 64, PITCH = Math.PI * MD, RW = 30;
@@ -38,8 +37,6 @@ M507.define({
       w.thread = P.at(P.worm({ radius: RW, pitch: PITCH, length: 100, starts: s, material: c.mat("worm") }), 0, 0, 0, w);   // x -50..50, tip r 33, root r 26
       P.at(P.cylX(8, 260, c.mat("worm")), 0, 0, 0, w);                          // shaft x -130..130, bearing face to bearing face
       [-1, 1].forEach(function (k) { P.at(P.box(60, 1, 3, c.mat("worm", "mark")), k * 90, 9, 0, w); });   // red stripes x 60..120, y 8.5..9.5, lifted off the shaft top y 8
-      P.at(P.box(6, 32, 10, c.mat("crank")), -121, 11, 0, w);                   // crank arm x -124..-118, y -5..27
-      P.at(P.cylX(4, 20, c.mat("crank")), -108, 22, 0, w);                      // handle x -118..-98, on the arm face
       o.worms[s] = w;
     });
 

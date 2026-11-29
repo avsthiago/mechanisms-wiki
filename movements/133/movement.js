@@ -1,25 +1,25 @@
 M507.define({
   number: 133,
   title: "Sector press",
-  lede: "A hand crank turns a small gear. Its teeth drive a larger toothed wheel, called a sector, which swings about its shaft. A long rod links the sector to a flat block above, called the platen, and pushes it up and down. A press like this squeezes with great force.",
-  alt: "Two tall posts stand under a cap, with a flat block hanging between them. At the foot of the frame a toothed fan-shaped wheel turns on a shaft. A small gear with a crank handle meshes with its teeth, and a long rod joins the fan to the block.",
+  lede: "A small gear turns. Its teeth drive a larger toothed wheel, called a sector, which swings about its shaft. A long rod links the sector to a flat block above, called the platen, and pushes it up and down. A press like this squeezes with great force.",
+  alt: "Two tall posts stand under a cap, with a flat block hanging between them. At the foot of the frame a toothed fan-shaped wheel turns on a shaft. A small gear meshes with its teeth, and a long rod joins the fan to the block.",
   parts: [
-    { key: "crank", color: "#5E7387", name: "Crank and pinion", note: "The handle turns a small gear, called a pinion. Its teeth push on the teeth of the sector." },
+    { key: "crank", color: "#5E7387", name: "Pinion", note: "A small gear. Its teeth push on the teeth of the sector." },
     { key: "sector", color: "#C8873A", name: "Toothed sector", note: "A big wheel with teeth on only part of its rim. It swings back and forth and carries the lower end of the rod." },
     { key: "rod", color: "#D9B13B", name: "Connecting rod", note: "A long bar. Its foot is pinned to the sector and its top is pinned to the platen, so it pushes the platen up and pulls it down." },
     { key: "platen", color: "#C8873A", name: "Platen", note: "The flat block that does the pressing. It slides straight up and down between the posts. Watch it." }
   ],
   controls: [{ id: "pin", label: "Pinion", value: "mid", options: [["small", "Small"], ["mid", "Medium"], ["large", "Big"]] }],
-  readouts: [{ id: "c", label: "Crank" }, { id: "p", label: "Platen" }],
+  readouts: [{ id: "c", label: "Pinion" }, { id: "p", label: "Platen" }],
   views: { front: [60, 190, 1150], "3d": [640, 350, 1030], side: [1150, 190, 0] },
   target: [60, 190, 0],
   distance: [500, 2800],
   how: [
-    "Swing the crank. The small gear turns, and its teeth push the teeth of the sector. The sector swings about its shaft. The rod is pinned near the sector's edge, so it moves up and down as the sector swings.",
-    "The rod lifts the platen when the sector swings one way and lets it down when it swings back. The sector is much bigger than the pinion, so the crank turns many times for one swing of the sector. A long, easy swing of the handle gives a short, strong push.",
-    "Try Small, then Medium, then Large. The sector swings the same amount each time. Watch how far the crank has to turn."
+    "The small gear, called a pinion, swings to and fro, and its teeth push the teeth of the sector. The sector swings about its shaft. The rod is pinned near the sector's edge, so it moves up and down as the sector swings.",
+    "The rod lifts the platen when the sector swings one way and lets it down when it swings back. The sector is much bigger than the pinion, so the pinion turns many times for one swing of the sector. A long, easy turn of the pinion gives a short, strong push.",
+    "Try Small, then Medium, then Large. The sector swings the same amount each time. Watch how far the pinion has to turn."
   ],
-  note: "This model is rebuilt from Brown's drawing. The frame, the back plate and the base, the sizes, the number of teeth and the length of the crank were made up. Brown draws no work under the platen, so none is shown. Brown shows the crank turning; here it swings back and forth so the sector can swing. The choice of pinion size was added to show what it changes.",
+  note: "This model is rebuilt from Brown's drawing. The frame, the back plate and the base, the sizes and the number of teeth were made up. Brown draws no work under the platen, so none is shown. Brown shows a hand crank on the pinion's shaft; it is left out here. The pinion swings back and forth so the sector can swing. The choice of pinion size was added to show what it changes.",
 
   // Module 7. Sector 60 teeth (pitch radius 210) centred on the origin; pinion sits on the line 54 degrees above the x axis,
   // which is 9 sector teeth, so a sector tooth points at the pinion when the sector is at rest.
@@ -48,9 +48,6 @@ M507.define({
       P.at(P.cylZ(11, 4, c.mat("crank")), 0, 0, 7, spin);                   // hub z 5..9, on the gear face
       var rf = gear.pitchRadius - 1.25 * K.MD;
       P.at(P.box(rf - 14, 5, 1, c.mat("crank", "mark")), 11 + (rf - 14) / 2, 0, 6, spin);   // red stripe x 11..rf-3, z 5.5..6.5
-      var arm = new T.Group(); arm.rotation.z = -th0 * d2r; spin.add(arm);   // crank points right when the model rests
-      P.at(P.box(100, 10, 6, c.mat("crank")), 40, 0, 19, arm);              // arm x -10..90, z 16..22
-      P.at(P.cylZ(6, 18, c.mat("crank")), 80, 0, 31, arm);                  // handle z 22..40, on the arm face
       o.sets[s[0]] = { g: g, spin: spin, N: N, th0: th0 * d2r };
     });
     // platen group: origin at the rod's top pin (platen bottom is 22 above it)

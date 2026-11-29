@@ -2,12 +2,11 @@ M507.define({
   number: 139,
   title: "Sliding internal rack",
   lede: "A small gear turns steadily one way, yet the frame around it slides to the right and then back to the left. The gear runs along the bottom row of teeth, round the end of the toothed ring, and back along the top row. This makes a steady turning into a back and forth push.",
-  alt: "A tall rectangular frame on two small wheels, with a rod sticking out of each side. Inside it hangs an oval ring with teeth all round its inside edge. A small gear sits in the middle of the ring and meshes with the teeth along the bottom. Its shaft goes back to a plate and forward to a crank.",
+  alt: "A tall rectangular frame on two small wheels, with a rod sticking out of each side. Inside it hangs an oval ring with teeth all round its inside edge. A small gear sits in the middle of the ring and meshes with the teeth along the bottom. Its shaft goes back to a plate.",
   parts: [
     { key: "pinion", color: "#5E7387", name: "Pinion", note: "The small gear, called a pinion. It turns the same way all the time. Watch the red stripe to count its turns." },
     { key: "ring", color: "#C8873A", name: "Toothed ring", note: "An oval ring with teeth all round the inside. It can slide up and down inside the frame, but it cannot slide sideways." },
-    { key: "frame", color: "#4FA58A", name: "Frame", note: "The box that holds the ring. It rolls on two wheels, and a rod out of each side keeps it moving in a straight line. This is the part that goes back and forth." },
-    { key: "crank", color: "#D9B13B", name: "Crank", note: "The handle that turns the pinion. In a real machine an engine would do this." }
+    { key: "frame", color: "#4FA58A", name: "Frame", note: "The box that holds the ring. It rolls on two wheels, and a rod out of each side keeps it moving in a straight line. This is the part that goes back and forth." }
   ],
   controls: [{ id: "dir", label: "Pinion turns", value: "cw", options: [["cw", "Clockwise"], ["ccw", "Anticlockwise"]] }],
   speed: { min: 5, max: 60, value: 30 },
@@ -16,11 +15,11 @@ M507.define({
   target: [0, -20, 0],
   distance: [300, 2000],
   how: [
-    "Turn the crank and the small gear, called a pinion, turns with it. The pinion stays in one place. It meshes with the teeth along the bottom of the ring. The bottom of a clockwise gear moves left, so it pushes the ring and the frame to the left.",
+    "The small gear, called a pinion, turns steadily. The pinion stays in one place. It meshes with the teeth along the bottom of the ring. The bottom of a clockwise gear moves left, so it pushes the ring and the frame to the left.",
     "At the end of the ring the pinion rolls round the curved end. The ring slides up inside the frame, so the pinion comes to the top row. The top of a clockwise gear moves right, so now the frame goes right. The pinion never changes direction, but the frame goes out and comes back.",
     "Try Clockwise, then Anticlockwise. See which way the frame moves while the pinion is on the bottom row."
   ],
-  note: "This model is rebuilt from Brown's drawing. The crank, the plate behind, the base, the posts, the sizes and the number of teeth were made up. Brown also draws two small levers and a bar across the top of the frame. They were left out, because here the teeth alone guide the ring up and down. The frame is taller than in the drawing, so the ring has room to slide. The teeth round the curved ends are spaced evenly along the loop, so they mesh well but are not exact gear teeth.",
+  note: "This model is rebuilt from Brown's drawing. The plate behind, the base, the posts, the sizes and the number of teeth were made up. Brown also draws two small levers and a bar across the top of the frame. They were left out, because here the teeth alone guide the ring up and down. The frame is taller than in the drawing, so the ring has room to slide. The teeth round the curved ends are spaced evenly along the loop, so they mesh well but are not exact gear teeth.",
 
   // Sizes. Module 6, pinion 13 teeth (pitch radius 39). The ring's pitch outline runs anticlockwise from the right end of the top run:
   // the top run (length 2 LH, heading left), a half circle round the left end (radius H), the bottom run, the right end.
@@ -71,15 +70,13 @@ M507.define({
     var pitch = Math.PI * D.MD, YR = D.H - D.RP;                              // the pinion centre rides y -33..33 in the ring's frame
     o.YR = YR;
 
-    // pinion z -8..8, hub z 8..12, shaft z -30..44 (back end on the plate's face), crank arm z 44..50, handle z 50..72
+    // pinion z -8..8, hub z 8..12, shaft z -30..44 (back end on the plate's face), front end past the hub
     o.pin = new T.Group(); scene.add(o.pin);
     P.at(P.spurGear({ teeth: D.NP, module: D.MD, width: 16, material: c.mat("pinion") }), 0, 0, 0, o.pin);
     P.at(P.cylZ(10, 4, c.mat("pinion")), 0, 0, 10, o.pin);                   // hub z 8..12
     P.at(P.box(18, 4, 1, c.mat("pinion", "mark")), 21, 0, 9, o.pin);          // red stripe x 12..30, z 8.5..9.5, lifted .5 off the face
     P.at(P.cylZ(6, 74, c.mat("pinion")), 0, 0, 7, o.pin);                    // shaft z -30..44
     var cr = new T.Group(); scene.add(cr); o.cr = cr;
-    P.at(P.box(40, 10, 6, c.mat("crank")), 14, 0, 47, cr);                   // arm x -6..34, z 44..50, on the shaft end
-    P.at(P.cylZ(4.5, 22, c.mat("crank")), 28, 0, 61, cr);                    // handle z 50..72, on the arm face
 
     // frame group moves in x; the ring group slides in y inside it
     o.frame = new T.Group(); scene.add(o.frame);

@@ -55,8 +55,7 @@ M507.define({
     }
     // spindle
     o.sp = spin(0, 0);
-    P.at(P.cylY(6, 168, md), 0, -182, 0, o.sp);                                // lower shaft y -266..-98, base top to table underside
-    P.at(P.cylY(6, 275, md), 0, 51.5, 0, o.sp);                                // upper shaft y -86..189, table top to the top collar
+    P.at(P.cylY(6, 455, md), 0, -38.5, 0, o.sp);                               // shaft y -266..189, from the base top through the table's hole (r 8) to the top collar
     P.at(P.box(1.5, 40, 4, c.mat("drive", "dark")), 7.2, -30, 0, o.sp);        // stripe on the shaft, x 6.45..7.95
     P.at(P.cylY(12, 14, md), 0, K.YT, 0, o.sp);                                // top collar y 182..196
     P.at(P.sphere(7, md), 0, 203, 0, o.sp);                                    // finial y 196..210
@@ -97,16 +96,22 @@ M507.define({
     o.pins = [-1, 1].map(function (s) { var r = P.rod(2.5, mb); o.fork.add(r); r.sg = s; return r; });
     // gate shaft with a tall drum
     o.gate = spin(K.XD, 0);
-    P.at(P.cylY(7, 178, c.mat("out")), 0, -177, 0, o.gate);                      // y -266..-88, base top to the bracket underside
+    P.at(P.cylY(7, 196, c.mat("out")), 0, -168, 0, o.gate);                      // y -266..-70, from the base top up through the bracket's hole (r 9)
     P.at(P.cylY(K.RD, 134, c.mat("out")), 0, K.BY, 0, o.gate);                   // drum y -247..-113
     P.at(P.box(1.5, 134, 8, c.mat("out", "dark")), K.RD + 1.2, K.BY, 0, o.gate);   // stripe on the drum, x 46.45..47.95, lifted off the surface
     // frame
     P.at(P.box(460, 12, 166, F), 120, -272, 7, scene);                          // base x -110..350, y -278..-266, z -76..90
     P.at(P.box(12, 168, 116, F), -104, -182, -18, scene);                       // left side plate x -110..-98, y -266..-98, z -76..40
-    P.at(P.box(220, 12, 116, F), 0, -92, -18, scene);                           // table x -110..110, y -98..-86, z -76..40
+    // table x -110..110, y -98..-86, z -76..40, and bracket x 262..318, y -88..-76, z -64..20: plates with round holes the shafts run through
+    function holed(x0, x1, z0, z1, y0, th, cx, r) {
+      var hole = []; for (var k = 0; k < 24; k++) hole.push([cx + r * Math.cos(k * Math.PI / 12), r * Math.sin(k * Math.PI / 12)]);
+      var pl = P.outlinePlate({ points: [[x0, -z1], [x1, -z1], [x1, -z0], [x0, -z0]], holes: [hole], depth: th, z0: y0, material: F });
+      pl.rotation.x = -Math.PI / 2; scene.add(pl);                                // local z y0..y0+th becomes y; local y becomes -z
+    }
+    holed(-110, 110, -76, 40, -98, 12, 0, 8);
     P.at(P.box(460, 190, 12, F), 120, -171, -70, scene);                        // back wall x -110..350, y -266..-76, z -76..-64
     P.at(P.box(30, 43, 12, F), 60, -64.5, -14, scene);                          // lever block x 45..75, y -86..-43, z -20..-8, on the table
-    P.at(P.box(56, 12, 84, F), 290, -82, -22, scene);                           // bracket x 262..318, y -88..-76, z -64..20, on the wall face
+    holed(262, 318, -64, 20, -88, 12, K.XD, 9);
     P.at(P.box(14, 166, 14, F), o.xf, -183, 77, scene);                         // rail x +-7, y -266..-100, z 70..84
     this.place(c, 0);
   },

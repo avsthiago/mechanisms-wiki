@@ -121,23 +121,22 @@
     number: 233,
     title: "Stops for a lantern wheel",
     lede: "A lantern wheel has round pins in place of teeth. Here two different stops rest on the pins. One is a firm catch that holds the wheel one way. The other only steadies it.",
-    alt: "An upright disc with a ring of round pins standing out of its face turns on a shaft. On the left a lever hinged far out carries a small roller that sits between two pins. On the right a flat bar hinged at its far end rests on the pins, and its cut end presses against one pin. A crank handle on the front turns the wheel.",
+    alt: "An upright disc with a ring of round pins standing out of its face turns on a shaft. On the left a lever hinged far out carries a small roller that sits between two pins. On the right a flat bar hinged at its far end rests on the pins, and its cut end presses against one pin.",
     parts: [
       { key: "wheel", color: "#C8873A", name: "Lantern wheel", note: "A disc with a ring of round pins, drawn pale. The pins do the job of teeth." },
       { key: "roller", color: "#D9B13B", name: "Roller lever", note: "A heavy lever with a small wheel on its end. The wheel settles in the dip between two pins. It never locks the wheel, so it never turns red." },
-      { key: "hook", color: "#4FA58A", name: "Hooked bar", note: "A flat bar whose end is cut at a slant. A pin that runs into the cut end is stopped dead. It turns red while it holds." },
-      { key: "crank", color: "#5E7387", name: "Crank", note: "Stands in for a hand. It turns the wheel one way for a while, then tries to turn it back." }
+      { key: "hook", color: "#4FA58A", name: "Hooked bar", note: "A flat bar whose end is cut at a slant. A pin that runs into the cut end is stopped dead. It turns red while it holds." }
     ],
     controls: [{ id: "use", label: "Stops resting on the wheel", value: "both", options: [["both", "Both"], ["roller", "Roller lever"], ["hook", "Hooked bar"]] }],
     readouts: [{ id: "hand", label: "Hand tries" }, { id: "gear", label: "Wheel turns" }],
     views: { "3d": [250, 150, 640], front: [25, 10, 680], side: [700, 30, 20] },
     target: [25, 5, 0],
     how: [
-      "The crank turns the wheel anticlockwise. The pins at the top slide under the flat bar and lift it, then it drops with a click. The roller rides up over each pin and settles in the next dip. Then the hand tries to turn the wheel back, clockwise. The readouts show a minus sign for clockwise.",
+      "The wheel is turned anticlockwise, as if by a hand. The pins at the top slide under the flat bar and lift it, then it drops with a click. The roller rides up over each pin and settles in the next dip. Then the hand tries to turn the wheel back, clockwise. The readouts show a minus sign for clockwise.",
       "Going back, a pin runs into the slanted end of the flat bar. The push is aimed back along the bar and a little down, so the bar is pressed harder onto the pins. It cannot lift, and the wheel stops. The roller is different. A pin meets it on its round side, so a push from either side just rolls it up and over.",
       "So the roller does not lock the wheel. Its weight only keeps the wheel from creeping when nothing pushes it, and lets go to a firm push either way. Try the roller lever alone and watch the wheel go back as easily as forward. Then try the hooked bar alone."
     ],
-    note: "This model is rebuilt from Brown's drawing. Brown shows only part of the wheel and the two stops. The upright plate, the hinge pins, the crank and the number of pins were made up. Brown draws the roller lever crossing a pin; here the lever runs just in front of the pins and only its roller reaches down among them. A stop that is switched off is simply taken away.",
+    note: "This model is rebuilt from Brown's drawing. Brown shows only part of the wheel and the two stops. The upright plate, the hinge pins and the number of pins were made up. Brown draws the roller lever crossing a pin; here the lever runs just in front of the pins and only its roller reaches down among them. A stop that is switched off is simply taken away.",
 
     sim: makeSim, _wheel: pins,
     build: function (c) {
@@ -150,9 +149,6 @@
       P.at(P.cylZ(10, 1, c.mat("wheel", "dark")), 0, 0, 10.5, o.gear);                // shaft end z 10..11, on the hub face
       P.at(P.cylZ(10, 8, mw), 0, 0, -16, o.gear);                                     // shaft z -20..-12, from the plate face to the disc
       P.at(P.box(64, 6, 1, c.mat("wheel", "dark")), 58, 0, 0.5, o.gear);              // stripe x 26..90, z 0..1, on the disc face between the hub and the pins
-      var mk = c.mat("crank");
-      P.at(P.box(12, 76, 5.5, mk), 0, -32, 13.25, o.gear);                             // crank arm y -70..6, z 10.5..16, just off the hub face
-      P.at(P.cylZ(5, 24, mk), 0, -62, 28, o.gear);                                    // handle z 16..40, on the arm face
       var mr = c.mat("roller"), mh = c.mat("hook");
       o.stops = o.sim.pawls.map(function (pw) {
         var g = new T.Group(); g.position.set(pw.pivot[0], pw.pivot[1], 0); scene.add(g);
@@ -192,7 +188,7 @@
       if (dt > 0) o.rpm += (moved / dt * 60 / (2 * Math.PI) - o.rpm) * Math.min(1, dt * 12);
       o.gear.rotation.z = sim.th;
       o.stops.forEach(function (s, i) {
-        s.g.rotation.z = s.pw.a;
+        s.g.rotation.z = s.pw.a; s.g.visible = s.pw.on;   // a stop that is switched off is lifted away
         var k = s.pw.key; o.hold[k] = sim.held && sim.holders[i] ? .25 : Math.max(0, (o.hold[k] || 0) - dt);
         s.parts.forEach(function (m) { m.material = o.hold[k] > 0 ? s.red : s.base; });
       });

@@ -1,52 +1,50 @@
 M507.tr(188, {
   "controls": {
     "h": {
-      "label": "Haste do excêntrico",
+      "label": "Garfo",
       "options": {
-        "on": "Engatada",
-        "off": "Levantada"
+        "on": "Engatado",
+        "off": "Levantado"
       }
     }
   },
   "readouts": {
     "a": "Eixo oscilante",
-    "r": "Haste",
-    "u": "Curso da haste"
+    "r": "Garfo"
   },
   "values": {
-    "Lifted off": "Levantada",
+    "Hooked on": "Engatado",
+    "Riding on the pin": "Apoiado sobre o pino",
+    "Lifted off": "Levantado",
     "Lifting": "Levantando",
-    "Hooked on": "Engatada",
-    "Dropping": "Caindo",
-    "Lowering": "Baixando",
-    "Waiting": "Esperando"
+    "Lowering": "Baixando"
   },
   "title": "Desengatando a haste do excêntrico, terceira forma",
-  "lede": "Uma haste empurrada para lá e para cá pela máquina termina num gancho aberto, chamado garfo, que se apoia num pino. O pino fica num braço que balança um eixo. Um cabo curvo grande levanta o gancho para fora do pino, e a haste deixa de mover o eixo.",
-  "alt": "Uma haste na horizontal termina num gancho que se apoia num pino na ponta de baixo de um braço. O braço pende de um eixo redondo no alto. Um cabo curvo grande faz um laço para cima e para a esquerda a partir da ponta em gancho.",
+  "lede": "Uma haste empurrada para lá e para cá pela máquina termina numa peça em gancho, chamada garfo, que se apoia num pino. O pino fica num braço que balança um eixo. Um cabo grande em laço inclina o garfo para cima e o tira do pino, e a haste deixa de mover o eixo.",
+  "alt": "Uma haste comprida e deitada corre pela parte de baixo. Na ponta direita, uma peça em gancho com forma de corcova se apoia num pino redondo. Um cabo grande em laço sobe para a esquerda a partir de uma dobradiça perto da corcova, e uma tira curva sai do pé do cabo e passa por cima da corcova. Uma perna de mola desce do laço até uma pequena placa na haste.",
   "parts": {
     "rod": {
-      "name": "Haste do excêntrico",
-      "note": "A haste comprida que a máquina empurra para lá e para cá. A ponta em gancho fica numa dobradiça, então pode ser levantada para sair do pino."
+      "name": "Haste do excêntrico e garfo",
+      "note": "A haste comprida que a máquina empurra para lá e para cá. A ponta dela é um gancho com forma de corcova, chamado garfo, preso numa dobradiça. O garfo se apoia no pino e o puxa junto."
     },
     "arm": {
       "name": "Eixo oscilante e braço",
-      "note": "O braço pende do eixo oscilante. Quando o braço balança, o eixo gira junto. A marca na ponta do eixo mostra o giro."
+      "note": "Um braço curto sobe do pino até o eixo oscilante. Ele fica escondido atrás do garfo. Quando o pino se move, o braço balança e gira o eixo."
     },
     "pin": {
       "name": "Pino",
-      "note": "O pino na ponta do braço. Observe-o. O gancho se apoia em volta dele, e a haste o leva para lá e para cá."
+      "note": "O pino na ponta do braço. Observe-o. Ele só se move enquanto o garfo está apoiado nele."
     },
     "handle": {
-      "name": "Cabo curvo",
-      "note": "Um cabo curvo grande preso à ponta em gancho. Levantá-lo gira o gancho para cima, para fora do pino."
+      "name": "Cabo em laço e mola",
+      "note": "Um cabo grande em laço preso ao garfo, com uma tira por cima da corcova. Uma perna de mola sai do laço, se apoia numa placa na haste e mantém o garfo apertado para baixo."
     }
   },
   "how": [
-    "A haste desliza para lá e para cá. A ponta em gancho se apoia em volta do pino vermelho, então o braço balança com ela e balança o eixo de cima.",
-    "Levante o cabo curvo e a ponta em gancho gira para cima na dobradiça. O gancho sai do pino. A haste continua deslizando, mas o braço e o eixo ficam parados.",
-    "Aperte Levantada e veja o cabo girar. Depois aperte Engatada. O gancho espera até ficar sobre o pino e então cai sobre ele."
+    "A haste desliza para lá e para cá. O garfo na ponta dela fica sobre o pino vermelho, então o pino vai para lá e para cá também. O pino balança o braço, e o braço balança o eixo.",
+    "Empurre o cabo em laço para baixo e para a esquerda. O garfo se inclina para cima na dobradiça e sai do pino. A haste continua deslizando, mas o pino, o braço e o eixo ficam parados. A perna de mola se dobra enquanto você segura o cabo.",
+    "Aperte Levantado e veja o pino parar. Depois aperte Engatado. O garfo desliza por cima do pino até o entalhe chegar, e então cai sobre ele."
   ],
-  "note": "Este modelo foi refeito a partir do desenho de Brown. O suporte, o mancal, a dobradiça na haste e os tamanhos foram inventados. No desenho, o braço e o eixo ficam escondidos, então aqui eles aparecem como nas outras figuras. O entalhe marcado no desenho foi deixado de fora. O excêntrico da máquina está fora do desenho, então a haste simplesmente desliza para lá e para cá.",
+  "note": "Este modelo foi refeito a partir do desenho de Brown. No desenho, o braço e o eixo ficam escondidos atrás do garfo, então o tamanho deles e o suporte atrás foram inventados. A perna que desce do laço até a placa foi tratada como uma mola chata. No desenho, a tira sobre a corcova talvez desça mais por trás do garfo; aqui ela termina no alto da corcova. O excêntrico da máquina está fora do desenho, então a haste simplesmente desliza para lá e para cá.",
   "text": "Modificações de 186."
 });

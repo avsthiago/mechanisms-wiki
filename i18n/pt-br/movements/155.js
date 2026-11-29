@@ -16,7 +16,7 @@ M507.tr(155, {
     "Numa batida, a lingueta pega o lado de um dente e empurra a roda. Na outra batida, ela sobe pelo outro lado do dente e cai no vão seguinte. A roda fica parada enquanto isso acontece, então ela anda aos passos.",
     "Para girar a roda para o outro lado, coloque a lingueta do outro lado. Ela passa a pegar o outro lado dos dentes. Experimente Direito, depois Esquerdo, e observe a marca vermelha. As plainas usam isso para avançar a peça um pouco de cada vez."
   ],
-  note: "Este modelo foi refeito a partir do desenho de Brown. Brown mostra a haste cortada no alto, então uma manivela pequena foi acrescentada para movê-la. A placa, a base, os pinos, as medidas e o número de dentes foram inventados. A lingueta é um braço reto. Quando a lingueta é trocada de lado, a máquina espera.",
+  note: "Este modelo foi refeito a partir do desenho de Brown. Brown mostra a haste cortada no alto, então uma manivela pequena foi acrescentada para movê-la. A placa, a base, os pinos, as medidas e o número de dentes foram inventados. O formato da lingueta também foi inventado: uma barra curta com um dedo que aponta para o centro da roda. O lado do dedo virado para o pino é inclinado, para ele poder escorregar por cima dos dentes. Quando a lingueta é trocada de lado, a máquina espera.",
   values: { " tooth": " dente", " teeth": " dentes" },
   text: "Movimento retilíneo alternado em movimento circular intermitente por meio da lingueta presa à alavanca em cotovelo, que atua na roda dentada. O movimento é dado à roda em qualquer sentido, conforme o lado em que a lingueta trabalha. Isso é usado para dar o movimento de avanço às plainas e a outras ferramentas."
 });

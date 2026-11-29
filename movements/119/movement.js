@@ -6,8 +6,7 @@ M507.define({
   parts: [
     { key: "pinion", color: "#5E7387", name: "Pinion", note: "The small gear. It turns the same way all the time. Watch the red stripe to count its turns." },
     { key: "rack", color: "#C8873A", name: "Endless rack", note: "A long bar with teeth all the way round its edge, and a rod out of each end. It slides left and right in two posts. It cannot turn." },
-    { key: "bar", color: "#4FA58A", name: "Slotted bar", note: "It stands still. The pinion's shaft slides up and down in its slot, so the pinion can pass from the top of the rack to the bottom." },
-    { key: "crank", color: "#D9B13B", name: "Crank", note: "The handle that turns the pinion. In a real machine an engine would do this." }
+    { key: "bar", color: "#4FA58A", name: "Slotted bar", note: "It stands still. The pinion's shaft slides up and down in its slot, so the pinion can pass from the top of the rack to the bottom." }
   ],
   controls: [{ id: "dir", label: "Pinion turns", value: "ccw", options: [["ccw", "Anticlockwise"], ["cw", "Clockwise"]] }],
   speed: { min: 5, max: 60, value: 30 },
@@ -15,11 +14,11 @@ M507.define({
   views: { "3d": [450, 230, 720], front: [0, 0, 800], side: [800, 0, 0] },
   target: [0, 0, 0],
   how: [
-    "Turn the crank and the small gear, called a pinion, turns with it. It meshes with the teeth along the top of the rack. Along the top it pushes the rack one way.",
+    "The small gear, called a pinion, turns steadily. It meshes with the teeth along the top of the rack. Along the top it pushes the rack one way.",
     "At the end of the rack the pinion rolls round the curved end. Its shaft slides down the slot to the underside. Along the bottom the same turning pushes the rack the other way. The pinion never changes direction, but the rack goes out and comes back. A rod out of each end keeps it moving in a straight line.",
     "Try Anticlockwise, then Clockwise. See which way the bar moves while the pinion is on the top run."
   ],
-  note: "This model is rebuilt from Brown's drawing. The crank, the two posts, the top beam, the base and all the sizes and numbers of teeth were made up. The two holes Brown draws in the rack were left out. The pinion's shaft is held only by the slot, as Brown describes. The teeth round the curved ends are spaced evenly along the loop, so they mesh well but are not exact gear teeth.",
+  note: "This model is rebuilt from Brown's drawing. The two posts, the top beam, the base and all the sizes and numbers of teeth were made up. The two holes Brown draws in the rack were left out. The rods are fixed to the back of the rack, so the pinion can pass round its ends in front of them. The pinion's shaft is held only by the slot, as Brown describes. The teeth round the curved ends are spaced evenly along the loop, so they mesh well but are not exact gear teeth.",
 
   // Sizes. Module 6, pinion 8 teeth, pitch 6 pi. The rack's pitch outline runs anticlockwise from the right end of the top run:
   // the top run (length 2 LH, heading left), a half circle round the left end (radius H), the bottom run, the right end.
@@ -64,15 +63,13 @@ M507.define({
     o.uStart = D.LH / D.RP;                                                   // pinion mid-way along the top run (s = LH)
     var pitch = Math.PI * D.MD;
 
-    // pinion z 0..14 in the rack's plane, hub z 14..17, shaft z 14..44 through the slot (bar z 18..26), crank arm z 44..50, handle z 50..72
+    // pinion z 0..14 in the rack's plane, hub z 14..17, shaft z 14..44 through the slot (bar z 18..26), its front end clear of the bar
     o.pin = new T.Group(); scene.add(o.pin);
     o.rot = new T.Group(); o.pin.add(o.rot);
     P.at(P.spurGear({ teeth: D.NP, module: D.MD, width: 14, material: c.mat("pinion") }), 0, 0, 7, o.rot);   // z 0..14
     P.at(P.cylZ(10, 3, c.mat("pinion")), 0, 0, 15.5, o.rot);                  // hub z 14..17, on the gear face
     P.at(P.box(13, 3, 1, c.mat("pinion", "mark")), 15.5, 0, 15, o.rot);       // red stripe x 9..22, z 14.5..15.5, lifted .5 off the face
     P.at(P.cylZ(6, 30, c.mat("pinion")), 0, 0, 29, o.rot);                    // shaft z 14..44
-    P.at(P.box(40, 10, 6, c.mat("crank")), 14, 0, 47, o.rot);                 // arm x -6..34, z 44..50, on the shaft end
-    P.at(P.cylZ(4.5, 22, c.mat("crank")), 28, 0, 61, o.rot);                  // handle z 50..72, on the arm face
 
     // The rack: a flat slab z 0..14 whose edge is the toothed pitch outline (teeth point outward, tips 6 out, roots 7.5 in).
     function put(s, off) { var p = self.outline(s); return new T.Vector2(p.x + off * Math.sin(p.psi), p.y - off * Math.cos(p.psi)); }
@@ -82,7 +79,11 @@ M507.define({
     o.rack = new T.Group(); scene.add(o.rack);
     o.rack.add(new T.Mesh(rg, c.mat("rack")));
     var tip = D.LH + D.H + D.MD;                                              // outer tooth tips at the ends, x = 70.3
-    [-1, 1].forEach(function (sd) { P.at(P.cylX(6, 230, c.mat("rack")), sd * (D.LH + D.H - 4 + 115), 0, 7, o.rack); });   // rods x 69.7..299.7 start inside the solid slab (solid to x 56.8 or more), z 1..13
+    // The rods run behind the slab, so the pinion (z 0..17) can pass round the rack's ends in front of them.
+    [-1, 1].forEach(function (sd) {
+      P.at(P.cylX(6, 250, c.mat("rack")), sd * 174.7, 0, -6.5, o.rack);      // rod x 49.7..299.7, z -12.5..-.5, just behind the slab's back face (z 0)
+      P.at(P.box(16, 14, 12, c.mat("rack")), sd * 48, 0, -4, o.rack);         // lug x 40..56, z -10..2, joins the rod to the slab (solid to x 56.8)
+    });
 
     // slotted bar x -13..13, y -100..100, z 18..26; slot 14 wide, shaft centres y -60..60 (radius 6)
     var bs = new T.Shape(); bs.moveTo(-13, -100); bs.lineTo(13, -100); bs.lineTo(13, 100); bs.lineTo(-13, 100); bs.closePath();
@@ -90,15 +91,15 @@ M507.define({
     var bg = new T.ExtrudeGeometry(bs, { depth: 8, bevelEnabled: false }); bg.translate(0, 0, 18);
     scene.add(new T.Mesh(bg, c.mat("bar")));
 
-    // supports. Base x -210..210, y -110..-100, z -3..27; top beam y 100..110, same footprint, on the posts and the bar.
-    P.at(P.box(420, 10, 30, c.fixed), 0, -105, 12, scene);
-    P.at(P.box(420, 10, 30, c.fixed), 0, 105, 12, scene);
+    // supports. Base x -210..210, y -110..-100, z -17..27; top beam y 100..110, same footprint, on the posts and the bar.
+    P.at(P.box(420, 10, 44, c.fixed), 0, -105, 5, scene);
+    P.at(P.box(420, 10, 44, c.fixed), 0, 105, 5, scene);
     [-187, 187].forEach(function (x) {
-      // post x ±(181..193), y -100..100, z -3..17, with a window y -8..8 for the rod (radius 6, z 1..13)
-      P.at(P.box(12, 92, 20, c.fixed), x, -54, 7, scene);                    // y -100..-8, on the base
-      P.at(P.box(12, 92, 20, c.fixed), x, 54, 7, scene);                     // y 8..100, under the top beam
-      P.at(P.box(12, 16, 4, c.fixed), x, 0, -1, scene);                      // cheek z -3..1
-      P.at(P.box(12, 16, 4, c.fixed), x, 0, 15, scene);                      // cheek z 13..17
+      // post x ±(181..193), y -100..100, z -17..3, with a window y -8..8 for the rod (radius 6, z -12.5..-.5)
+      P.at(P.box(12, 92, 20, c.fixed), x, -54, -7, scene);                   // y -100..-8, on the base
+      P.at(P.box(12, 92, 20, c.fixed), x, 54, -7, scene);                    // y 8..100, under the top beam
+      P.at(P.box(12, 16, 4, c.fixed), x, 0, -15, scene);                     // cheek z -17..-13
+      P.at(P.box(12, 16, 3, c.fixed), x, 0, 1.5, scene);                     // cheek z 0..3
     });
   },
 

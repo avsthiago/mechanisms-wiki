@@ -133,23 +133,22 @@
     number: 239,
     title: "Stops for a spur gear",
     lede: "Two swinging bars rest in the teeth of a gear. Each one lets the gear turn one way and stops it going back. They are two ways of building the same kind of catch.",
-    alt: "A gear with square teeth turns on a shaft in an upright plate. A curved arm hinged on the left and a straight bar hinged on the right both reach over the top of the gear, and each has a pointed nose that drops into a gap between the teeth. A crank handle on the front turns the gear.",
+    alt: "A gear with square teeth turns on a shaft in an upright plate. A curved arm hinged on the left and a straight bar hinged on the right both reach over the top of the gear, and each has a pointed nose that drops into a gap between the teeth.",
     parts: [
       { key: "wheel", color: "#C8873A", name: "Gear", note: "An ordinary gear with square teeth. The dark stripe shows how far it has turned." },
       { key: "pull", color: "#D9B13B", name: "Curved arm", note: "Hinged on the left. Its nose hooks into a gap and is pulled when the gear tries to go back. It turns red while it holds." },
-      { key: "push", color: "#4FA58A", name: "Straight bar", note: "Hinged on the right. Its nose is pushed back towards the hinge when the gear tries to go back. It turns red while it holds." },
-      { key: "crank", color: "#5E7387", name: "Crank", note: "Stands in for a hand. It turns the gear one way for a while, then tries to turn it back." }
+      { key: "push", color: "#4FA58A", name: "Straight bar", note: "Hinged on the right. Its nose is pushed back towards the hinge when the gear tries to go back. It turns red while it holds." }
     ],
     controls: [{ id: "use", label: "Stops resting on the gear", value: "both", options: [["both", "Both"], ["pull", "Curved arm"], ["push", "Straight bar"]] }],
     readouts: [{ id: "hand", label: "Hand tries" }, { id: "gear", label: "Gear turns" }],
     views: { "3d": [260, 160, 640], front: [30, 30, 700], side: [700, 40, 30] },
     target: [30, 20, 0],
     how: [
-      "The crank turns the gear anticlockwise. Each tooth lifts the noses of the two stops as it passes, and they drop into the next gap with a click. Then the hand tries to turn the gear back, clockwise. It stops almost at once. The readouts show a minus sign for clockwise.",
+      "The gear is turned anticlockwise, as if by a hand. Each tooth lifts the noses of the two stops as it passes, and they drop into the next gap with a click. Then the hand tries to turn the gear back, clockwise. It stops almost at once. The readouts show a minus sign for clockwise.",
       "The two stops hold in different ways. The curved arm is hinged below and to the left of its nose. When the gear tries to go back, a tooth drags the nose away from the hinge, and that only pulls the nose deeper into the gap. The straight bar is hinged to the right. A tooth shoves its nose straight back towards the hinge, and a bar cannot get shorter, so it jams.",
       "Going anticlockwise is different. A tooth then pushes each nose the other way, and the nose can swing up and over it. Try the curved arm alone, then the straight bar alone. Each one holds the gear by itself."
     ],
-    note: "This model is rebuilt from Brown's drawing. Brown shows only the gear and the two stops. The upright plate, the hinge pins, the crank and the number of teeth were made up, and the shapes of the noses were adjusted so that each one sits flat in a gap. A stop that is switched off is simply taken away.",
+    note: "This model is rebuilt from Brown's drawing. Brown shows only the gear and the two stops. The upright plate, the hinge pins and the number of teeth were made up, and the shapes of the noses were adjusted so that each one sits flat in a gap. A stop that is switched off is simply taken away.",
 
     sim: makeSim, _wheel: function () { return [gearOutline()]; },
     build: function (c) {
@@ -160,9 +159,6 @@
       P.at(P.cylZ(30, 6, mw), 0, 0, 11, o.gear);                                      // hub z 8..14, on the gear face
       P.at(P.cylZ(12, 34, mw), 0, 0, -3, o.gear);                                     // shaft z -20..14, from the plate face to the hub face
       P.at(P.box(RF - 36, 6, 1, c.mat("wheel", "dark")), 30 + (RF - 36) / 2, 0, 8.5, o.gear);   // stripe x 30..RF-6, z 8..9, on the gear face
-      var mk = c.mat("crank");
-      P.at(P.box(12, 76, 6, mk), 0, -32, 17, o.gear);                                 // crank arm y -70..6, z 14..20, on the hub face
-      P.at(P.cylZ(5, 26, mk), 0, -62, 33, o.gear);                                    // handle z 20..46, on the arm face
       o.stops = o.sim.pawls.map(function (pw) {
         var g = new T.Group(); g.position.set(pw.pivot[0], pw.pivot[1], 0); scene.add(g);
         var sh = new T.Shape(); pw.polys[0].forEach(function (q, i) { if (i) sh.lineTo(q[0], q[1]); else sh.moveTo(q[0], q[1]); });
@@ -188,7 +184,7 @@
       if (dt > 0) o.rpm += (moved / dt * 60 / (2 * Math.PI) - o.rpm) * Math.min(1, dt * 12);
       o.gear.rotation.z = sim.th;
       o.stops.forEach(function (s, i) {
-        s.g.rotation.z = s.pw.a;
+        s.g.rotation.z = s.pw.a; s.g.visible = s.pw.on;                              // a stop that is switched off is lifted away
         var k = s.pw.key; o.hold[k] = sim.held && sim.holders[i] ? .25 : Math.max(0, (o.hold[k] || 0) - dt);
         s.m.material = o.hold[k] > 0 ? s.red : s.base;
       });
