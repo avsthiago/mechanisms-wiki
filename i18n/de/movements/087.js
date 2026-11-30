@@ -1,0 +1,21 @@
+M507.tr(87, {
+  title: "Selbstumsteuerndes Getriebe",
+  lede: "Eine Welle dreht sich eine Weile in die eine Richtung, dann zurück in die andere, immer wieder. Niemand fasst sie an. Die Maschine legt ihren eigenen Schalter um, mit einem schweren Hebel, der umkippt.",
+  alt: "Ein Kegelrad, von vorn gesehen, treibt zwei lose Kegelräder an, die sich auf einer waagerechten Welle gegenüberstehen. Eine Schiebekupplung dazwischen wird von einer Gabel an einem Hebel mit einer schweren Kugel bewegt. Am rechten Ende der Welle drehen kleine Kegelräder ein Rad mit einem Stift. Der Stift stößt einen Winkelhebel an, der eine lange Stange zieht, die mit dem Kugelhebel verbunden ist.",
+  parts: {
+    drive: { name: "Antriebsrad", note: "Es dreht sich immer in dieselbe Richtung. Es berührt beide losen Räder gleichzeitig, sodass sie sich in entgegengesetzte Richtungen drehen." },
+    loose: { name: "Lose Räder", note: "Sie stehen einander gegenüber und drehen sich frei auf der Welle. Die Welle dreht sich nur, wenn die Kupplung eines von ihnen fasst." },
+    clutch: { name: "Schiebekupplung", note: "Eine Hülse mit Zähnen an beiden Enden. Sie gleitet auf einer Passfeder der Welle, dreht sich also immer mit der Welle. Achte darauf, welches Rad sie fasst." },
+    out: { name: "Getriebene Welle", note: "Sie dreht sich in die Richtung, in die sich das gefasste Rad dreht. Ein kleines Kegelrad an ihrem rechten Ende dreht das Rad." },
+    wheel: { name: "Schlagrad", note: "Von der Welle gedreht, dreht es sich also auch hin und her. Achte auf den roten Stift auf seiner Fläche. Er stößt den Winkelhebel an." },
+    lever: { name: "Gewichtshebel", note: "Eine schwere Kugel an einem Arm, mit einer Gabel, die die Kupplung hält. Ein Winkelhebel und eine lange Stange verbinden ihn mit dem Rad. Ist er einmal über die Senkrechte hinausgeschoben, fällt er von selbst um." }
+  },
+  readouts: { out: "Getriebene Welle", rev: "Umkehrungen" },
+  how: [
+    "Das Antriebsrad dreht die zwei losen Räder in entgegengesetzte Richtungen. Die Kupplung dazwischen fasst ein Rad, und die Welle dreht sich mit ihm. Die Welle dreht auch das Rad rechts.",
+    "Der rote Stift auf dem Rad kommt herum und stößt den Winkelhebel an. Die lange Stange zieht die schwere Kugel zur Senkrechten hin. Kurz hinter der Senkrechten fällt die Kugel von selbst um, schnell. Ihre Gabel zieht dann die Kupplung zum anderen Rad hinüber. Die Welle dreht sich zurück, und das Rad auch. Der Stift geht nun fast ganz in die andere Richtung herum und stößt die Kugel wieder zurück.",
+    "Die Kupplung bleibt an ihrem Platz, solange die Kugel gehoben wird. Sie bewegt sich erst, wenn die Kugel fällt, sie wechselt also in einem schnellen Wurf. Probiere eine langsame Drehzahl aus und sieh dir die Kugel an. Sie kriecht nach oben und fällt dann auf einmal."
+  ],
+  note: "Dieses Modell ist nach Browns Zeichnung nachgebaut. Brown zeichnete schräge Kupplungszähne, hier werden eckige verwendet. Die Gabel sitzt lose zwischen zwei Stiften am Kugelhebel, die Kupplung bewegt sich also erst spät im Fall. Ohne dieses Spiel würde die Kupplung loslassen, während die Kugel noch gehoben wird. Die Ständer, die Größen und die Zähnezahlen sind erfunden.",
+  text: "Eine Vorrichtung für eine selbstumsteuernde Bewegung. Das Kegelrad zwischen den Rädern B und C ist der Treiber. Die Räder B und C laufen lose auf der Welle, folglich wird eine Bewegung nur mitgeteilt, wenn eines von ihnen mit dem Kupplungskasten D im Eingriff ist, der auf einer Passfeder der Welle gleitet und im Eingriff mit C gezeigt ist. Das Rad E rechts wird durch Kegelradgetriebe von der Welle angetrieben, auf der die Räder B, C und die Kupplung sitzen, und ist im Begriff, den Winkelhebel G zu treffen und eine solche Bewegung desselben hervorzurufen, dass die Pleuelstange den Gewichtshebel F über die senkrechte Stellung hinaus trägt, worauf der genannte Hebel plötzlich nach links umfällt und die Kupplung mit B in Eingriff bringt, wodurch die Bewegung der Welle umgekehrt wird, bis der Stift im Rad E, der in der entgegengesetzten Richtung herumkommt, den Gewichtshebel wieder über die senkrechte Stellung zurückbringt und dadurch abermals die Umkehrung der Bewegung bewirkt."
+});

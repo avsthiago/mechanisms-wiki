@@ -7,7 +7,7 @@
   /* Quiet white page, always light, so the coloured model is the only loud thing. One readable family.
      Phone: title strip, model, parts strip, reading text; controls drawer and navigation fixed at the bottom. */
   --paper:#FFFFFF; --ink:#22262B; --soft:#667079; --rule:#E6E8EA; --fill:#F4F5F6; --spot:#2F6FB3; --warm:#9A5F1E;
-  --body:"Atkinson Hyperlegible","Helvetica Neue",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;   /* the last ones carry Chinese; Arial and Helvetica carry Cyrillic */
   --top:48px; --bar:72px; --drawer:50px; --stage:44vh;
   --plate:rgba(255,255,255,.9); --edge:#CFD3D7;
   color-scheme:light;
@@ -43,6 +43,8 @@ svg{display:block}
 .site-menu a,.site-menu .off{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:8px;text-decoration:none;font-size:16px}
 .site-menu a:hover{background:var(--fill)}
 .site-menu .off{color:var(--soft);opacity:.6}
+.site-menu .lang{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 10px 0 14px;color:var(--soft)}   /* the language picker */
+.site-menu .lang select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:8px;padding:4px 6px}
 .theme-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
 .theme-btn:hover{background:var(--fill)}
 @media (min-width:940px){
@@ -52,6 +54,8 @@ svg{display:block}
   .menu-btn{display:none}
   .site-menu{display:flex;position:static;min-width:0;padding:0;border:0;box-shadow:none;gap:4px}
   .site-menu a,.site-menu .off{min-height:36px;padding:0 12px;font-size:15px}
+  .site-menu .lang{min-height:36px;padding:0 6px 0 10px}
+  .site-menu .lang select{font-size:15px}
   .theme-btn{width:40px;height:40px;margin-left:4px}
 }
 

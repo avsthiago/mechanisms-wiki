@@ -1,0 +1,23 @@
+M507.tr(163, {
+  title: "Regler für ein Wasserrad mit Riemen",
+  lede: "Zwei schwere Kugeln drehen sich auf einer senkrechten Welle. Wenn die Welle schneller wird, schwingen die Kugeln nach außen und schieben einen Riemen auf eine untere Scheibe. Wenn sie langsamer wird, wandert der Riemen auf eine höhere Scheibe. Eine Trommel an der Schützwelle wird in die eine Richtung gedreht, bleibt stehen oder wird in die andere Richtung gedreht, um das Wasserschütz zu schließen oder zu öffnen.",
+  alt: "Eine senkrechte Spindel mit zwei großen runden Kugeln an gelenkigen Armen, die eine Raute bilden. Darunter gleitet eine Hülse auf der Spindel. Ein Ring unter der Hülse ist mit einem Winkelhebel verbunden. Der lange Arm des Hebels reicht nach rechts und hält eine Stange, die in einer Gabel an einem Riemen endet. Drei Scheiben sitzen auf der Spindel unter einem Tisch. Der Riemen läuft von ihnen zu einer hohen Trommel auf einer zweiten senkrechten Welle.",
+  parts: {
+    drive: { name: "Spindel, Arme und feste Scheiben", note: "Die Maschine dreht die Spindel. Die Arme sind an ihr angelenkt. Die obere und die untere Scheibe sind an ihr befestigt, also drehen sie sich immer mit ihr." },
+    balls: { name: "Kugeln", note: "Sie werden nach außen geschleudert, während sich die Spindel dreht. Achte darauf, wie weit sie schwingen, wenn du die Drehzahl änderst." },
+    lever: { name: "Hülse, Ring und Winkelhebel", note: "Die Hülse steigt, wenn die Kugeln nach außen schwingen. Der Ring darunter dreht sich nicht. Er hebt ein Ende des Winkelhebels, und das andere Ende geht nach unten." },
+    loose: { name: "Losscheibe", note: "Die mittlere Scheibe dreht sich frei auf der Spindel. Wenn der Riemen auf ihr liegt, dreht sie sich allein, und nichts wird angetrieben." },
+    belt: { name: "Riemen und Gabel", note: "Der Riemen trägt die Drehung zur Schützwelle. Die Gabel, die am Hebel hängt, schiebt den Riemen an den Scheiben nach oben oder unten." },
+    out: { name: "Schützwelle", note: "Eine hohe Trommel auf einer senkrechten Welle. Sie dreht sich in die eine Richtung, bleibt stehen oder dreht sich in die andere. Sie würde das Wasserschütz bedienen." }
+  },
+  speed: { label: "Drehzahl der Maschine", unit: " U/min" },
+  readouts: { ang: "Kugeln außen", g: "Schützwelle" },
+  how: [
+    "Die Kugeln hängen an Armen an der Spindel. Während sich die Spindel dreht, werden die Kugeln nach außen geschleudert. Je schneller sie sich dreht, desto weiter schwingen sie nach außen, und desto höher gleitet die Hülse an der Spindel hoch.",
+    "Ein Ring unter der Hülse hebt ein Ende eines Winkelhebels. Das andere Ende sinkt und drückt den Riemen nach unten auf die untere Scheibe. Der Riemen dreht dann die Schützwelle in die eine Richtung. Die mittlere Scheibe ist lose, also treibt der Riemen auf ihr nichts an. Auf der oberen Scheibe ist der Riemen gekreuzt, also dreht sich die Schützwelle in die andere Richtung.",
+    "Eine kleine Änderung der Drehzahl genügt, also schieb sie langsam von niedrig zu hoch. Achte erst auf die Kugeln, dann auf den Riemen, dann auf die Schützwelle. Ein Minuszeichen bedeutet, dass sich die Schützwelle in die andere Richtung dreht. Halte an, um zu sehen, wie die Kugeln sinken."
+  ],
+  note: "Dieses Modell ist nach Browns Zeichnung und Beschreibung nachgebaut. Die Maße, der Tisch und der Rahmen, die Lager, die Anschläge, die die Arme begrenzen, die Scheibenbreiten und die ganze Schützwelle sind erfunden. Brown zeichnet das ferne Ende des Riemens nicht, also wurde eine Trommel ergänzt. Der Riemen ist gekreuzt gezeichnet, wenn er auf der oberen Scheibe liegt, damit sich die Schützwelle umkehrt. Die Gewichte der Kugeln und der Hülse sind so gewählt, dass der Riemen bei mittlerer Drehzahl auf der Losscheibe liegt. Das Schütz und sein Getriebe sind weggelassen.",
+  values: {},
+  text: "Eine andere Anordnung für einen Regler eines Wasserrads. Bei dieser steuert der Regler das Schütz oder Tor mit Hilfe des Winkelhebels, der in folgender Weise auf den Riemen wirkt: Der Riemen läuft auf einer von drei Scheiben, von denen die mittlere lose auf der Reglerspindel sitzt und die obere und die untere fest. Läuft der Regler mit der richtigen Geschwindigkeit, so liegt der Riemen auf der Losscheibe, wie gezeigt; steigt aber die Geschwindigkeit, so wird der Riemen auf die untere Scheibe geworfen und dadurch veranlasst, auf ein geeignetes Getriebe zu wirken, das das Tor oder Schütz hebt und die Wasserzufuhr verringert. Eine Verringerung der Geschwindigkeit des Reglers bringt den Riemen auf die obere Scheibe, die auf ein Getriebe wirkt, das eine entgegengesetzte Wirkung auf das Schütz oder Tor hervorbringt."
+});

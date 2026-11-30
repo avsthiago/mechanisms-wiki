@@ -1,0 +1,23 @@
+M507.tr(391, {
+  title: "Cremalleras con peso que hacen girar una rueda",
+  lede: "El vástago de un pistón sube y baja. Dos barras con dientes, llamadas cremalleras, van sobre él, una a cada lado de un engranaje. Una cremallera hace girar la rueda al subir y la otra al bajar, así que la rueda sigue girando siempre hacia el mismo lado, sin manivela.",
+  alt: "Un engranaje con una barra dentada vertical a cada lado. Las dos barras están sobre pivotes en los extremos de un travesaño del vástago de un pistón, y cada una tiene una bola en un brazo corto al pie. La barra izquierda está vertical, con los dientes en la rueda. La barra derecha está inclinada, lejos de la rueda. Una clavija en lo alto de cada barra entra en una ranura en forma de lazo de una placa fija. Una palanca doblada con un resorte cuelga sobre la barra derecha.",
+  parts: {
+    rod: { name: "Vástago del pistón", note: "El vapor del cilindro, bajo el suelo, empuja el pistón hacia arriba y hacia abajo. El travesaño en lo alto del vástago lleva las dos cremalleras." },
+    wheel: { name: "Engranaje", note: "Lo hace girar la cremallera que esté engranada. Fíjate en el punto rojo. Siempre gira hacia el mismo lado." },
+    racks: { name: "Cremalleras", note: "Dos barras dentadas sobre pivotes. La de la derecha mueve la rueda al subir y la de la izquierda al bajar. La bola al pie de cada una es un peso que inclina la cremallera hacia la izquierda. Fíjate en la clavija roja en lo alto de cada cremallera." },
+    guides: { name: "Ranuras guía", note: "Dos placas fijas, cada una con una ranura en forma de lazo. La clavija de una cremallera sube por un lado del lazo y baja por el otro. Un lado mantiene la cremallera contra la rueda y el otro la mantiene apartada." },
+    lever: { name: "Palanca acodada y resorte", note: "Una palanca doblada en una esquina, llamada palanca acodada. Un rodillo de la cremallera derecha empuja esta palanca hacia atrás cuando la cremallera sube. Arriba, el resorte vuelve a tirar de la palanca hacia delante, y la palanca empuja la cremallera hacia el otro lado de la ranura." }
+  },
+  speed: { label: "Velocidad de la rueda" },
+  closed: "Cilindro",
+  readouts: { drive: "Mueve la rueda", v: "Pistón" },
+  how: [
+    "Mira primero la rueda. Su lado izquierdo baja y su lado derecho sube. Así, una cremallera a la derecha puede empujarla mientras sube, y una a la izquierda puede empujarla mientras baja. Eso es lo que hacen las dos cremalleras, por turnos.",
+    "Una cremallera debe quedar fuera de los dientes al volver, o haría girar la rueda al revés. Las ranuras se encargan de eso. La clavija roja de cada cremallera recorre un lazo. En un lado del lazo la cremallera está vertical, engranada en la rueda. En el otro lado está inclinada y apartada. Cada cremallera es corta, así que sale de la rueda un poco antes de que el pistón cambie de sentido.",
+    "Los pesos inclinan las dos cremalleras hacia la izquierda. Para la izquierda eso es alejarse de la rueda, y para la derecha es acercarse a ella. Por eso, arriba, la cremallera derecha necesita un empujón para pasar al otro lado del lazo. La palanca acodada y su resorte dan ese empujón. Cambia la velocidad de la rueda y mira una subida despacio. Elige Cerrado para ver el cilindro tal como se ve por fuera."
+  ],
+  note: "Este modelo está reconstruido a partir del dibujo de Brown. El número de dientes, los tamaños, la forma exacta de las dos ranuras, el suelo y el cilindro de vapor debajo de él son inventados. El dibujo es difícil de leer donde la palanca acodada se une a la cremallera, así que su forma, el rodillo sobre el que se apoya, su tope y el lugar del resorte son una suposición que funciona. Las cremalleras son más cortas que en el dibujo para que cada una salga de la rueda al final de su recorrido. Por un instante, en cada extremo, ninguna cremallera está engranada. Una máquina real necesitaría una rueda pesada para pasar ese instante, y aquí la rueda simplemente sigue girando a ritmo constante.",
+  values: { "Right rack": "Cremallera derecha", "Left rack": "Cremallera izquierda", "Neither": "Ninguna" },
+  text: "Movimiento alternativo convertido en rotativo. Las cremalleras con peso, A, A¹, están articuladas al extremo de un vástago de pistón, y unas clavijas en los extremos de dichas cremalleras corren en ranuras guía fijas, b, b, de tal modo que una cremallera actúa sobre la rueda dentada al subir y la otra al bajar, y así se produce un movimiento rotativo continuo. La palanca acodada, C, y el resorte, d, sirven para llevar la clavija de la cremallera de la derecha por encima del ángulo superior de su ranura guía, b."
+});

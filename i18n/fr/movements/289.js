@@ -1,0 +1,20 @@
+M507.tr(289, {
+  title: "Échappement à repos",
+  lede: "Un poids cherche à faire tourner la roue dentée d’une horloge. Une ancre oscillante laisse passer une dent à chaque oscillation du pendule. Entre deux pas, la roue reste parfaitement immobile et n’est jamais repoussée, d’où le nom d’échappement à repos. Il garde mieux l’heure que le type plus ancien.",
+  alt: "Une roue à nombreuses dents pointues inclinées. Un bras courbe passe en arc au-dessus de la roue et descend des deux côtés, et pend par une tige droite d’une cheville placée bien plus haut. Chaque bout du bras porte un petit bloc courbe qui s’avance entre les dents. Un pendule pend de la même cheville.",
+  parts: {
+    wheel: { name: "Roue d’échappement", note: "Un poids, non montré, cherche toujours à la faire tourner dans le sens inverse des aiguilles d’une montre. Regarde la dent rouge. Elle avance d’un pas, puis reste parfaitement immobile." },
+    anchor: { name: "Ancre", note: "Elle pend de la cheville du haut et oscille avec le pendule. Le petit bloc à chaque bout est une palette. Les deux palettes retiennent une dent tour à tour." },
+    pend: { name: "Pendule", note: "Fixé à l’ancre, il oscille avec elle. Sa longueur règle la vitesse à laquelle l’ancre oscille." }
+  },
+  controls: { len: { label: "Longueur du pendule", presets: { "330": "Court", "370": "Moyen", "410": "Long" } } },
+  readouts: { beat: "Battements", swing: "Oscillation" },
+  how: [
+    "Le poids cherche à faire tourner la roue dans le sens inverse des aiguilles d’une montre. La pointe d’une dent se pose sur la longue face courbe d’une palette et y reste. La roue ne peut pas bouger.",
+    "Cette face courbe fait partie d’un cercle tracé autour de la cheville du haut. Donc, quand l’ancre oscille, la face glisse sous la dent sans la repousser ni la laisser avancer. La roue reste parfaitement immobile. Quand le bout de la face sort de dessous la dent, la dent parcourt le court bout incliné et écarte la palette. Cette poussée entretient l’oscillation du pendule. Puis une dent de l’autre côté se pose sur l’autre palette.",
+    "Le pendule donne le rythme. Un long pendule oscille plus lentement, donc les battements sont plus espacés. Essaie Court, puis Long, et compte les battements."
+  ],
+  note: "Ce modèle est reconstruit d’après le dessin de Brown. Le pendule, la plaque du fond et les dimensions sont inventés. Les palettes sont placées un peu plus haut sur la roue que Brown ne les a dessinées, pour que les dents les rencontrent plus d’équerre, et les dents sont plus minces et penchent plus en avant pour que les palettes aient de la place. Le pendule pend devant pour qu’on puisse le voir. Le poids qui fait tourner la roue est omis et sa traction est supposée constante. Les dents glissent sur les palettes sans frotter, et seuls le pendule et la roue sont un peu ralentis.",
+  values: { " a min": " par minute" },
+  text: "Le premier est ce qu’on appelle un échappement à recul, et le second un échappement à repos ou à coup perdu pour horloges. Les mêmes lettres de référence désignent les mêmes pièces dans les deux. L’ancre H, L, K est amenée, par l’oscillation du pendule, à vibrer sur l’axe a. Entre les deux extrémités, ou palettes, H, K, est placée la roue d’échappement A, dont les dents viennent alternativement contre la surface extérieure de la palette K et la surface intérieure de la palette H. Dans le 289, ces surfaces sont taillées en une courbe concentrique à l’axe a ; par conséquent, tant qu’une des dents est contre la palette, la roue reste parfaitement au repos. D’où le nom de repos ou coup perdu. Dans le 288, les surfaces sont d’une forme différente, qu’il n’est pas nécessaire d’expliquer, car on comprend que toute forme non concentrique à l’axe a doit produire un léger recul de la roue pendant l’échappement de la dent, d’où le terme d’échappement à recul. Lorsque les palettes laissent partir les dents, à chaque oscillation du pendule, les extrémités des dents glissent le long des surfaces c, e, et d, b, et donnent une impulsion suffisante au pendule."
+});

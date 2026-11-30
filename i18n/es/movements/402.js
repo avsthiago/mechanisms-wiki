@@ -1,0 +1,22 @@
+M507.tr(402, {
+  title: "Escape de doble balancín de Guernsey",
+  lede: "Un reloj de bolsillo marca el tiempo con un volante de balancín que oscila de un lado a otro. Un golpe repentino puede acelerar o frenar el balancín. Este reloj tiene dos balancines que siempre oscilan en sentidos opuestos, así que un golpe que ayuda a uno estorba al otro exactamente igual.",
+  alt: "Una rueda pequeña con dientes de sierra abajo a la derecha. A su lado, una pieza con dos puntas en gancho oscila sobre una clavija. Una palanca fija a esa pieza sube hacia la izquierda y termina en una barra curva con dientes finos de engranaje en los dos bordes. Dos aros grandes se superponen detrás de la barra. Cada uno tiene un engranaje pequeño en su eje. Un engranaje pequeño engrana con el borde interior de la barra y el otro con el exterior.",
+  parts: {
+    wheel: { name: "Rueda de escape", note: "El resorte motor del reloj, que no se ve, intenta siempre hacerla girar en sentido horario. Fíjate en el punto rojo para ver cómo avanza medio diente en cada pulso." },
+    anchor: { name: "Áncora y palanca", note: "Una sola pieza que oscila sobre una clavija. Sus dos puntas en gancho, llamadas paletas, atrapan un diente por turnos. Su palanca larga termina en una barra curva con dientes de engranaje en el borde interior de una mitad y en el exterior de la otra." },
+    bal1: { name: "Balancín superior", note: "Una rueda que oscila en un sentido y luego en el otro. El engranaje pequeño de su eje engrana con los dientes interiores de la barra curva, así que gira en el mismo sentido que la palanca. Fíjate en su punto rojo." },
+    bal2: { name: "Balancín inferior", note: "Igual que el balancín superior, pero su engranaje pequeño engrana con los dientes exteriores de la barra curva. Por eso siempre gira en sentido contrario. Fíjate en su punto rojo." },
+    spring: { name: "Resortes de los balancines", note: "Dos tiras enrolladas, una para cada balancín. El extremo exterior está fijo al armazón y el interior al balancín. Siempre tiran de los balancines hacia el centro." }
+  },
+  controls: { spring: { label: "Resortes de los balancines", options: { s: "Blandos", m: "Medios", h: "Duros" } } },
+  readouts: { beat: "Pulsos", up: "Oscilación del balancín" },
+  values: { " a min": " por min" },
+  how: [
+    "La rueda de escape siempre intenta girar. Una paleta del áncora se interpone en el camino de un diente y lo sujeta. Al oscilar el áncora, esa paleta se levanta y queda libre. El diente se desliza por su extremo inclinado y da un pequeño empujón al áncora. Luego la otra paleta atrapa el siguiente diente.",
+    "La palanca está fija al áncora, así que también oscila. La barra curva de su extremo es un trozo de engranaje con dientes en los dos bordes. El balancín superior tiene su engranaje pequeño dentro de la curva y el balancín inferior tiene el suyo fuera. Cuando la barra oscila, un engranaje pequeño gira en sentido horario y el otro en sentido antihorario.",
+    "Ahora piensa en un golpe que retuerce todo el reloj. Intenta hacer girar los dos balancines hacia el mismo lado. Pero los dientes de los engranajes solo les dejan girar en sentidos opuestos, así que los dos empujes se anulan y el reloj mantiene su ritmo. Los resortes fijan ese ritmo. Prueba Blandos, luego Duros, y cuenta los pulsos."
+  ],
+  note: "Este modelo está reconstruido a partir del dibujo de Brown. Los resortes en espiral, la placa trasera, los números de dientes y los tamaños son inventados. El dibujo no muestra la forma de las paletas, así que son del tipo común, con una cara de enganche redonda y un extremo inclinado. El resorte motor se ha dejado fuera y se supone que su empuje sobre la rueda es constante. La palanca, los dientes de engranaje y los dos balancines se toman como un solo cuerpo que oscila junto. Las piezas se deslizan entre sí sin rozamiento, y solo ese cuerpo y la rueda se frenan un poco.",
+  text: "Escape patentado de G. O. Guernsey para relojes. En este escape se emplean dos volantes de balancín, movidos por la misma fuerza motriz, pero que oscilan en direcciones opuestas, con el fin de contrarrestar el efecto de cualquier sacudida repentina sobre un reloj o cronómetro. La sacudida que aceleraría el movimiento de una rueda retardaría el movimiento de la otra. El áncora, A, está sujeta a la palanca, B, que tiene en su extremo un segmento dentado interior y otro exterior, cada uno de los cuales engrana con el piñón de los volantes de balancín."
+});

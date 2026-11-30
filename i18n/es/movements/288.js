@@ -1,0 +1,20 @@
+M507.tr(288, {
+  title: "Escape de retroceso",
+  lede: "Un peso intenta hacer girar la rueda dentada de un reloj. Una pieza oscilante con forma de áncora deja pasar solo un diente por cada oscilación del péndulo. Cada vez que atrapa un diente, también empuja un poco la rueda hacia atrás, y por eso se llama escape de retroceso.",
+  alt: "Una rueda grande con dientes puntiagudos en su borde. Encima hay una pieza ancha y plana con forma de áncora, sobre un pasador justo por encima de la rueda. Sus dos extremos se curvan hacia abajo y cada uno acaba en una cara inclinada que se mete entre los dientes, uno a la izquierda y otro a la derecha. Un péndulo cuelga del mismo pasador.",
+  parts: {
+    wheel: { name: "Rueda de escape", note: "Un peso, que no se ve, intenta hacerla girar en sentido contrario a las agujas del reloj. Fíjate en el diente rojo. Avanza a saltos, y antes de cada salto es empujado un poco hacia atrás." },
+    anchor: { name: "Áncora", note: "Se balancea sobre el pasador de encima de la rueda. La cara inclinada de cada extremo es una paleta. Las dos paletas se turnan para atrapar un diente." },
+    pend: { name: "Péndulo", note: "Fijado al áncora, oscila con ella. Su longitud decide lo deprisa que se balancea el áncora." }
+  },
+  controls: { len: { label: "Longitud del péndulo", presets: { "240": "Corto", "280": "Medio", "320": "Largo" } } },
+  readouts: { beat: "Pulsos", swing: "Oscilación", rec: "Empujado atrás" },
+  how: [
+    "El peso intenta hacer girar la rueda en sentido contrario a las agujas del reloj. Un diente choca contra la cara inclinada de una paleta y se detiene. La rueda no puede seguir hasta que el péndulo aparta esa paleta.",
+    "El diente presiona la cara inclinada, y esa presión empuja la paleta hacia fuera. Este pequeño empujón en cada oscilación es lo que mantiene el péndulo en marcha. Cuando la paleta se levanta, el diente se escapa y la otra paleta cae para atrapar un diente del lado opuesto. Pero el péndulo no se detiene de golpe. Lleva la paleta un poco más adentro, y la cara inclinada empuja el diente hacia atrás. Ese paso atrás es el retroceso. Fíjate en el diente rojo y en el número de Empujado atrás.",
+    "El péndulo marca el ritmo. Un péndulo largo oscila más despacio, así que los pulsos están más separados. Prueba Corto y luego Largo, y cuenta los pulsos."
+  ],
+  note: "Este modelo está reconstruido a partir del dibujo de Brown, que muestra la parte de arriba de la rueda y el áncora. El resto de la rueda, el péndulo, la placa trasera y los tamaños son inventados. Brown dice que no hace falta explicar la forma de las caras de las paletas, así que aquí son simples pendientes rectas. El péndulo cuelga delante para que se vea. El peso que hace girar la rueda se ha dejado fuera y se supone que su tirón es constante. Los dientes se deslizan por las paletas sin rozar, y solo el péndulo y la rueda se frenan un poco.",
+  values: { " a min": " por min" },
+  text: "Aquel es lo que se llama escape de retroceso, y este un escape de reposo o de muerte para relojes. Las mismas letras de referencia indican partes iguales en ambos. El áncora, H, L, K, es hecha vibrar, por la oscilación del péndulo, sobre el eje, a. Entre los dos extremos, o paletas, H, K, está colocada la rueda de escape, A, cuyos dientes chocan alternativamente contra la superficie exterior de la paleta, K, y la superficie interior de la paleta, H. En 289 estas superficies están talladas según una curva concéntrica con el eje, a; por consiguiente, mientras uno de los dientes está contra la paleta, la rueda permanece perfectamente en reposo. De ahí el nombre de reposo o de muerte. En 288 las superficies tienen una forma distinta, que no hace falta explicar, pues se entiende que cualquier forma no concéntrica con el eje, a, debe producir un ligero retroceso de la rueda durante el escape del diente, y de ahí el término escape de retroceso. Al dejar los dientes las paletas, en cada oscilación del péndulo, los extremos de los dientes se deslizan por las superficies, c, e, y d, b, y dan impulso suficiente al péndulo."
+});

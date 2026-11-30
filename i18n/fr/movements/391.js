@@ -1,0 +1,23 @@
+M507.tr(391, {
+  title: "Crémaillères lestées qui font tourner une roue",
+  lede: "La tige d’un piston monte et descend. Deux barres à dents, appelées crémaillères, y sont fixées, une de chaque côté d’un engrenage. Une crémaillère fait tourner la roue à la montée et l’autre à la descente. La roue tourne donc toujours dans le même sens, sans manivelle.",
+  alt: "Un engrenage avec une barre à dents dressée de chaque côté. Les deux barres reposent sur des pivots aux extrémités d’une traverse fixée à une tige de piston. Chacune porte une boule au bout d’un petit bras, à sa base. La barre de gauche est droite, ses dents dans la roue. La barre de droite est penchée, loin de la roue. Une cheville en haut de chaque barre glisse dans une rainure en boucle d’une plaque fixe. Un levier coudé muni d’un ressort pend au-dessus de la barre de droite.",
+  parts: {
+    rod: { name: "Tige de piston", note: "La vapeur du cylindre, sous le sol, pousse le piston vers le haut et vers le bas. La traverse en haut de la tige porte les deux crémaillères." },
+    wheel: { name: "Engrenage", note: "Il est tourné par la crémaillère qui est en prise. Regarde le point rouge. Il tourne toujours dans le même sens." },
+    racks: { name: "Crémaillères", note: "Deux barres à dents sur des pivots. Celle de droite fait tourner la roue à la montée et celle de gauche à la descente. La boule à la base de chacune est un poids qui incline la crémaillère vers la gauche. Regarde la cheville rouge en haut de chaque crémaillère." },
+    guides: { name: "Rainures de guidage", note: "Deux plaques fixes, chacune avec une rainure en boucle. La cheville d’une crémaillère monte d’un côté de la boucle et redescend de l’autre. Un côté appuie la crémaillère contre la roue et l’autre la tient écartée." },
+    lever: { name: "Levier coudé et ressort", note: "Un levier plié en un coin, appelé levier coudé. Un galet sur la crémaillère de droite repousse ce levier quand la crémaillère monte. En haut, le ressort tire de nouveau le levier vers l’avant, et le levier pousse la crémaillère de l’autre côté de la rainure." }
+  },
+  speed: { label: "Vitesse de la roue" },
+  closed: "Cylindre",
+  readouts: { drive: "Entraîne la roue", v: "Piston" },
+  how: [
+    "Regarde d’abord la roue. Son côté gauche descend et son côté droit monte. Une crémaillère à droite peut donc la pousser en montant, et une crémaillère à gauche peut la pousser en descendant. Les deux crémaillères font exactement cela, chacune à son tour.",
+    "Une crémaillère doit rester hors des dents au retour, sinon elle ferait tourner la roue dans le mauvais sens. Les rainures s’en chargent. La cheville rouge de chaque crémaillère parcourt une boucle. D’un côté de la boucle, la crémaillère est droite, en prise avec la roue. De l’autre côté, elle est penchée, écartée. Chaque crémaillère est courte, donc elle quitte la roue un peu avant que le piston ne change de sens.",
+    "Les poids inclinent les deux crémaillères vers la gauche. Pour celle de gauche, c’est loin de la roue, et pour celle de droite, c’est vers elle. En haut, la crémaillère de droite a donc besoin d’une poussée pour passer de l’autre côté de la boucle. Le levier coudé et son ressort donnent cette poussée. Change la vitesse de la roue et regarde une course lente. Choisis Fermé pour voir le cylindre comme on le voit de l’extérieur."
+  ],
+  note: "Ce modèle est reconstruit d’après le dessin de Brown. Le nombre de dents, les tailles, la forme exacte des deux rainures, le sol et le cylindre à vapeur placé dessous ont été inventés. Le dessin est difficile à lire là où le levier coudé touche la crémaillère. Sa forme, le galet sur lequel il s’appuie, la butée et la place du ressort sont donc une supposition qui fonctionne. Les crémaillères sont plus courtes que sur le dessin, pour que chacune quitte la roue à la fin de sa course. Un court instant, à chaque bout, aucune crémaillère n’est en prise. Une vraie machine aurait besoin d’une roue lourde pour passer cet instant. Ici, la roue continue simplement de tourner à vitesse constante.",
+  values: { "Right rack": "Crémaillère de droite", "Left rack": "Crémaillère de gauche", "Neither": "Aucune" },
+  text: "Mouvement alternatif converti en mouvement rotatif. Les crémaillères lestées, A, A¹, sont articulées à l’extrémité d’une tige de piston, et des chevilles aux extrémités desdites crémaillères coulissent dans des rainures de guidage fixes, b, b, de telle sorte qu’une crémaillère agit sur la roue dentée à la montée et l’autre à la descente, et qu’ainsi un mouvement rotatif continu est produit. Le levier coudé, C, et le ressort, d, servent à faire passer la cheville de la crémaillère de droite par-dessus l’angle supérieur de sa rainure de guidage, b."
+});

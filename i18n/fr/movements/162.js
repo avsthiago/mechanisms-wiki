@@ -1,0 +1,23 @@
+M507.tr(162, {
+  title: "Régulateur de roue hydraulique",
+  lede: "Deux boules tournent sur une broche verticale. Quand la roue va trop vite, elles s’écartent, et un train d’engrenages soulève une vanne pour laisser entrer moins d’eau. Quand elle va trop lentement, la vanne est baissée pour laisser entrer plus d’eau.",
+  alt: "Une broche verticale avec un anneau à son sommet porte deux bras articulés en losange. Une boule ronde pend de chaque côté. Un manchon glisse sur la broche en dessous. Un arbre horizontal à engrenages coniques entraîne la broche par la gauche. Deux engrenages coniques fous se font face plus bas, avec un arbre horizontal entre eux qui va jusqu’à une petite vanne dans un cadre.",
+  parts: {
+    drive: { name: "Broche et engrenages du haut", note: "La machine fait tourner l’arbre moteur. Deux engrenages coniques transmettent la rotation à la broche verticale." },
+    balls: { name: "Boules et bras", note: "Les boules s’écartent quand la broche tourne plus vite. Leurs bras sont articulés, donc le manchon monte quand elles s’élèvent." },
+    pin: { name: "Manchon et cheville", note: "Le manchon glisse sur la broche et tourne avec elle. Regarde la cheville. Elle monte et descend avec les boules." },
+    loose: { name: "Engrenages fous", note: "Deux engrenages sont montés fous sur la broche. Chacun a une petite cheville fixe. Ils restent immobiles jusqu’à ce que la cheville du manchon pousse une de ces chevilles." },
+    gate: { name: "Arbre du bas et vanne", note: "Les engrenages fous font tourner cet arbre dans un sens ou dans l’autre. Une vis et une roue le ralentissent, et une corde lève ou baisse la vanne." }
+  },
+  controls: { load: { label: "Poids sur le manchon", options: { light: "Léger", drawn: "Comme sur le dessin", heavy: "Lourd" } } },
+  speed: { label: "Vitesse de la machine", unit: " tr/min" },
+  readouts: { ang: "Angle des boules", gate: "Vanne montée" },
+  how: [
+    "La machine fait tourner l’arbre moteur. Deux engrenages coniques transmettent la rotation vers le bas, à la broche verticale. La broche porte deux boules au bout de bras articulés, et les boules s’écartent quand elle tourne.",
+    "Quand la machine accélère, les boules s’écartent et tirent le manchon vers le haut. La cheville rouge du manchon accroche alors une cheville fixe de l’engrenage fou du haut. Cet engrenage tourne avec la broche et entraîne l’arbre du bas, qui lève la vanne. Quand la machine ralentit, la cheville redescend et accroche à la place l’engrenage du bas. Il fait tourner l’arbre dans l’autre sens, et la vanne descend. Entre les deux, la cheville ne touche aucune des chevilles fixes et la vanne reste immobile.",
+    "Déplace le curseur de vitesse de lent à rapide et regarde la cheville et la vanne. Essaie ensuite un manchon lourd. Les boules ont besoin d’une plus grande vitesse pour monter."
+  ],
+  note: "Ce modèle est reconstruit d’après le dessin de Brown. Le support, le mur, la vanne avec ses guides et sa corde, et la vis et la roue qui ralentissent la vanne ont été inventés. La cheville est reliée au manchon par une tige cachée dans la broche. Les boules montent et descendent selon une règle simple de ressort et de poids, pas selon une vraie machine. La vitesse de la machine est réglée par le curseur, donc la vanne ne ralentit pas la machine comme dans la vie. En fin de course, la corde glisse sur le tambour.",
+  values: {},
+  text: "Régulateur de roue hydraulique agissant sur le même principe que le n° 161, mais par d’autres moyens. Le régulateur est entraîné par l’arbre horizontal du haut et des engrenages coniques, et les engrenages du bas commandent la montée et la descente de la vanne ou martelière par-dessus ou à travers laquelle l’eau coule vers la roue. L’action est la suivante :— Les deux engrenages coniques de la partie basse de la broche centrale, qui sont munis de chevilles, sont montés fous sur ladite broche et restent au repos tant que le régulateur a une vitesse convenable ; mais dès que la vitesse augmente, les boules, s’écartant davantage, tirent vers le haut la cheville qui est attachée à un manchon fou glissant de haut en bas sur la broche, et cette cheville, venant en contact avec la cheville de l’engrenage conique du haut, fait tourner cet engrenage avec la broche et donne le mouvement à l’arbre horizontal du bas dans un sens tel qu’il lève la vanne ou martelière, et réduit ainsi la quantité d’eau passant vers la roue. Au contraire, si la vitesse du régulateur tombe au-dessous de celle qui est requise, la cheville descend et donne le mouvement à l’engrenage conique du bas, qui entraîne l’arbre horizontal en sens opposé et produit un effet contraire."
+});

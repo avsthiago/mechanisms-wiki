@@ -1,0 +1,23 @@
+M507.tr(502, {
+  title: "Tren epicicloidal",
+  lede: "Un brazo gira alrededor de un centro y lleva engranajes consigo. Los engranajes ruedan sobre un engranaje del centro, así que giran en sus propios pasadores mientras viajan. Trenes como este suman dos movimientos de giro en uno.",
+  alt: "Un brazo vertical que gira en un pasador en su extremo de abajo. Detrás de ese extremo hay un engranaje grande, con un engranaje más pequeño delante. A la mitad del brazo hay un par de engranajes unidos entre sí, y arriba un engranaje pequeño. Los engranajes forman una cadena desde el engranaje grande hasta el de arriba.",
+  parts: {
+    arm: { name: "Brazo", note: "Gira alrededor del pasador central y lleva los engranajes que están encima. Su velocidad la fija el control de velocidad." },
+    big: { name: "Engranaje grande del centro", note: "Está en el pasador central, detrás del brazo. Cuando se mantiene quieto, hace que los engranajes del brazo rueden alrededor de él." },
+    pair: { name: "Par del medio", note: "Dos engranajes unidos entre sí en un pasador del brazo. El de atrás rueda sobre el engranaje grande del centro. El de delante mueve el engranaje de arriba y el engranaje pequeño del centro." },
+    top: { name: "Engranaje de arriba", note: "Gira en el pasador del extremo del brazo. Fíjate en su franja roja para ver cómo gira mientras lo llevan alrededor." },
+    small: { name: "Engranaje pequeño del centro", note: "Suelto en el pasador central, delante del engranaje grande. El engranaje de delante del par del medio lo hace girar." }
+  },
+  controls: { big: { label: "Engranaje grande del centro", options: { held: "Quieto", with: "Girando con el brazo", against: "Girando contra el brazo" } } },
+  readouts: { arm: "Brazo", top: "Engranaje de arriba", small: "Engranaje pequeño del centro" },
+  speed: { label: "Velocidad del brazo" },
+  how: [
+    "El brazo gira alrededor del pasador central. El engranaje grande del centro se mantiene quieto. El engranaje de atrás del par del medio lo toca, así que el par tiene que rodar alrededor de él y girar en su pasador.",
+    "El engranaje de delante del par pasa ese giro al engranaje de arriba y al engranaje pequeño del centro. Cada uno gira en parte porque el brazo lo lleva alrededor y en parte porque el par lo hace girar. Los números en pantalla muestran los dos movimientos sumados.",
+    "Lo que cuenta es cómo se mueve el engranaje grande en comparación con el brazo. Prueba Girando con el brazo: nada rueda, y todo el conjunto gira como una sola pieza. Luego prueba Girando contra el brazo, y cada engranaje gira el doble de rápido en su pasador."
+  ],
+  note: "Este modelo está reconstruido a partir del dibujo de Brown. Brown describe el engranaje de arriba y el engranaje pequeño del centro como dos maneras distintas de terminar el tren; su dibujo muestra las dos, y este modelo también. El poste, la base, los tamaños y el número de dientes son inventados. También lo es la elección de cómo se mueve el engranaje grande del centro, que sigue la observación de Brown de que puede girar además del brazo.",
+  values: {},
+  text: "Un \"tren epicicloidal\". Cualquier tren de engranajes cuyos ejes de las ruedas giran alrededor de un centro común se conoce propiamente con este nombre. La rueda de un extremo de tal tren, si no las de ambos, es siempre concéntrica con el armazón giratorio. C es el armazón o brazo que lleva el tren. La rueda central, A, concéntrica con este armazón, engrana con un piñón, F, unido al mismo eje que una rueda, E, que engrana con una rueda, B. Si la primera rueda, A, es fija y se da un movimiento al armazón, C, el tren girará alrededor de la rueda fija y el movimiento relativo del armazón respecto a la rueda fija comunicará, a través del tren, un movimiento de rotación a B sobre su eje. O bien la primera rueda, así como el armazón, puede hacerse girar con velocidades diferentes, con el mismo resultado, excepto en cuanto a la velocidad de rotación de B sobre su eje. En el tren epicicloidal así descrito solo la rueda de un extremo es concéntrica con el armazón giratorio; pero si la rueda, E, en lugar de engranar con B, se hace engranar con la rueda, D, que, como la rueda, A, es concéntrica con el armazón, tenemos un tren epicicloidal en el que las ruedas de ambos extremos son concéntricas con el armazón. En este tren podemos comunicar el movimiento motriz al brazo y a una rueda extrema, para producir una rotación resultante de la otra rueda extrema, o bien se puede dar movimiento a las dos ruedas extremas, A y D, del tren, y el movimiento resultante se comunicará así al brazo."
+});

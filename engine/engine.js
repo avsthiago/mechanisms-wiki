@@ -12,7 +12,9 @@
   function pad(n) { return ("00" + n).slice(-3); }
   /* Language. English lives at /brown/53; a translation at /pt-br/brown/53, with its words in i18n/pt-br/ (site.js for the
      page, movements/NNN.js for each movement). Every address inside the site keeps the reader's prefix. */
-  var LANGS = { "pt-br": { html: "pt-BR", name: "Português" } }, LANG = (/^\/(pt-br)(?=\/|$)/.exec(location.pathname) || [])[1] || "", PRE = LANG ? "/" + LANG : "";
+  var LANGS = { "pt-br": { html: "pt-BR", name: "Português" }, de: { html: "de", name: "Deutsch" }, es: { html: "es", name: "Español" }, fr: { html: "fr", name: "Français" },
+    nl: { html: "nl", name: "Nederlands" }, ru: { html: "ru", name: "Русский" }, zh: { html: "zh-CN", name: "中文" } };
+  var LANG = (new RegExp("^/(" + Object.keys(LANGS).join("|") + ")(?=/|$)").exec(location.pathname) || [])[1] || "", PRE = LANG ? "/" + LANG : "";
   var L = null, trs = {};   // L: the page's words in the reader's language (window.I18N); trs: each movement's translation
   /** The page's own words: the translation of key k, else the English given. {name} in the text is filled from vars. */
   function T(k, en, vars) { var s = (L && L.ui && L.ui[k]) || en, v; for (v in vars || {}) s = s.split("{" + v + "}").join(vars[v]); return s; }
@@ -76,7 +78,7 @@
   function app() { return document.getElementById("app"); }
   // Brown's text as a blockquote, with the numbers of other figures he names linked to them ("A modification of 64"). Same rule as scripts/pages.py.
   function brownQuote(text, n) {
-    var kids = [], last = 0, re = /\b(\d{1,3})\b(?! years| anos)/g, x, k, skip = ((window.SITE || {}).noRefs || []).indexOf(n) >= 0;
+    var kids = [], last = 0, re = /\b(\d{1,3})\b(?!\s?(?:years|anos|Jahre|ans|años|jaar|лет|года|年))/g, x, k, skip = ((window.SITE || {}).noRefs || []).indexOf(n) >= 0;
     while (!skip && (x = re.exec(text))) {
       k = +x[1];
       if (k === n || !entry(k)) continue;
@@ -86,7 +88,7 @@
     return h("blockquote", {}, kids);
   }
   function icon(path, size) { var sp = document.createElement("span"); sp.setAttribute("aria-hidden", "true"); sp.innerHTML = '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; return sp; }
-  var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', picture: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 15.5-4.500-4.500L7 19.500"/>' };
+  var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>', picture: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 15.5-4.500-4.500L7 19.500"/>' };
   // Light or dark, chosen in the menu and remembered on this device. Light is the default.
   function look() { return document.documentElement.getAttribute("data-look") === "dark" ? "dark" : "light"; }
   function setLook(v) {
@@ -103,11 +105,14 @@
       var ext = /^https?:/.test(m.href);
       return h("a", { href: ext ? m.href : PRE + m.href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null, text: lab });
     });
-    // the same page in the other language(s); a full load, so the page's words load with it
+    // the same page in another language: a picker; choosing loads that page in full, so its words load with it
     var here = location.pathname.slice(PRE.length) || "/";
-    links = links.concat([["", "English", "en"]].concat(Object.keys(LANGS).map(function (l) { return [l, LANGS[l].name, LANGS[l].html]; })).filter(function (x) { return x[0] !== LANG; }).map(function (x) {
-      return h("a", { href: (x[0] ? "/" + x[0] : "") + (x[0] && here === "/" ? "/" : here) + location.search, hreflang: x[2], lang: x[2], "data-lang": x[0] || "en", text: x[1] });
+    var pick = h("select", { "class": "lang-pick", "aria-label": T("language", "Language") }, [["", "English", "en"]].concat(Object.keys(LANGS).map(function (l) { return [l, LANGS[l].name, LANGS[l].html]; })).map(function (x) {
+      var op = h("option", { value: x[0], lang: x[2], text: x[1] }); if (x[0] === LANG) op.setAttribute("selected", ""); return op;
     }));
+    pick.addEventListener("change", function () { var l = pick.value; location.href = (l ? "/" + l : "") + (l && here === "/" ? "/" : here) + location.search; });
+    pick.addEventListener("click", function (ev) { ev.stopPropagation(); });   // choosing must not close the menu first
+    links = links.concat([h("label", { "class": "lang" }, [icon(IC.globe, 18), pick])]);
     // the light/dark switch is an icon only, always in view beside the menu
     var themeBtn = h("button", { "class": "theme-btn", type: "button", id: "theme" });
     function paintTheme() { var d = look() === "dark", t = d ? T("light", "Light theme") : T("dark", "Dark theme"); themeBtn.textContent = ""; themeBtn.appendChild(icon(d ? IC.sun : IC.moon, 20)); themeBtn.setAttribute("aria-label", t); themeBtn.title = t; }
@@ -224,7 +229,8 @@
   }
   /** Readout values and labels in the scene are made in the movement's code; a translation lists their phrases in `values`. */
   function tv(def, text) {
-    var V = def._values; if (!V || typeof text !== "string") return text;
+    if (!L || typeof text !== "string") return text;
+    var V = def._values || {};
     if (L && L.decimal === ",") text = text.replace(/(\d)\.(\d)/g, "$1,$2");   // 12.5 kg reads 12,5 kg
     if (V[text] !== undefined) return V[text];
     Object.keys(V).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) {
@@ -236,6 +242,7 @@
       }
       text = out + text.slice(i);
     });
+    if (L.ui && L.ui.rpm) text = text.replace(/ rpm\b/g, L.ui.rpm);   // the default unit, in the reader's words
     return text;
   }
 
@@ -347,6 +354,14 @@
     }, { passive: true }); });
   }
 
+  // first letter of a Chinese term in pinyin: the collator sorts by pinyin, so find which letter's first character it falls after
+  var PY = "ABCDEFGHJKLMNOPQRSTWXYZ".split(""), PYC = "阿八嚓哒妸发旮哈讥咔垃妈拏噢妑七呥仨他穵夕丫帀".split(""), pyCol = null;
+  function pinyin(t) {
+    var ch = t.charAt(0); if (/[A-Za-z0-9]/.test(ch)) return ch.toUpperCase();
+    pyCol = pyCol || new Intl.Collator("zh-CN"); var k = 0;
+    while (k + 1 < PYC.length && pyCol.compare(ch, PYC[k + 1]) >= 0) k++;
+    return PY[k];
+  }
   /* Brown's own index, A to Z. Each number is a link; numbers with no model yet are grey. */
   function indexPage() {
     seo(T("indexTitle", "Brown's index of mechanical movements") + " | mechanisms.wiki", T("indexDesc", "Henry T. Brown's own index to his 507 mechanical movements, A to Z, with a link to the working 3D model of each."), INDEX_PATH);
@@ -356,7 +371,7 @@
     var ents = (window.INDEX || []).map(function (e, i) { var x = (L && L.index && L.index[i]) || {}; return { t: x.t || e.t, of: x.t ? x.of : e.of, n: e.n }; });
     if (L && L.index && L.index.length) ents.sort(function (a, b) { return ((a.of || a.t) + " " + (a.of ? a.t : "")).localeCompare((b.of || b.t) + " " + (b.of ? b.t : ""), L.html || "pt"); });
     ents.forEach(function (e) {
-      var c = (e.of || e.t).charAt(0).replace("Æ", "A").normalize("NFD").charAt(0).toUpperCase();
+      var c = /^zh/.test(LANGS[LANG] ? LANGS[LANG].html : "") ? pinyin(e.of || e.t) : (e.of || e.t).charAt(0).replace("Æ", "A").normalize("NFD").charAt(0).toUpperCase();
       if (!by[c]) { by[c] = []; letters.push(c); }
       by[c].push(e);
     });
@@ -428,7 +443,7 @@
     });
     if (def.speed !== false) {
       var sp = def.speed || {};
-      rows.push(slider({ id: "speed", label: sp.label || T("speed", "Speed"), min: sp.min || 1, max: sp.max || 30, value: S.rpm, unit: sp.unit === undefined ? " rpm" : sp.unit }, function (v) { S.rpm = v; }));
+      rows.push(slider({ id: "speed", label: sp.label || T("speed", "Speed"), min: sp.min || 1, max: sp.max || 30, value: S.rpm, unit: sp.unit === undefined ? T("rpm", " rpm") : sp.unit }, function (v) { S.rpm = v; }));
     }
 
     // Every page has the same four views, opening on 3D. Views a movement leaves out are made by looking at the target
@@ -510,7 +525,7 @@
         if (c.type === "range") parts.push(S.controls[c.id] + (c.unit || ""));
         else c.options.forEach(function (o) { if (o[0] === S.controls[c.id]) parts.push(o[1]); });
       });
-      if (def.speed !== false) parts.push(S.rpm + ((def.speed && def.speed.unit !== undefined) ? def.speed.unit : " rpm"));
+      if (def.speed !== false) parts.push(S.rpm + ((def.speed && def.speed.unit !== undefined) ? def.speed.unit : T("rpm", " rpm")));
       var t = parts.join(", "); if (tabCtl._sum.textContent !== t) tabCtl._sum.textContent = t;
       var pt = T("toPick", "{n} to pick out", { n: def.parts.length });
       def.parts.forEach(function (p) { if (p.key === S.iso) pt = p.name; });
