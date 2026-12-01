@@ -16,7 +16,7 @@ window.I18N = {
     "prev": "Précédent",
     "next": "Suivant",
     "no": "N° ",
-    "noneYet": "Aucun pour l’instant",
+    "noneYet": "Aucun pour l’instant", "cards3d": "3D", "cardsDrawings": "Dessins", "cardsShow": "Afficher sur les cartes",
     "randomShow": "Afficher un mécanisme au hasard",
     "random": "Mécanisme au hasard",
     "noModel": "Ce mouvement n’a pas encore de modèle.",

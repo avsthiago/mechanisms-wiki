@@ -90,6 +90,7 @@
   function icon(path, size) { var sp = document.createElement("span"); sp.setAttribute("aria-hidden", "true"); sp.innerHTML = '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; return sp; }
   var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>', picture: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 15.5-4.500-4.500L7 19.500"/>',
     langs: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    cube: '<path d="M12 3 4 7.500v9L12 21l8-4.500v-9z"/><path d="M4 7.500 12 12l8-4.500M12 12v9"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.800v.2"/>', chat: '<path d="M4.500 5.500h15v10.500H10l-5.500 4.500z"/>',
     github: '<path d="M9 19c-4.300 1.400-4.300-2.500-6-3m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12.300 12.300 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/>' };
   var MENU_IC = { About: "info", Feedback: "chat", GitHub: "github" };   // icons beside the menu links on a phone
@@ -282,12 +283,19 @@
 
   /* Contents: a search box, one button per family and a card for every movement.
      The search and the family live in the address (/?q=clutch&f=gears) so Back from a movement returns to them. */
+  /** Put Brown's engraving into a card's picture, once; lazy when many are asked for at once. */
+  function eng(pic, n, lazy) {
+    if (pic.querySelector(".eng")) return;
+    var e = h("img", { "class": "eng", alt: "", decoding: "async", loading: lazy ? "lazy" : null });
+    e.addEventListener("load", function () { pic.classList.add("eng-ok"); });
+    e.src = "/ref/" + pad(n) + ".png"; pic.insertBefore(e, pic.firstChild);
+  }
   function home(back) {
     seo(T("homeTitle", HOME_TITLE), T("homeDesc", "See how machines move: every mechanism from Henry T. Brown's 1868 book, rebuilt as a working 3D model you can spin round, run and change."), HOME_PATH);
-    var all = list(), site = window.SITE || {}, built = all.filter(function (m) { return m.built; }).length, st = { q: "", f: "" };
+    var all = list(), site = window.SITE || {}, built = all.filter(function (m) { return m.built; }).length, st = { q: "", f: "", view: "" };
     location.search.replace(/^\?/, "").split("&").forEach(function (kv) {
       var p = kv.split("=");
-      if (p[0] === "q" || p[0] === "f") { try { st[p[0]] = decodeURIComponent(p[1] || ""); } catch (e) { /* bad address, ignore */ } }
+      if (p[0] === "q" || p[0] === "f" || p[0] === "view") { try { st[p[0]] = decodeURIComponent(p[1] || ""); } catch (e) { /* bad address, ignore */ } }
     });
     // what the search looks through: number, name, both descriptions, the family and Brown's index terms
     var tags = {}, famName = {};
@@ -314,16 +322,11 @@
         pic.classList.add("has-model"); var mi = img("model", "/thumbs/" + pad(m.n) + ".webp");
         mi.setAttribute("srcset", "/thumbs/s/" + pad(m.n) + ".webp 240w, /thumbs/" + pad(m.n) + ".webp 480w");
         mi.setAttribute("sizes", "(min-width: 700px) 230px, calc(50vw - 24px)"); pic.appendChild(mi);   // measured: cards are 158 to 228 px wide
-        if (hover) pic.addEventListener("mouseenter", function () {
-          if (pic.querySelector(".eng")) return;
-          var e = h("img", { "class": "eng", alt: "", decoding: "async" });
-          e.addEventListener("load", function () { pic.classList.add("eng-ok"); });
-          e.src = "/ref/" + pad(m.n) + ".png"; pic.insertBefore(e, pic.firstChild);
-        });
+        if (hover) pic.addEventListener("mouseenter", function () { eng(pic, m.n, false); });
       }
       var li = h("li", {}, [h("a", { "class": "card" + (m.built ? "" : " todo"), href: mPath(m.n), title: m.built ? null : T("notBuilt", "Not built yet") }, [pic,
         h("span", { "class": "cap" }, [h("b", { text: mt(m) })])])]);
-      return { m: m, li: li, hay: (m.n + " " + mt(m) + " " + m.title + " " + (m.text || "") + " " + (m.summary || "") + " " + (famName[m.family] || "") + (tags[m.n] || "")).toLowerCase() };
+      return { m: m, li: li, pic: pic, hay: (m.n + " " + mt(m) + " " + m.title + " " + (m.text || "") + " " + (m.summary || "") + " " + (famName[m.family] || "") + (tags[m.n] || "")).toLowerCase() };
     });
     var input = h("input", { id: "q", type: "search", placeholder: T("searchPh", "Search: gear, pump, 53..."), "aria-label": T("searchLabel", "Search the movements"), autocomplete: "off" });
     input.value = st.q;
@@ -341,6 +344,13 @@
       return { id: f[0], b: b };
     });
     var count = h("p", { "class": "count", "aria-live": "polite" });
+    // every card shows the 3D model, or Brown's drawing: on a phone there is no hover to swap them
+    var views = [["", T("cards3d", "3D"), IC.cube], ["drawings", T("cardsDrawings", "Drawings"), IC.picture]].map(function (o) {
+      var b = h("button", { type: "button", id: "cards-" + (o[0] || "3d"), "aria-label": o[1], title: o[1] }, [icon(o[2], 20)]);
+      b.addEventListener("click", function () { st.view = o[0]; apply(); });
+      return { id: o[0], b: b };
+    });
+    var grid = h("ul", { "class": "grid" }, cards.map(function (c) { return c.li; }));
     function apply() {
       var q = st.q.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), num = /^\d+$/.test(q) ? q : null, shown = 0;
       cards.forEach(function (c) {
@@ -348,8 +358,12 @@
         c.li.hidden = !ok; if (ok) shown++;
       });
       chips.forEach(function (c) { c.b.setAttribute("aria-pressed", String(c.id === st.f)); });
+      if (st.view !== "drawings") st.view = "";
+      views.forEach(function (c) { c.b.setAttribute("aria-pressed", String(c.id === st.view)); });
+      grid.classList.toggle("drawings", !!st.view);
+      if (st.view) cards.forEach(function (c) { if (c.m.built && !c.li.hidden) eng(c.pic, c.m.n, true); });
       count.textContent = shown ? shown + (shown === 1 ? T("one", " movement") : T("many", " movements")) : T("nothing", "Nothing matches. Try another word, or look in the index.");
-      homeKey = [st.q ? "q=" + encodeURIComponent(st.q) : "", st.f ? "f=" + st.f : ""].filter(Boolean).join("&");
+      homeKey = [st.q ? "q=" + encodeURIComponent(st.q) : "", st.f ? "f=" + st.f : "", st.view ? "view=" + st.view : ""].filter(Boolean).join("&");
       if (location.search.replace(/^\?/, "") !== homeKey) { try { history.replaceState(null, "", HOME_PATH + (homeKey ? "?" + homeKey : "")); } catch (e) { /* address not updated, filter still works */ } }
     }
     input.addEventListener("input", function () { st.q = input.value; apply(); });
@@ -364,8 +378,8 @@
       h("p", { "class": "lede" }, [T("homeLede", "Henry T. Brown drew {all} mechanisms in 1868. Here they move: spin each one round, run it, and change how it works. ", { all: all.length }) + (built < all.length ? T("readySoFar", "{built} are ready so far. ", { built: built }) : ""), h("a", { href: INDEX_PATH, text: T("browseIndex", "Browse Brown's index") }), "."]),
       h("div", { "class": "findrow" }, [form, surprise]),
       h("div", { "class": "chips fam", role: "group", "aria-label": T("kinds", "Kinds of movement") }, chips.map(function (c) { return c.b; })),
-      count,
-      h("ul", { "class": "grid" }, cards.map(function (c) { return c.li; }))]));
+      h("div", { "class": "countrow" }, [count, h("div", { "class": "seg", role: "group", "aria-label": T("cardsShow", "Show on the cards") }, views.map(function (c) { return c.b; }))]),
+      grid]));
     apply();
     if (back && homeY.key === homeKey) window.scrollTo(0, homeY.y);
     // fetch the 3D library as soon as the reader shows interest in a card, so the movement opens quickly

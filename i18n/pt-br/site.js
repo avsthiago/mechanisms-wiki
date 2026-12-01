@@ -7,7 +7,7 @@ window.I18N = {
   ui: {
     menu: "Menu", notSet: "Link ainda não definido", "menu.About": "Sobre", "menu.Feedback": "Sugestões", "menu.GitHub": "GitHub",
     light: "Tema claro", dark: "Tema escuro", homeAll: "Início: todos os mecanismos", brandHome: "mechanisms.wiki, início", siteNav: "Site",
-    prev: "Anterior", next: "Próximo", no: "Nº ", noneYet: "Nenhum ainda",
+    prev: "Anterior", next: "Próximo", no: "Nº ", noneYet: "Nenhum ainda", cards3d: "3D", cardsDrawings: "Desenhos", cardsShow: "Mostrar nos cartões",
     randomShow: "Mostrar um mecanismo ao acaso", random: "Mecanismo ao acaso",
     noModel: "Este movimento ainda não tem modelo.", notBuilt: "Ainda não construído",
     aboutTitle: "Sobre", movementsNav: "Movimentos",
