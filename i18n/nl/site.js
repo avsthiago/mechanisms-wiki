@@ -7,7 +7,7 @@ window.I18N = {
   ui: {
     menu: "Menu", notSet: "Link nog niet ingesteld", "menu.About": "Over", "menu.Feedback": "Feedback", "menu.GitHub": "GitHub",
     light: "Licht thema", dark: "Donker thema", homeAll: "Home: alle mechanismen", brandHome: "mechanisms.wiki, home", siteNav: "Site",
-    prev: "Vorige", next: "Volgende", no: "Nr. ", noneYet: "Nog geen",
+    prev: "Vorige", next: "Volgende", no: "Nr. ", noneYet: "Nog geen", cards3d: "3D", cardsDrawings: "Tekeningen", cardsShow: "Tonen op de kaarten",
     randomShow: "Toon een willekeurig mechanisme", random: "Willekeurig mechanisme",
     noModel: "Voor deze beweging is nog geen model.", notBuilt: "Nog niet gebouwd",
     aboutTitle: "Over", movementsNav: "Bewegingen",

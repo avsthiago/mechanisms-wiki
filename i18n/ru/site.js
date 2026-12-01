@@ -7,7 +7,7 @@ window.I18N = {
   ui: {
     menu: "Меню", notSet: "Ссылки пока нет", "menu.About": "О сайте", "menu.Feedback": "Отзывы", "menu.GitHub": "GitHub",
     light: "Светлая тема", dark: "Тёмная тема", homeAll: "Главная: все механизмы", brandHome: "mechanisms.wiki, главная", siteNav: "Сайт",
-    prev: "Назад", next: "Вперёд", no: "№ ", noneYet: "Пока нет",
+    prev: "Назад", next: "Вперёд", no: "№ ", noneYet: "Пока нет", cards3d: "3D", cardsDrawings: "Рисунки", cardsShow: "Показывать на карточках",
     randomShow: "Показать случайный механизм", random: "Случайный механизм",
     noModel: "У этого механизма пока нет модели.", notBuilt: "Ещё не построен",
     aboutTitle: "О сайте", movementsNav: "Механизмы",

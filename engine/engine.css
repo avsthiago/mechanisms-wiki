@@ -252,6 +252,11 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--ink)}
   .home-wrap .fam button:last-child{margin-right:auto}
 }
 .count{margin:16px 0 10px;font-size:14px;color:var(--soft)}
+.countrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px}
+.countrow .count{margin:0;min-width:0}
+.seg{display:inline-flex;flex:none;border:1px solid var(--edge);border-radius:999px;padding:2px}
+.seg button{display:grid;place-items:center;width:44px;height:36px;border:0;border-radius:999px;background:none;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px}
 .grid li[hidden]{display:none}
 .card{display:block;text-decoration:none;border-radius:12px}
@@ -264,6 +269,8 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--ink)}
 .pic.bare .no{display:none}
 .pic.bare::before{content:attr(data-n);font-size:34px;font-weight:700;color:var(--edge)}
 .card.todo .pic img{opacity:.55}
+.grid.drawings .pic.has-model.eng-ok .eng{opacity:1}   /* Drawings: Brown's engraving on every card */
+.grid.drawings .pic.has-model.eng-ok .model,.grid.drawings .pic.has-model.eng-ok .no{opacity:0}
 .cap{display:block;padding:8px 2px 0;line-height:1.25}
 .cap b{font-size:15px;font-weight:700}
 @media (hover:hover){
@@ -271,6 +278,8 @@ input[type=range]{width:100%;margin:0;height:28px;accent-color:var(--ink)}
   .card:hover .pic.has-model.eng-ok .eng{opacity:1}
   .card:hover .pic.has-model.eng-ok .model{opacity:0}
   .card:hover .pic.has-model.eng-ok .no{opacity:0}   /* Brown's engraving carries its own number */
+  .grid.drawings .card:hover .pic.has-model.eng-ok .eng{opacity:0}   /* in Drawings, hover shows the model instead */
+  .grid.drawings .card:hover .pic.has-model.eng-ok .model,.grid.drawings .card:hover .pic.has-model.eng-ok .no{opacity:1}
 }
 @media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}}
 

@@ -7,7 +7,7 @@ window.I18N = {
   ui: {
     menu: "菜单", notSet: "链接还没有设置", "menu.About": "关于", "menu.Feedback": "意见反馈", "menu.GitHub": "GitHub",
     light: "浅色主题", dark: "深色主题", homeAll: "首页：所有机构", brandHome: "mechanisms.wiki，首页", siteNav: "网站",
-    prev: "上一个", next: "下一个", no: "第", noneYet: "暂无",
+    prev: "上一个", next: "下一个", no: "第", noneYet: "暂无", cards3d: "3D", cardsDrawings: "原图", cardsShow: "卡片显示",
     randomShow: "随机显示一个机构", random: "随机机构",
     noModel: "这个运动机构还没有模型。", notBuilt: "还没有制作",
     aboutTitle: "关于", movementsNav: "运动机构",
