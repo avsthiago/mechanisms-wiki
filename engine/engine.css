@@ -45,6 +45,27 @@ svg{display:block}
 .site-menu .off{color:var(--soft);opacity:.6}
 .site-menu .lang{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 10px 0 14px;color:var(--soft)}   /* the language picker */
 .site-menu .lang select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:8px;padding:4px 6px}
+@media (max-width:939px){   /* the phone menu: icons on the links, and the languages as large buttons */
+  .site-menu{left:8px;right:8px;min-width:0;max-width:360px;margin-left:auto;padding:8px}
+  .site-menu a{gap:12px}
+  .site-menu .mi{display:grid;color:var(--soft)}
+  .site-menu .lang,.top .theme-btn,.site-menu a.gh{display:none}   /* GitHub is in the top strip instead */
+  .theme-item{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:8px;font-size:16px;text-align:left}
+  .gh-top{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+  .langs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;padding:10px 6px 4px;border-top:1px solid var(--rule)}
+  .langs p{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0 0 2px 8px;font-size:14px;color:var(--soft)}
+  .site-menu .langs a{justify-content:center;min-height:44px;padding:0 8px;border:1px solid var(--rule);font-size:15px}
+  .site-menu .langs a[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+}
+@media (min-width:940px){   /* wide: GitHub and the language picker are icons only */
+  .site-menu .mi,.langs,.theme-item,.gh-top{display:none}
+  .site-menu a.gh{width:40px;padding:0;justify-content:center}
+  .site-menu a.gh .mi{display:grid;color:var(--ink)}
+  .site-menu a.gh .lbl{display:none}
+  .site-menu .lang{position:relative;width:40px;min-height:36px;padding:0;justify-content:center;color:var(--ink);border-radius:8px}
+  .site-menu .lang:hover{background:var(--fill)}
+  .site-menu .lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+}
 .theme-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
 .theme-btn:hover{background:var(--fill)}
 @media (min-width:940px){
@@ -54,8 +75,6 @@ svg{display:block}
   .menu-btn{display:none}
   .site-menu{display:flex;position:static;min-width:0;padding:0;border:0;box-shadow:none;gap:4px}
   .site-menu a,.site-menu .off{min-height:36px;padding:0 12px;font-size:15px}
-  .site-menu .lang{min-height:36px;padding:0 6px 0 10px}
-  .site-menu .lang select{font-size:15px}
   .theme-btn{width:40px;height:40px;margin-left:4px}
 }
 

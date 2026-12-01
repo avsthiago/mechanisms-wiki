@@ -88,7 +88,11 @@
     return h("blockquote", {}, kids);
   }
   function icon(path, size) { var sp = document.createElement("span"); sp.setAttribute("aria-hidden", "true"); sp.innerHTML = '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; return sp; }
-  var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>', picture: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 15.5-4.500-4.500L7 19.500"/>' };
+  var IC = { search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/>', home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', up: '<path d="m5 15 7-7 7 7"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', shuffle: '<path d="M3 7h3.200c1.700 0 3 .8 3.900 2.200l3.800 5.600c.9 1.400 2.200 2.200 3.900 2.200H21"/><path d="M3 17h3.200c1.300 0 2.400-.5 3.200-1.400"/><path d="M14.400 8.400c.8-.9 1.900-1.400 3.200-1.400H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/>', layers: '<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 13.5 9 4.5 9-4.5"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>', picture: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 15.5-4.500-4.500L7 19.500"/>',
+    langs: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.800v.2"/>', chat: '<path d="M4.500 5.500h15v10.500H10l-5.500 4.500z"/>',
+    github: '<path d="M9 19c-4.300 1.400-4.300-2.500-6-3m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12.300 12.300 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/>' };
+  var MENU_IC = { About: "info", Feedback: "chat", GitHub: "github" };   // icons beside the menu links on a phone
   // Light or dark, chosen in the menu and remembered on this device. Light is the default.
   function look() { return document.documentElement.getAttribute("data-look") === "dark" ? "dark" : "light"; }
   function setLook(v) {
@@ -103,7 +107,10 @@
       var lab = T("menu." + m.label, m.label);
       if (!m.href) return h("span", { "class": "off", title: T("notSet", "Link not set yet"), text: lab });
       var ext = /^https?:/.test(m.href);
-      return h("a", { href: ext ? m.href : PRE + m.href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null, text: lab });
+      var ic = MENU_IC[m.label] ? icon(IC[MENU_IC[m.label]], 20) : null;
+      if (ic) ic.className = "mi";
+      var gh = m.label === "GitHub";   // GitHub is an icon on wide screens
+      return h("a", { href: ext ? m.href : PRE + m.href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null, "class": gh ? "gh" : null, title: gh ? lab : null, "aria-label": gh ? lab : null }, [ic, h("span", { "class": "lbl", text: lab })]);
     });
     // the same page in another language: a picker; choosing loads that page in full, so its words load with it
     var here = location.pathname.slice(PRE.length) || "/";
@@ -112,16 +119,30 @@
     }));
     pick.addEventListener("change", function () { var l = pick.value; location.href = (l ? "/" + l : "") + (l && here === "/" ? "/" : here) + location.search; });
     pick.addEventListener("click", function (ev) { ev.stopPropagation(); });   // choosing must not close the menu first
-    links = links.concat([h("label", { "class": "lang" }, [icon(IC.globe, 18), pick])]);
-    // the light/dark switch is an icon only, always in view beside the menu
-    var themeBtn = h("button", { "class": "theme-btn", type: "button", id: "theme" });
-    function paintTheme() { var d = look() === "dark", t = d ? T("light", "Light theme") : T("dark", "Dark theme"); themeBtn.textContent = ""; themeBtn.appendChild(icon(d ? IC.sun : IC.moon, 20)); themeBtn.setAttribute("aria-label", t); themeBtn.title = t; }
-    themeBtn.addEventListener("click", function () { setLook(look() === "dark" ? "light" : "dark"); paintTheme(); });
+    // on a phone the languages are a list of large buttons instead, one tap each
+    var langList = h("div", { "class": "langs", role: "group", "aria-label": T("language", "Language") }, [h("p", {}, [icon(IC.langs, 18), T("language", "Language")])].concat(
+      [["", "English", "en"]].concat(Object.keys(LANGS).map(function (l) { return [l, LANGS[l].name, LANGS[l].html]; })).map(function (x) {
+        return h("a", { href: (x[0] ? "/" + x[0] : "") + (x[0] && here === "/" ? "/" : here) + location.search, lang: x[2], "data-lang": x[0] || "en", "aria-current": x[0] === LANG ? "true" : null, text: x[1] });
+      })));
+    // wide screens: a translate icon with the picker laid over it, so the browser's own list opens
+    links = links.concat([h("label", { "class": "lang", title: T("language", "Language") }, [icon(IC.langs, 20), pick]), langList]);
+    // the light/dark switch: an icon beside the menu on wide screens, a line in the menu on a phone
+    var themeBtn = h("button", { "class": "theme-btn", type: "button", id: "theme" }), themeItem = h("button", { "class": "theme-item", type: "button" });
+    function paintTheme() {
+      var d = look() === "dark", t = d ? T("light", "Light theme") : T("dark", "Dark theme");
+      themeBtn.textContent = ""; themeBtn.appendChild(icon(d ? IC.sun : IC.moon, 20)); themeBtn.setAttribute("aria-label", t); themeBtn.title = t;
+      themeItem.textContent = ""; var ti = icon(d ? IC.sun : IC.moon, 20); ti.className = "mi"; themeItem.appendChild(ti); themeItem.appendChild(document.createTextNode(t));
+    }
+    [themeBtn, themeItem].forEach(function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); setLook(look() === "dark" ? "light" : "dark"); paintTheme(); }); });
     paintTheme();
+    links.splice(links.length - 2, 0, themeItem);
+    // on a phone GitHub sits in the top strip, where the light/dark switch is on wide screens
+    var ghm = site.menu.filter(function (m) { return m.label === "GitHub" && m.href; })[0];
+    var ghTop = ghm ? h("a", { "class": "gh-top", href: ghm.href, target: "_blank", rel: "noopener", "aria-label": "GitHub", title: "GitHub" }, [icon(IC.github, 22)]) : null;
     var header = h("header", { "class": "top" }, [
       isHome ? h("span") : h("a", { "class": "tophome", href: HOME_PATH, "aria-label": T("homeAll", "Home: all mechanisms") }, [icon(IC.home, 24)]),
       h("a", { "class": "brand", href: HOME_PATH, "aria-label": T("brandHome", "mechanisms.wiki, home") }, [h("b", { text: "mechanisms" }), h("span", { text: ".wiki" })]),
-      h("div", { "class": "right" }, [h("nav", { "class": "site-menu", id: "site-menu", "aria-label": T("siteNav", "Site") }, links), themeBtn, btn])]);
+      h("div", { "class": "right" }, [h("nav", { "class": "site-menu", id: "site-menu", "aria-label": T("siteNav", "Site") }, links), themeBtn, ghTop, btn])]);
     btn.addEventListener("click", function (ev) { ev.stopPropagation(); var o = header.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o)); });
     return header;
   }
