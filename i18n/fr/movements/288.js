@@ -1,0 +1,20 @@
+M507.tr(288, {
+  title: "Échappement à recul",
+  lede: "Un poids cherche à faire tourner la roue dentée d’une horloge. Une pièce oscillante en forme d’ancre ne laisse passer qu’une dent à chaque oscillation du pendule. Chaque fois qu’elle retient une dent, elle repousse aussi un peu la roue en arrière, ce qui explique le nom d’échappement à recul.",
+  alt: "Une grande roue à dents pointues sur son pourtour. Au-dessus, une large pièce plate en forme d’ancre est posée sur une cheville juste au-dessus du sommet de la roue. Ses deux bouts s’incurvent vers le bas et chacun se termine par une face inclinée qui s’avance entre les dents, un à gauche et un à droite. Un pendule pend de la même cheville.",
+  parts: {
+    wheel: { name: "Roue d’échappement", note: "Un poids, non montré, cherche toujours à la faire tourner dans le sens inverse des aiguilles d’une montre. Regarde la dent rouge. Elle avance par pas, et elle est repoussée un peu en arrière avant chaque pas." },
+    anchor: { name: "Ancre", note: "Elle oscille sur la cheville au-dessus de la roue. La face inclinée à chaque bout est une palette. Les deux palettes retiennent une dent tour à tour." },
+    pend: { name: "Pendule", note: "Fixé à l’ancre, il oscille avec elle. Sa longueur règle la vitesse à laquelle l’ancre oscille." }
+  },
+  controls: { len: { label: "Longueur du pendule", presets: { "240": "Court", "280": "Moyen", "320": "Long" } } },
+  readouts: { beat: "Battements", swing: "Oscillation", rec: "Recul" },
+  how: [
+    "Le poids cherche à faire tourner la roue dans le sens inverse des aiguilles d’une montre. Une dent vient buter contre la face inclinée d’une palette et s’arrête. La roue ne peut pas continuer avant que le pendule écarte cette palette.",
+    "La dent appuie sur la face inclinée, et cette pression pousse la palette vers l’extérieur. Cette petite poussée à chaque oscillation est ce qui entretient le pendule. Quand la palette se dégage, la dent passe et l’autre palette tombe pour retenir une dent du côté opposé. Mais le pendule ne s’arrête pas aussitôt. Il enfonce la palette un peu plus, et la face inclinée repousse la dent en arrière. Ce pas en arrière est le recul. Regarde la dent rouge et le nombre Recul.",
+    "Le pendule donne le rythme. Un long pendule oscille plus lentement, donc les battements sont plus espacés. Essaie Court, puis Long, et compte les battements."
+  ],
+  note: "Ce modèle est reconstruit d’après le dessin de Brown, qui montre le haut de la roue et l’ancre. Le reste de la roue, le pendule, la plaque du fond et les dimensions sont inventés. Brown dit qu’il n’est pas nécessaire d’expliquer la forme des faces des palettes, donc ce sont de simples pentes droites ici. Le pendule pend devant pour qu’on puisse le voir. Le poids qui fait tourner la roue est omis et sa traction est supposée constante. Les dents glissent sur les palettes sans frotter, et seuls le pendule et la roue sont un peu ralentis.",
+  values: { " a min": " par minute" },
+  text: "Le premier est ce qu’on appelle un échappement à recul, et le second un échappement à repos ou à coup perdu pour horloges. Les mêmes lettres de référence désignent les mêmes pièces dans les deux. L’ancre H, L, K est amenée, par l’oscillation du pendule, à vibrer sur l’axe a. Entre les deux extrémités, ou palettes, H, K, est placée la roue d’échappement A, dont les dents viennent alternativement contre la surface extérieure de la palette K et la surface intérieure de la palette H. Dans le 289, ces surfaces sont taillées en une courbe concentrique à l’axe a ; par conséquent, tant qu’une des dents est contre la palette, la roue reste parfaitement au repos. D’où le nom de repos ou coup perdu. Dans le 288, les surfaces sont d’une forme différente, qu’il n’est pas nécessaire d’expliquer, car on comprend que toute forme non concentrique à l’axe a doit produire un léger recul de la roue pendant l’échappement de la dent, d’où le terme d’échappement à recul. Lorsque les palettes laissent partir les dents, à chaque oscillation du pendule, les extrémités des dents glissent le long des surfaces c, e, et d, b, et donnent une impulsion suffisante au pendule."
+});

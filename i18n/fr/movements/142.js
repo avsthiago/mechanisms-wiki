@@ -1,0 +1,21 @@
+M507.tr(142, {
+  title: "Changer la course d’une barre de guidage",
+  lede: "Un grand disque emporte un engrenage autour d’un petit engrenage fixe, appelé pignon. L’engrenage est obligé de tourner sur lui-même pendant qu’il se déplace, donc un bouton de manivelle posé dessus se rapproche du centre, puis s’en éloigne. Une tige relie le bouton à une barre qui glisse de haut en bas, et la course de la barre augmente et diminue. Les machines à soie l’utilisent pour poser le fil régulièrement sur une bobine.",
+  alt: "Un grand disque rond avec un petit engrenage fixé en son centre. Un plus grand engrenage est placé bas sur le disque et s’engrène avec le petit. Une manivelle plate avec un bouton rond est boulonnée sur le grand engrenage. Une tige va du bouton tout droit vers le bas, jusqu’à une barre qui glisse dans un bloc.",
+  parts: {
+    disc: { name: "Disque", note: "Le grand disque, tourné par la poignée à son dos. Il tourne sur un arbre fixe et emporte le grand engrenage avec lui. La bande sombre montre de combien il a tourné." },
+    gear: { name: "Engrenage", note: "Un engrenage qui tourne librement sur une cheville du disque. Pendant que le disque l’emporte, ses dents roulent autour du petit pignon et le font tourner." },
+    pinion: { name: "Pignon fixe", note: "Un petit engrenage, appelé pignon, qui ne tourne jamais, car il est fixé à l’arbre. Le grand engrenage doit rouler autour de lui." },
+    crank: { name: "Manivelle et bouton", note: "Une courte plaque boulonnée sur le grand engrenage. Son bouton fait le tour avec l’engrenage. Regarde à quelle distance le bouton est du centre du disque." },
+    rod: { name: "Bielle et barre de guidage", note: "La bielle relie le bouton de manivelle à la barre de guidage. La barre ne peut que glisser de haut en bas dans le bloc, donc elle copie le mouvement de haut en bas du bouton." }
+  },
+  controls: { size: { label: "Taille de l’engrenage", options: { "12": "Petit", "16": "Moyen", "20": "Grand" } } },
+  readouts: { disc: "Disque", gear: "Engrenage", stroke: "Course" },
+  how: [
+    "Fais tourner le disque et le grand engrenage est emporté autour du petit pignon. Le pignon ne peut pas tourner, donc les dents du grand engrenage roulent autour de lui. Cela fait aussi tourner le grand engrenage sur sa propre cheville.",
+    "Le bouton de manivelle est sur le grand engrenage. Quand la rotation amène le bouton près du centre du disque, la barre ne monte et ne descend que sur un court trajet. Quand la rotation éloigne le bouton du centre, la barre se déplace sur un long trajet. La course change un peu à chaque tour du disque.",
+    "Essaie le petit engrenage, puis le grand. Regarde la mesure de la course. Un petit engrenage tourne plus vite pendant qu’il fait le tour, donc la course change plus vite."
+  ],
+  note: "Ce modèle est reconstruit d’après le dessin de Brown. Brown ne montre aucun bâti. La plaque du fond, le socle, l’arbre, la poignée, le bloc de guidage, la longueur de la bielle et de la barre, les têtes de cheville et de boulon, les dimensions et le nombre de dents ont été inventés. L’anneau pointillé du dessin sur le disque a été laissé de côté. Le choix de la taille de l’engrenage a été ajouté pour montrer ce qu’il change.",
+  text: "Mouvement utilisé pour faire varier la longueur de la barre de guidage de va-et-vient qui, dans les machines à soie, guide la soie sur les bobines. L’engrenage droit, tournant librement sur son centre, est emporté par le plus grand disque circulaire, qui tourne sur un goujon central fixe, au bout duquel est calé un pignon. Sur l’engrenage droit est boulonnée une petite manivelle, à laquelle est articulée une bielle attachée à la barre de guidage. En tournant le disque, l’engrenage droit est amené à tourner en partie sur son centre au moyen du pignon fixe, et rapproche par conséquent la manivelle du centre du disque. Si la rotation du disque était continuée, l’engrenage droit ferait une révolution entière. Pendant une demi-révolution, la course aurait été raccourcie d’une certaine quantité à chaque révolution du disque, selon la taille de l’engrenage droit ; et pendant l’autre moitié elle aurait été allongée peu à peu dans le même rapport."
+});

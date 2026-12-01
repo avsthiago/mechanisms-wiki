@@ -1,0 +1,23 @@
+M507.tr(502, {
+  title: "Planetair tandwielstelsel",
+  lede: "Een arm zwaait om een middelpunt en draagt tandwielen mee. De tandwielen rollen over een tandwiel in het midden, dus ze draaien om hun eigen pennen terwijl ze meereizen. Stelsels als dit tellen twee draaiende bewegingen bij elkaar op.",
+  alt: "Een rechtopstaande arm die draait om een pen aan zijn onderuiteinde. Achter dat uiteinde zit een groot tandwiel met een kleiner tandwiel ervoor. Halverwege de arm zit een paar tandwielen dat aan elkaar vastzit, en bovenaan een klein tandwiel. De tandwielen vormen een keten van het grote tandwiel naar het bovenste.",
+  parts: {
+    arm: { name: "Arm", note: "Zwaait om de middenpen en draagt de tandwielen erboven. Zijn snelheid wordt door de snelheidsschuif ingesteld." },
+    big: { name: "Groot middentandwiel", note: "Zit op de middenpen achter de arm. Als het stilstaat, laten de tandwielen op de arm eromheen rollen." },
+    pair: { name: "Middelste paar", note: "Twee tandwielen die aan elkaar vastzitten op een pen van de arm. Het achterste rolt over het grote middentandwiel. Het voorste drijft het bovenste tandwiel en het kleine middentandwiel aan." },
+    top: { name: "Bovenste tandwiel", note: "Draait op de pen aan het uiteinde van de arm. Kijk naar zijn rode streep om te zien hoe het draait terwijl het rondgedragen wordt." },
+    small: { name: "Klein middentandwiel", note: "Los op de middenpen, voor het grote tandwiel. Het voorste tandwiel van het middelste paar laat het draaien." }
+  },
+  controls: { big: { label: "Groot middentandwiel", options: { held: "Stilgehouden", with: "Draait met de arm mee", against: "Draait tegen de arm in" } } },
+  readouts: { arm: "Arm", top: "Bovenste tandwiel", small: "Klein middentandwiel" },
+  speed: { label: "Snelheid van de arm", unit: " rpm" },
+  how: [
+    "De arm zwaait om de middenpen. Het grote middentandwiel wordt stilgehouden. Het achterste tandwiel van het middelste paar raakt het, dus het paar moet eromheen rollen en om zijn pen draaien.",
+    "Het voorste tandwiel van het paar geeft dat draaien door aan het bovenste tandwiel en aan het kleine middentandwiel. Elk van hen draait deels doordat de arm het rondvoert en deels doordat het paar het laat draaien. De meters tonen de twee bewegingen bij elkaar opgeteld.",
+    "Wat telt is hoe het grote tandwiel beweegt vergeleken met de arm. Probeer Draait met de arm mee: er rolt niets, en de hele set draait als een stuk rond. Probeer dan Draait tegen de arm in, en elk tandwiel draait twee keer zo snel om zijn pen."
+  ],
+  note: "Dit model is nagebouwd naar Brown's tekening. Brown beschrijft het bovenste tandwiel en het kleine middentandwiel als twee verschillende manieren om het stelsel te laten eindigen; zijn tekening laat beide zien, en dit model ook. De paal, de voet, de afmetingen en het aantal tanden zijn verzonnen. Dat geldt ook voor de keuze hoe het grote middentandwiel beweegt, die Brown's opmerking volgt dat het ook mee mag draaien met de arm.",
+  values: {},
+  text: "Een \"planetair tandwielstelsel\". Elk stelsel tandwielen waarvan de assen om een gemeenschappelijk middelpunt draaien, staat met recht onder deze naam bekend. Het wiel aan het ene uiteinde van zo'n stelsel, zo niet de wielen aan beide uiteinden, is altijd concentrisch met het draaiende frame. C is het frame of de draagarm van het stelsel. Het middenwiel, A, concentrisch met dit frame, grijpt in een rondsel, F, op dezelfde as waaraan een wiel, E, is bevestigd dat in een wiel, B, grijpt. Als het eerste wiel, A, vaststaat en een beweging aan het frame, C, wordt gegeven, zal het stelsel rond het vaste wiel draaien en zal de relatieve beweging van het frame ten opzichte van het vaste wiel via het stelsel een draaiende beweging aan B om zijn as meedelen. Of het eerste wiel kan, evenals het frame, met verschillende snelheden worden gedraaid, met hetzelfde resultaat behalve wat de draaisnelheid van B om zijn as betreft. In het planetaire stelsel zoals hier beschreven is alleen het wiel aan het ene uiteinde concentrisch met het draaiende frame; maar als het wiel, E, in plaats van in B te grijpen, in het wiel, D, laat grijpen, dat evenals het wiel, A, concentrisch met het frame is, hebben we een planetair stelsel waarvan de wielen aan beide uiteinden concentrisch met het frame zijn. In dit stelsel kunnen we de aandrijvende beweging aan de arm en aan een uiterste wiel meedelen om een samengestelde draaiing van het andere uiterste wiel te verkrijgen, of de beweging kan aan de twee uiterste wielen, A en D, van het stelsel worden gegeven, en de samengestelde beweging wordt dan aan de arm meegedeeld."
+});

@@ -1,0 +1,22 @@
+M507.tr(402, {
+  title: "Guernseys Doppelunruh-Hemmung",
+  lede: "Eine Uhr hält mit einer Unruh Takt, die hin und her schwingt. Ein plötzlicher Stoß kann die Unruh schneller oder langsamer machen. Diese Uhr hat zwei Unruhen, die immer in entgegengesetzte Richtungen schwingen, ein Stoß, der der einen hilft, behindert also die andere genauso stark.",
+  alt: "Ein kleines Rad mit Sägezähnen unten rechts. Daneben schwingt ein Teil mit zwei Hakenspitzen auf einem Stift. Ein Hebel, der an diesem Teil befestigt ist, reicht nach oben links und endet in einer gebogenen Stange mit feinen Zähnen an beiden Kanten. Zwei große Ringe überlappen sich hinter der Stange. Jeder hat ein kleines Zahnrad auf seiner Achse. Ein kleines Zahnrad greift in die Innenkante der Stange, das andere in die Außenkante.",
+  parts: {
+    wheel: { name: "Hemmungsrad", note: "Die Zugfeder der Uhr, nicht gezeigt, will es ständig im Uhrzeigersinn drehen. Achte auf den roten Punkt, er rückt bei jedem Schlag einen halben Zahn weiter." },
+    anchor: { name: "Anker und Hebel", note: "Ein Teil, das auf einem Stift schwingt. Seine zwei Hakenspitzen, Paletten genannt, fangen abwechselnd einen Zahn. Sein langer Hebel endet in einer gebogenen Stange, die bei der einen Hälfte an der Innenkante und bei der anderen an der Außenkante Zähne hat." },
+    bal1: { name: "Obere Unruh", note: "Ein Rad, das erst in die eine, dann in die andere Richtung schwingt. Das kleine Zahnrad auf seiner Achse greift in die Innenzähne der gebogenen Stange, es dreht sich also in dieselbe Richtung wie der Hebel. Achte auf seinen roten Punkt." },
+    bal2: { name: "Untere Unruh", note: "Dasselbe wie die obere Unruh, aber ihr kleines Zahnrad greift in die Außenzähne der gebogenen Stange. Sie dreht sich also immer in die entgegengesetzte Richtung. Achte auf ihren roten Punkt." },
+    spring: { name: "Spiralfedern", note: "Zwei aufgewickelte Streifen, einer für jede Unruh. Das äußere Ende ist am Rahmen befestigt und das innere an der Unruh. Sie ziehen die Unruhen immer in die Mitte zurück." }
+  },
+  controls: { spring: { label: "Spiralfedern", options: { s: "Weich", m: "Mittel", h: "Steif" } } },
+  readouts: { beat: "Schläge", up: "Ausschlag der Unruh" },
+  how: [
+    "Das Hemmungsrad will sich immer drehen. Eine Palette des Ankers steht einem Zahn im Weg und hält ihn fest. Schwingt der Anker, hebt sich diese Palette frei. Der Zahn gleitet von ihrem schrägen Ende ab und gibt dem Anker einen kleinen Stoß. Dann fängt die andere Palette den nächsten Zahn.",
+    "Der Hebel ist am Anker befestigt, er schwingt also mit. Die gebogene Stange an seinem Ende ist ein Stück eines Zahnrads mit Zähnen an beiden Kanten. Die obere Unruh hat ihr kleines Zahnrad innerhalb der Biegung und die untere Unruh außerhalb. Schwingt die Stange, wird das eine kleine Zahnrad im Uhrzeigersinn gedreht und das andere gegen den Uhrzeigersinn.",
+    "Denke nun an einen Stoß, der die ganze Uhr verdreht. Er will beide Unruhen in dieselbe Richtung drehen. Aber die Zähne lassen sie nur in entgegengesetzte Richtungen drehen, die beiden Stöße heben sich also auf, und die Uhr behält ihren Gang. Die Federn bestimmen diesen Gang. Probiere Weich aus, dann Steif, und zähle die Schläge."
+  ],
+  note: "Dieses Modell ist nach Browns Zeichnung nachgebaut. Die Spiralfedern, die Rückplatte, die Zähnezahlen und die Größen sind erfunden. Die Zeichnung zeigt die Form der Paletten nicht, sie sind also von der üblichen Art mit einer runden Fangfläche und einem schrägen Ende. Die Zugfeder ist weggelassen, und ihr Schub auf das Rad wird als gleichmäßig angenommen. Der Hebel, die Zähne und die zwei Unruhen werden als ein Körper genommen, der gemeinsam schwingt. Die Teile gleiten ohne Reibung aufeinander, und nur dieser Körper und das Rad werden ein wenig gebremst.",
+  values: { " a min": " pro Minute" },
+  text: "G. O. Guernseys patentierte Hemmung für Uhren. Bei dieser Hemmung werden zwei Unruhen verwendet, die von derselben Antriebskraft getragen werden, aber in entgegengesetzten Richtungen schwingen, um die Wirkung jeder plötzlichen Erschütterung einer Uhr oder eines Zeitmessers aufzuheben. Die Erschütterung, die die Bewegung des einen Rades beschleunigen würde, würde die Bewegung des anderen verzögern. Der Anker A ist am Hebel B befestigt, der an seinem Ende ein innen und ein außen gezahntes Segment hat, von denen jedes in das Ritzel der Unruhen eingreift."
+});

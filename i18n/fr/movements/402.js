@@ -1,0 +1,22 @@
+M507.tr(402, {
+  title: "Échappement à double balancier de Guernsey",
+  lede: "Une montre mesure le temps avec un balancier qui oscille d’un côté à l’autre. Un choc brusque peut accélérer ou ralentir le balancier. Cette montre a deux balanciers qui oscillent toujours en sens contraires : un choc qui aide l’un gêne l’autre autant.",
+  alt: "Une petite roue à dents de scie en bas à droite. À côté, une pièce à deux pointes en crochet oscille sur un pivot. Un levier fixé à cette pièce monte vers la gauche et se termine par une barre courbe munie de fines dents d’engrenage sur ses deux bords. Deux grands anneaux se chevauchent derrière la barre. Chacun a un petit engrenage sur son axe. L’un engrène avec le bord intérieur de la barre et l’autre avec le bord extérieur.",
+  parts: {
+    wheel: { name: "Roue d’échappement", note: "Le ressort moteur de la montre, non représenté, essaie toujours de la faire tourner dans le sens des aiguilles. Regarde le point rouge avancer d’une demi-dent à chaque battement." },
+    anchor: { name: "Ancre et levier", note: "Une seule pièce qui oscille sur un pivot. Ses deux pointes en crochet, appelées palettes, attrapent une dent à tour de rôle. Son long levier se termine par une barre courbe dont la moitié porte des dents sur le bord intérieur et l’autre moitié sur le bord extérieur." },
+    bal1: { name: "Balancier du haut", note: "Une roue qui oscille dans un sens puis dans l’autre. Le petit engrenage sur son axe engrène avec les dents intérieures de la barre courbe, donc il tourne dans le même sens que le levier. Regarde son point rouge." },
+    bal2: { name: "Balancier du bas", note: "Le même que celui du haut, mais son petit engrenage engrène avec les dents extérieures de la barre courbe. Il tourne donc toujours en sens inverse. Regarde son point rouge." },
+    spring: { name: "Ressorts spiraux", note: "Deux lames enroulées, une pour chaque balancier. L’extrémité extérieure est fixée au bâti et l’extrémité intérieure au balancier. Elles ramènent toujours les balanciers vers le milieu." }
+  },
+  controls: { spring: { label: "Ressorts des balanciers", options: { s: "Souples", m: "Moyens", h: "Raides" } } },
+  readouts: { beat: "Battements", up: "Amplitude des balanciers" },
+  how: [
+    "La roue d’échappement essaie toujours de tourner. Une palette de l’ancre se met sur le chemin d’une dent et la retient. Quand l’ancre oscille, cette palette se dégage. La dent glisse sur son bout incliné et donne une petite poussée à l’ancre. Puis l’autre palette attrape la dent suivante.",
+    "Le levier est fixé à l’ancre, donc il oscille aussi. La barre courbe à son bout est un morceau d’engrenage avec des dents sur les deux bords. Le balancier du haut a son petit engrenage à l’intérieur de la courbe et le balancier du bas a le sien à l’extérieur. Quand la barre oscille, un petit engrenage tourne dans le sens des aiguilles et l’autre en sens inverse.",
+    "Pense maintenant à un choc qui tord toute la montre. Il essaie de faire tourner les deux balanciers dans le même sens. Mais les dents des engrenages ne les laissent tourner qu’en sens contraires, donc les deux poussées s’annulent et la montre garde son rythme. Ce sont les ressorts qui fixent ce rythme. Essaie Souples, puis Raides, et compte les battements."
+  ],
+  note: "Ce modèle est reconstruit d’après le dessin de Brown. Les ressorts spiraux, la plaque arrière, les nombres de dents et les tailles ont été inventés. Le dessin ne montre pas la forme des palettes, donc ce sont les plus courantes, avec une face d’arrêt ronde et un bout incliné. Le ressort moteur est laissé de côté et sa poussée sur la roue est supposée constante. Le levier, les dents d’engrenage et les deux balanciers sont pris comme un seul corps qui oscille ensemble. Les pièces glissent les unes sur les autres sans frotter, et seuls ce corps et la roue sont un peu ralentis.",
+  values: { " a min": " par min" },
+  text: "Échappement pour montres de G. O. Guernsey, breveté. Dans cet échappement, deux balanciers sont employés, entraînés par la même force motrice, mais oscillant en sens opposés, afin de contrebalancer l’effet de toute secousse soudaine sur une montre ou un instrument de mesure du temps. La secousse qui accélérerait le mouvement d’une roue retarderait celui de l’autre. L’ancre, A, est fixée au levier, B, qui porte à son extrémité un segment denté intérieur et un segment denté extérieur, chacun engrenant avec le pignon d’un balancier."
+});

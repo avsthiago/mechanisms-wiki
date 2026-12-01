@@ -19,8 +19,10 @@ SITE = "https://mechanisms.wiki"
 HOME_TITLE = "mechanisms.wiki: Brown's 507 mechanical movements in 3D"
 HOME_DESC = "See how machines move: every mechanism from Henry T. Brown's 1868 book, rebuilt as a working 3D model you can spin round, run and change."
 # Translations: prefix -> html lang, og:locale, and the words of the pre-rendered pages not in i18n/<lang>/site.js
-LANGS = {"pt-br": {"html": "pt-BR", "locale": "pt_BR", "indexAZ": "Índice de Brown, de A a Z", "movements": "Os {n} movimentos",
-                   "allMovements": "Todos os movimentos", "engraving": "Gravura de Brown do Nº {n}, {title}", "inLanguage": "pt-BR"}}
+# The words of these pages come from each language's ui in i18n/<lang>/site.js (indexAZ, movementsN, allMovements, engravingAlt).
+LANGS = {"pt-br": {"html": "pt-BR", "locale": "pt_BR"}, "de": {"html": "de", "locale": "de_DE"}, "es": {"html": "es", "locale": "es_ES"},
+         "fr": {"html": "fr", "locale": "fr_FR"}, "nl": {"html": "nl", "locale": "nl_NL"}, "ru": {"html": "ru", "locale": "ru_RU"},
+         "zh": {"html": "zh-CN", "locale": "zh_CN"}}
 BOOK = {"@type": "Book", "name": "Five Hundred and Seven Mechanical Movements", "author": {"@type": "Person", "name": "Henry T. Brown"}, "datePublished": "1868"}
 
 READ = r"""
@@ -36,7 +38,7 @@ run("data/movements.js");
 for (const m of ctx.MOVEMENTS) if (m.built && !out[m.n]) run(`movements/${String(m.n).padStart(3, "0")}/movement.js`);
 // translations: the page's words and each movement's
 const langs = {};
-for (const l of JSON.parse(process.argv[process.argv.length - 2])) {
+for (const l of JSON.parse(process.argv[process.argv.length - 2]).filter(l => fs.existsSync(path.join(root, "i18n", l, "site.js")))) {
   const tr = {}; ctx.I18N = null; ctx.M507.tr = (n, t) => { tr[n] = t; };
   run(`i18n/${l}/site.js`);
   const dir = path.join(root, "i18n", l, "movements");
@@ -64,7 +66,7 @@ def para(t):
 def quote(text, n, titles, skip, pre=""):
     """Brown's text, with the numbers of other figures he names linked to them. Same rule as brownQuote() in engine.js."""
     out, last = [], 0
-    for x in ([] if n in skip else re.finditer(r"\b(\d{1,3})\b(?! years| anos)", text)):
+    for x in ([] if n in skip else re.finditer(r"\b(\d{1,3})\b(?!\s?(?:years|anos|Jahre|ans|años|jaar|лет|года|年))", text)):
         k = int(x.group(1))
         if k == n or k not in titles: continue
         out += [esc(text[last:x.start()]), f'<a href="{pre}/brown/{k}" title="{esc(titles[k])}">{x.group(1)}</a>']; last = x.end()
@@ -149,7 +151,7 @@ def main():
     tpl0 = re.sub(r'<script src="/i18n/[^"]+"></script>\n', "", tpl0)
     skip = set(site.get("noRefs") or [])
     # English, then each translation. W: the words of the pages; T(n): a movement's words; has(n): whether it is translated
-    runs = [("", None)] + [(l, langs[l]) for l in LANGS]
+    runs = [("", None)] + [(l, langs[l]) for l in LANGS if l in langs]
     for l, L in runs:
         pre, ui = ("/" + l if l else ""), ((L or {}).get("site") or {}).get("ui", {})
         tr = (L or {}).get("tr", {})
@@ -160,13 +162,13 @@ def main():
             return df
         has = (lambda n: True) if not l else (lambda n, tr=tr: str(n) in tr)
         trans = [m for m in built if has(m["n"])]
-        loc = (lambda n, tr=tr: [x for x in LANGS if str(n) in langs[x]["tr"]]) 
+        loc = (lambda n, tr=tr: [x for x in LANGS if x in langs and str(n) in langs[x]["tr"]]) 
         W = dict(home_title=ui.get("homeTitle", HOME_TITLE), home_desc=ui.get("homeDesc", HOME_DESC), h1=ui.get("homeH1", "See how machines move"),
-                 indexAZ=LANGS.get(l, {}).get("indexAZ", "Brown's index, A to Z"), about=ui.get("aboutTitle", "About"),
-                 movements=LANGS.get(l, {}).get("movements", "The {n} movements"), no=ui.get("no", "No. "), mv=ui.get("mvTitle", "{title}: how it works in 3D"),
+                 indexAZ=ui.get("indexAZ", "Brown's index, A to Z"), about=ui.get("aboutTitle", "About"),
+                 movements=ui.get("movementsN", "The {n} movements"), no=ui.get("no", "No. "), mv=ui.get("mvTitle", "{title}: how it works in 3D"),
                  how=ui.get("how", "How it works"), words=ui.get("brownWordsTr", "In Brown's words"), prev=ui.get("prev", "Previous"), next=ui.get("next", "Next"),
-                 all=LANGS.get(l, {}).get("allMovements", "All movements"), engraving=LANGS.get(l, {}).get("engraving", "Brown's engraving of No. {n}, {title}"),
-                 inLanguage=LANGS.get(l, {}).get("inLanguage", "en"), locale=LANGS.get(l, {}).get("locale", "en_GB"))
+                 all=ui.get("allMovements", "All movements"), engraving=ui.get("engravingAlt", "Brown's engraving of No. {n}, {title}"),
+                 inLanguage=LANGS.get(l, {}).get("html", "en"), locale=LANGS.get(l, {}).get("locale", "en_GB"))
         tpl = tpl_for(tpl0, l) if l else tpl0
         out = root / l if l else root
         (out / "brown").mkdir(parents=True, exist_ok=True)
@@ -175,11 +177,11 @@ def main():
         ln = lambda m: f'<li><a href="{pre}/brown/{m["n"]}">{esc(W["no"])}{m["n"]}: {esc(T(m["n"])["title"])}</a></li>'
         body = (f'<h1>{esc(W["h1"])}</h1>\n<p>{esc(W["home_desc"])}</p>\n<p><a href="{pre}/brown/index">{esc(W["indexAZ"])}</a> · <a href="{pre}/about">{esc(W["about"])}</a></p>\n'
                 f'<h2>{esc(W["movements"].format(n=len(trans)))}</h2>\n<ul>\n' + "\n".join(ln(m) for m in trans) + "\n</ul>")
-        (out / "index.html").write_text(page(tpl, W["home_title"], W["home_desc"], pre + "/", "/og/home.jpg", website, body, alts("/", list(LANGS)), W["locale"]))
+        (out / "index.html").write_text(page(tpl, W["home_title"], W["home_desc"], pre + "/", "/og/home.jpg", website, body, alts("/", [x for x in LANGS if x in langs]), W["locale"]))
         about = ((L or {}).get("site") or {}).get("about") or site.get("about") or [""]
         (out / "about.html").write_text(page(tpl, W["about"] + " | mechanisms.wiki", lead(plain(about[0])), pre + "/about", "/og/home.jpg",
             {"@context": "https://schema.org", "@type": "AboutPage", "name": W["about"] + " mechanisms.wiki", "url": SITE + pre + "/about", "isPartOf": website, "inLanguage": W["inLanguage"]},
-            f'<h1>{esc(W["about"])}</h1>\n' + "\n".join(f"<p>{para(t)}</p>" for t in about) + f'\n<p><a href="{pre}/">{esc(W["all"])}</a></p>', alts("/about", list(LANGS)), W["locale"]))
+            f'<h1>{esc(W["about"])}</h1>\n' + "\n".join(f"<p>{para(t)}</p>" for t in about) + f'\n<p><a href="{pre}/">{esc(W["all"])}</a></p>', alts("/about", [x for x in LANGS if x in langs]), W["locale"]))
         keep = set()
         titles = {m["n"]: (T(m["n"])["title"] if str(m["n"]) in defs and has(m["n"]) else m.get("title", "")) for m in mov}
         for i, m in enumerate(trans):

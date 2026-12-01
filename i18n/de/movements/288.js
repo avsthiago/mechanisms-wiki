@@ -1,0 +1,20 @@
+M507.tr(288, {
+  title: "Rückfallhemmung",
+  lede: "Ein Gewicht will das gezahnte Rad einer Uhr drehen. Ein wippendes Teil in Form eines Ankers lässt bei jedem Schwung des Pendels nur einen Zahn vorbei. Jedes Mal, wenn es einen Zahn fängt, schiebt es das Rad auch ein wenig zurück. Deshalb heißt es Rückfallhemmung.",
+  alt: "Ein großes Rad mit spitzen Zähnen am Rand. Darüber sitzt ein breites, flaches Teil in Form eines Ankers auf einem Stift knapp über dem Rad. Seine beiden Enden biegen sich nach unten und enden jeweils in einer schrägen Fläche, die zwischen die Zähne greift, eine links und eine rechts. Ein Pendel hängt am selben Stift.",
+  parts: {
+    wheel: { name: "Hemmungsrad", note: "Ein Gewicht, das nicht gezeigt wird, will es ständig gegen den Uhrzeigersinn drehen. Achte auf den roten Zahn. Er springt vorwärts und wird vor jedem Schritt ein Stück zurückgeschoben." },
+    anchor: { name: "Anker", note: "Wippt auf dem Stift über dem Rad. Die schräge Fläche an jedem Ende heißt Palette. Die beiden Paletten fangen abwechselnd einen Zahn." },
+    pend: { name: "Pendel", note: "Am Anker befestigt und schwingt mit ihm. Seine Länge bestimmt, wie schnell der Anker wippt." }
+  },
+  controls: { len: { label: "Pendellänge", presets: { "240": "Kurz", "280": "Mittel", "320": "Lang" } } },
+  readouts: { beat: "Schläge", swing: "Ausschlag", rec: "Zurückgeschoben" },
+  how: [
+    "Das Gewicht will das Rad gegen den Uhrzeigersinn drehen. Ein Zahn läuft gegen die schräge Fläche einer Palette und bleibt stehen. Das Rad kann erst weiter, wenn das Pendel diese Palette aus dem Weg schwingt.",
+    "Der Zahn drückt auf die schräge Fläche, und dieser Druck schiebt die Palette nach außen. Dieser kleine Stoß bei jedem Schwung hält das Pendel in Gang. Hebt sich die Palette frei, rutscht der Zahn vorbei, und die andere Palette fällt ein, um auf der gegenüberliegenden Seite einen Zahn zu fangen. Aber das Pendel hält nicht sofort an. Es trägt die Palette ein Stück tiefer, und die schräge Fläche schiebt den Zahn rückwärts. Dieser Schritt rückwärts ist der Rückfall. Achte auf den roten Zahn und die Zahl bei Zurückgeschoben.",
+    "Das Pendel bestimmt das Tempo. Ein langes Pendel schwingt langsamer, deshalb liegen die Schläge weiter auseinander. Probiere Kurz aus, dann Lang, und zähle die Schläge."
+  ],
+  note: "Dieses Modell ist nach Browns Zeichnung nachgebaut, die die Oberseite des Rades und den Anker zeigt. Der Rest des Rades, das Pendel, die Rückplatte und die Größen sind erfunden. Brown sagt, die Form der Palettenflächen müsse man nicht erklären, deshalb sind sie hier einfache gerade Schrägen. Das Pendel hängt davor, damit man es sehen kann. Das Gewicht, das das Rad dreht, fehlt, und sein Zug wird als gleichmäßig angenommen. Die Zähne gleiten ohne Reibung auf den Paletten, und nur das Pendel und das Rad werden ein wenig gebremst.",
+  values: { " a min": " pro Minute" },
+  text: "Das Erstere nennt man Rückfall-, das Letztere Ruhe- oder Hemmung mit Ruhe (dead-beat) für Uhren. Gleiche Buchstaben bezeichnen in beiden gleiche Teile. Der Anker, H, L, K, wird durch die Schwingung des Pendels in Schwingung um die Achse, a, versetzt. Zwischen den beiden Enden oder Paletten, H, K, liegt das Hemmungsrad, A, dessen Zähne abwechselnd gegen die Außenfläche der Palette, K, und die Innenfläche der Palette, H, stoßen. In 289 sind diese Flächen nach einer Kurve geschnitten, die zur Achse, a, konzentrisch ist. Solange ein Zahn an der Palette anliegt, bleibt das Rad daher vollkommen in Ruhe. Daher der Name Ruhe- oder Dead-beat-Hemmung. In 288 haben die Flächen eine andere Form, die nicht erklärt werden muss, denn man versteht, dass jede Form, die nicht konzentrisch zur Achse, a, ist, beim Entweichen des Zahns einen leichten Rückfall des Rades erzeugen muss, daher die Bezeichnung Rückfallhemmung. Wenn die Zähne die Paletten bei jeder Schwingung des Pendels verlassen, gleiten die Enden der Zähne an den Flächen, c, e, und d, b, entlang und geben dem Pendel genügend Antrieb."
+});

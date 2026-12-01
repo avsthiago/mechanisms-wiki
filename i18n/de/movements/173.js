@@ -1,0 +1,22 @@
+M507.tr(173, {
+  title: "Schaltrad und Schraube",
+  lede: "Eine sich drehende Scheibe trägt eine Schraube mit einem kleinen Zahnrad am Ende. Einmal in jeder Umdrehung stößt das Rädchen an einen festen Stift und dreht sich um einen Zahn weiter. Die Schraube dreht sich mit und schiebt eine Mutter ein Stück weiter nach außen, also wird der Hub einer Stange von Umdrehung zu Umdrehung größer. Seidenmaschinen nutzen das, um den Faden gleichmäßig auf eine Spule zu legen.",
+  alt: "Eine große runde Scheibe. Eine Schraube in einem Rahmen liegt quer über der Scheibe und zeigt nach oben rechts. Ein kleines Zahnrad sitzt am Schraubenende außerhalb der Scheibe, neben einem kurzen festen Stift auf einem Ständer. Eine Mutter auf der Schraube trägt einen runden Zapfen. Der Zapfen gleitet in einem senkrechten Schlitz einer flachen Stange, die rechts einen langen Arm hat.",
+  parts: {
+    disc: { name: "Scheibe", note: "Die große Scheibe, vom Griff auf ihrer Rückseite gedreht. Sie trägt die Schraube und ihren Rahmen mit herum. Der dunkle Streifen zeigt, wie weit sie sich gedreht hat." },
+    screw: { name: "Schraube und Schaltrad", note: "Eine lange Schraube mit einem kleinen Zahnrad an ihrem äußeren Ende, dem Schaltrad. Wird ein Zahn angestoßen, drehen sich Rad und Schraube zusammen ein Stück weiter." },
+    nut: { name: "Mutter und Zapfen", note: "Die Mutter sitzt auf der Schraube. Schienen hindern sie am Drehen, also gleitet sie entlang. Der runde Zapfen oben passt in den Schlitz der Stange. Achte darauf, wie weit der Zapfen von der Mitte der Scheibe entfernt ist." },
+    bar: { name: "Stange mit Schlitz", note: "Eine flache Stange mit einem senkrechten Schlitz. Der Zapfen bewegt sich im Schlitz auf und ab und schiebt die Stange von Seite zu Seite. Ihr langer Arm ist die Führungsstange für die Seide." },
+    pin: { name: "Anschlagstift", note: "Ein kurzer Stift auf einem festen Ständer. Er bewegt sich nie. Das Schaltrad läuft einmal in jeder Umdrehung der Scheibe an ihm vorbei und wird um einen Zahn weitergeschoben." }
+  },
+  controls: { teeth: { label: "Zähne am Schaltrad" } },
+  readouts: { disc: "Scheibe", screw: "Schraube", stroke: "Hub" },
+  how: [
+    "Die Scheibe dreht sich und trägt die Schraube mit. Der Zapfen an der Mutter läuft im Kreis. Die Stange mit Schlitz bewegt sich nur von Seite zu Seite, also macht sie den seitlichen Teil dieses Kreises nach. Je weiter der Kreis, desto länger der Hub.",
+    "Einmal in jeder Umdrehung erreicht das Schaltrad den festen Stift. Ein Zahn trifft den Stift, und das Rad wird um einen Zahn weitergeschoben. Die Schraube dreht sich mit dem Rad, und die Mutter kann sich nicht drehen, also gleitet sie an der Schraube nach außen. Der Kreis wird bei jeder Umdrehung ein wenig weiter. Am fernen Ende wird die Schraube zurückgedreht, und es beginnt von vorn.",
+    "Probiere 3 Zähne aus, dann 6. Achte auf die Anzeige des Hubs. Mit weniger Zähnen dreht jeder Stoß die Schraube weiter, also wächst der Hub schneller."
+  ],
+  note: "Dieses Modell ist nach Browns Zeichnung nachgebaut. Brown zeigt die Scheibe als Kegelrad und keinen Rahmen. Die glatte Scheibe, die Nabe und der Griff, die Rückplatte, die Schienen und Endplatten, der Ständer und der Stift, die Führung für den Arm, die Maße und die Zähnezahlen sind erfunden. Die Mutter ist massiv, also ist ihr Innengewinde nicht gezeichnet. Die Schraube ist in einer Linie mit der Mitte der Scheibe gezeigt. Wenn die Mutter das ferne Ende erreicht, dreht das Modell die Schraube während einer Umdrehung der Scheibe zurück, damit du weiter zuschauen kannst. Die Auswahl der Zähne wurde ergänzt, um zu zeigen, was sie ändert.",
+  values: { " turns": " Umdrehungen" },
+  text: "Eine Bewegung, die in der Seidenmaschinerie für denselben Zweck verwendet wird wie die in 142 beschriebene. Auf der Rückseite einer Scheibe oder eines Kegelrads ist eine Schraube befestigt, die an einem Ende ein Schaltrad trägt. Bei jeder Umdrehung der Scheibe kommt das Schaltrad mit einem Stift oder Anschlag in Berührung und erhält so eine ruckweise Drehbewegung. Ein Zapfen, der an einer Mutter auf der Schraube befestigt ist, greift in eine Stange mit Schlitz am Ende der Stange, die die Seide auf den Spulen führt, und arbeitet darin. Jede Umdrehung der Scheibe verändert die Länge des Hubs der Führungsstange, da das Schaltrad am Ende der Schraube die Schraube mit sich dreht und die Stellung der Mutter auf der Schraube sich dadurch ändert."
+});

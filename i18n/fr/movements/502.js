@@ -1,0 +1,23 @@
+M507.tr(502, {
+  title: "Train épicycloïdal",
+  lede: "Un bras tourne autour d’un centre et emporte des engrenages avec lui. Les engrenages roulent sur un engrenage central, donc ils tournent sur leurs propres chevilles pendant qu’ils voyagent. Des trains comme celui-ci additionnent deux mouvements de rotation en un seul.",
+  alt: "Un bras droit qui tourne sur une cheville à son bout bas. Derrière ce bout, un grand engrenage avec un plus petit engrenage devant. À mi-hauteur du bras, une paire d’engrenages fixés ensemble, et en haut un petit engrenage. Les engrenages forment une chaîne depuis le grand engrenage jusqu’à celui du haut.",
+  parts: {
+    arm: { name: "Bras", note: "Tourne autour de la cheville centrale et porte les engrenages au-dessus. Sa vitesse est réglée par le curseur de vitesse." },
+    big: { name: "Grand engrenage central", note: "Posé sur la cheville centrale derrière le bras. Tenu immobile, il fait rouler autour de lui les engrenages du bras." },
+    pair: { name: "Paire du milieu", note: "Deux engrenages fixés ensemble sur une cheville du bras. Celui de derrière roule sur le grand engrenage central. Celui de devant entraîne l’engrenage du haut et le petit engrenage central." },
+    top: { name: "Engrenage du haut", note: "Tourne sur la cheville au bout du bras. Regarde sa bande rouge pour le voir tourner pendant qu’il est emporté." },
+    small: { name: "Petit engrenage central", note: "Libre sur la cheville centrale, devant le grand engrenage. L’engrenage de devant de la paire du milieu le fait tourner." }
+  },
+  controls: { big: { label: "Grand engrenage central", options: { held: "Tenu immobile", with: "Tourne avec le bras", against: "Tourne contre le bras" } } },
+  speed: { label: "Vitesse du bras", unit: " tr/min" },
+  readouts: { arm: "Bras", top: "Engrenage du haut", small: "Petit engrenage central" },
+  how: [
+    "Le bras tourne autour de la cheville centrale. Le grand engrenage central est tenu immobile. L’engrenage de derrière de la paire du milieu le touche, donc la paire doit rouler autour de lui et tourner sur sa cheville.",
+    "L’engrenage de devant de la paire transmet cette rotation à l’engrenage du haut et au petit engrenage central. Chacun tourne en partie parce que le bras l’emporte en rond et en partie parce que la paire le fait tourner. Les valeurs affichées montrent les deux mouvements additionnés.",
+    "Ce qui compte, c’est comment le grand engrenage bouge par rapport au bras. Essaie Tourne avec le bras : rien ne roule, et tout l’ensemble tourne d’un bloc. Puis essaie Tourne contre le bras, et chaque engrenage tourne deux fois plus vite sur sa cheville."
+  ],
+  note: "Ce modèle est reconstruit d’après le dessin de Brown. Brown décrit l’engrenage du haut et le petit engrenage central comme deux façons différentes de finir le train ; son dessin montre les deux, et ce modèle aussi. Le montant, le socle, les tailles et le nombre de dents sont inventés. Le choix de la façon dont le grand engrenage central bouge l’est aussi ; il suit la remarque de Brown selon laquelle il peut tourner comme le bras.",
+  values: {},
+  text: "Un « train épicycloïdal ». Tout train d’engrenages dont les axes des roues tournent autour d’un centre commun est proprement connu sous ce nom. La roue à un bout d’un tel train, sinon celles des deux bouts, est toujours concentrique avec le bâti tournant. C est le bâti ou bras porte-train. La roue centrale, A, concentrique avec ce bâti, engrène avec un pignon, F, sur le même axe que celui auquel est fixée une roue, E, qui engrène avec une roue, B. Si la première roue, A, est fixe et qu’un mouvement est donné au bâti, C, le train tournera autour de la roue fixe et le mouvement relatif du bâti par rapport à la roue fixe communiquera à travers le train un mouvement de rotation à B sur son axe. Ou bien la première roue aussi bien que le bâti peuvent être amenés à tourner à des vitesses différentes, avec le même résultat sauf pour la vitesse de rotation de B sur son axe. Dans le train épicycloïdal ainsi décrit, seule la roue à une extrémité est concentrique avec le bâti tournant ; mais si la roue, E, au lieu d’engrener avec B, est amenée à engrener avec la roue, D, qui, comme la roue, A, est concentrique avec le bâti, nous avons un train épicycloïdal dont les roues aux deux extrémités sont concentriques avec le bâti. Dans ce train nous pouvons soit communiquer le mouvement moteur au bras et à une roue extrême, afin de produire une rotation composée de l’autre roue extrême, soit donner le mouvement aux deux roues extrêmes, A et D, du train, et le mouvement composé sera ainsi communiqué au bras."
+});
