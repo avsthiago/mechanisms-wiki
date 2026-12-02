@@ -5,7 +5,7 @@ M507.tr(252, {
   parts: {
     frame: { name: "Schuivend frame", note: "Een driehoekig frame met in elke arm een schuine gleuf. Een stang eronder schuift op en neer in een geleider." },
     guide: { name: "Rechte gleuf", note: "Een vaste balk met een horizontale gleuf. De penen van de rollen kunnen er alleen langs schuiven." },
-    roller: { name: "Rollen", note: "Kijk naar deze twee. Elk heeft een pen die tegelijk door de rechte gleuf en de schuine gleuf gaat." }
+    roller: { name: "Rollen", note: "Kijk naar deze twee. Elk heeft een pen die tegelijk door de rechte gleuf en de schuine gleuf gaat. De pen rust op de bodem van de rechte gleuf, dus de rol rolt terwijl hij beweegt." }
   },
   controls: { k: { label: "Gleuven hellen", options: { a: "Een beetje", b: "Zoals getekend", c: "Veel" } } },
   speed: { label: "Slagen", unit: " per min" },

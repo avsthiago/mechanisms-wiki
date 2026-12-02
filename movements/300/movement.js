@@ -109,7 +109,15 @@
         for (var j = 0; j <= M; j++) { var a = Math.PI - be + (Math.PI + 2 * be) * j / M; pts.push([x, RD * Math.sin(a), RD * Math.cos(a)]); }   // x, height, sideways
         return pts;
       });
-      function tri(a, b, d) { pos.push(a[0], a[1], a[2], b[0], b[1], b[2], d[0], d[1], d[2]); }   // one winding is enough, the material draws both sides
+      // the engine draws closed shapes one-sided, so every triangle must face outward: the slab is convex, so turn any
+      // triangle round whose normal points back towards a point inside it
+      function tri(a, b, d) {
+        var u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+        var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        var m = [(a[0] + b[0] + d[0]) / 3, (a[1] + b[1] + d[1]) / 3 + RD * .4, (a[2] + b[2] + d[2]) / 3];   // from the inside point (0, -0.4 RD, 0)
+        if (n[0] * m[0] + n[1] * m[1] + n[2] * m[2] < 0) { var t = b; b = d; d = t; }
+        pos.push(a[0], a[1], a[2], b[0], b[1], b[2], d[0], d[1], d[2]);
+      }
       for (i = 0; i < M; i++) {
         tri(ring[0][i], ring[0][i + 1], ring[1][i + 1]); tri(ring[0][i], ring[1][i + 1], ring[1][i]);       // the round edge
         tri([-TH / 2, -RD / 2, 0], ring[0][i], ring[0][i + 1]); tri([TH / 2, -RD / 2, 0], ring[1][i], ring[1][i + 1]);   // the two flat sides

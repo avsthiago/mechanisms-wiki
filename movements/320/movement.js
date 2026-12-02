@@ -87,12 +87,12 @@ M507.define({
     pg.spokes[0].material = c.mat("going", "mark");
     P.at(P.cylZ(9, 2.5, c.mat("going")), 0, 0, 11.75, o.going);
 
-    // striking wheel (stands still): wheel z -20..-12, arbor -30..12; stud for the catch at radius 68, z -12..2
+    // striking wheel (stands still): wheel z -20..-12, arbor -30..12; stud for the catch at radius 72, z -12..2
     var st = P.at(new T.Group(), K.cp[0], K.cp[1], 0, scene);
     P.at(P.spurGear({ teeth: 54, module: 3, width: 8, material: c.mat("click") }), 0, 0, -16, st);
     P.at(P.cylZ(5, 41.5, c.mat("click", "dark")), 0, 0, -9.25, st);
     P.at(P.cylZ(8, 3, c.mat("click")), 0, 0, 10.5, st);                       // collar z 9..12, on the ratchet's front face
-    o.pivA = 50 * Math.PI / 180; o.pivR = 68;
+    o.pivA = 50 * Math.PI / 180; o.pivR = 72;                               // stud far enough out, and the catch short enough, that it meets the teeth nearly end on and its body stays clear of them
     var px = o.pivR * Math.cos(o.pivA), py = o.pivR * Math.sin(o.pivA);
     P.at(P.cylZ(3, 14, c.mat("click")), px, py, -5, st);
 
@@ -102,8 +102,8 @@ M507.define({
     P.at(P.cylZ(12, 4, c.mat("ratchet")), 0, 0, 1, o.rp);
     o.rat = P.at(P.ratchet({ teeth: 16, radius: 46, depth: 6, width: 6, reverse: true, tip: 1.5, material: c.mat("ratchet") }), 0, 0, 6, o.rp);
     // catch: hub z 2..10 on the stud's end, body z 3..9 in the ratchet's plane, body on the side away from the wheel
-    o.clickL = 63;
-    o.click = P.at(P.pawl({ length: o.clickL, thick: 6, width: 6, side: -1, material: c.mat("click") }), K.cp[0] + px, K.cp[1] + py, 6, scene);
+    o.clickL = 46;
+    o.click = P.at(P.pawl({ length: o.clickL, thick: 8, width: 6, side: -1, material: c.mat("click", "dark") }), K.cp[0] + px, K.cp[1] + py, 6, scene);   // dark, to stand out against the wheel
     o.rim = 40;
     var an0 = o.pivA + o.click.reach(o.pivR, 40);
     o.phi0 = an0 + .002;                                                     // a tooth face rests against the catch's nose
@@ -139,7 +139,9 @@ M507.define({
     o.going.rotation.z = -o.sg / K.R1;
     var phi = o.phi0 + o.sw / K.R1, r = o.rim, an, k;
     o.rp.rotation.z = phi;
-    for (k = 0; k < 3; k++) { an = o.pivA + o.click.reach(o.pivR, r); r = o.rat.rimAt(an - phi); }
+    // the catch drops as far as it can: the lowest nose radius (roots 40 to tips 46) where the nose is not inside a tooth.
+    // (Starting from last frame's radius could leave it sitting on a tooth tip, since both can fit at a resting point.)
+    for (r = 40; r < 46; r += .02) { an = o.pivA + o.click.reach(o.pivR, r); if (o.rat.rimAt(an - phi) <= r + 1e-6) break; }
     o.rim = r; an = o.pivA + o.click.reach(o.pivR, r);
     o.click.rotation.z = Math.atan2(r * Math.sin(an) - o.pivR * Math.sin(o.pivA), r * Math.cos(an) - o.pivR * Math.cos(o.pivA));
   },

@@ -6,7 +6,7 @@ M507.tr(323, {
     ruler: { name: "Regla", note: "Una tabla ancha y plana. La varilla se sujeta en armazones en sus extremos, y su borde largo guía el lápiz." },
     wheels: { name: "Ruedas estriadas", note: "Van en ranuras de la regla y sobresalen un poco por debajo. Las estrías agarran el papel, así que las ruedas no pueden resbalar hacia los lados." },
     axle: { name: "Varilla", note: "Une las dos ruedas para que giren siempre juntas y a la misma velocidad." },
-    pencil: { name: "Lápiz", note: "Dibuja a lo largo del borde de arriba de la regla. Fíjate en cómo se acumulan las líneas." }
+    pencil: { name: "Lápiz", note: "Dibuja a lo largo del borde de atrás de la regla, así las líneas quedan a la vista mientras rueda. Fíjate en cómo se acumulan las líneas." }
   },
   controls: { step: { label: "Espacio entre líneas", presets: { "8": "Pequeño", "16": "Medio", "24": "Grande" } } },
   speed: { label: "Velocidad", unit: " ciclos/min" },

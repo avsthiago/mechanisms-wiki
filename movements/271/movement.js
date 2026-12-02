@@ -101,10 +101,18 @@ M507.define({
     var hl = Math.hypot(108, 70), hb = P.box(hl, 8, 5, ml); hb.position.set(54, 35, 0); hb.rotation.z = Math.atan2(70, 108); o.lever.add(hb);   // handle up to the right
     P.at(P.cylZ(6, 6, ml), 108, 70, 0, o.lever);
     P.at(P.cylZ(4, 13, c.mat("lever", "dark")), K.Q[0], K.Q[1], 6.5, scene);    // pin z 0..12, into the post face z 6
-    // pawls
-    o.pawl = [];
+    // pawls: a long body that rides above the teeth, with a hooked nose hanging down to the tip. Drawn at the starting
+    // pose (pivot at the origin); each frame it is turned by how far the tip's direction has moved from that pose.
+    // Nose, measured from the tip: back face up at 85 deg (the tooth's short face is 72 deg, so it never cuts in),
+    // front face up at 50 deg (the long slope is 37 deg), 7 high, so the body is always above the 6-high teeth.
+    o.pawl = []; o.a0 = [];
     for (i = 0; i < 2; i++) {
-      var pw = P.pawl({ length: K.L[i], thick: 5, width: 6, side: -1, material: c.mat("pawls") });
+      var Pv = this.pivot(i, o.phi), n = o.nose[i], tx = n[0] - Pv[0], ty = n[1] - Pv[1], ps = new T.Shape();
+      o.a0.push(Math.atan2(ty, tx));
+      [[tx, ty], [tx + .6, ty + 7], [0, -3], [0, 3], [tx - 4, ty + 12], [tx - 5.9, ty + 7]].forEach(function (q, k) { if (k) ps.lineTo(q[0], q[1]); else ps.moveTo(q[0], q[1]); });
+      ps.closePath();
+      var pg = new T.ExtrudeGeometry(ps, { depth: 5.2, bevelEnabled: false }); pg.translate(0, 0, -2.6);
+      var pw = new T.Group(); pw.add(new T.Mesh(pg, c.mat("pawls"))); pw.add(P.cylZ(5, 8, c.mat("pawls")));
       scene.add(pw); o.pawl.push(pw);
       pw.pin = P.at(P.cylZ(2.5, 8, c.mat("lever", "dark")), 0, 0, 16, scene);   // pin z 12..20
     }
@@ -117,7 +125,7 @@ M507.define({
     o.lever.rotation.z = o.phi;
     for (i = 0; i < 2; i++) {
       var P = this.pivot(i, o.phi);
-      o.pawl[i].position.set(P[0], P[1], 15); o.pawl[i].rotation.z = this.noseAng(i); o.pawl[i].pin.position.set(P[0], P[1], 16);
+      o.pawl[i].position.set(P[0], P[1], 15); o.pawl[i].rotation.z = this.noseAng(i) - o.a0[i]; o.pawl[i].pin.position.set(P[0], P[1], 16);
     }
     o.reel.rotation.z = -o.xbar / 35;
     var W = 398, S = W / 6;

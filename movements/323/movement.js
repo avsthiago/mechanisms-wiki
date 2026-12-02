@@ -7,7 +7,7 @@ M507.define({
     { key: "ruler", color: "#E8E2D0", name: "Ruler", note: "A broad flat board. The rod is held in frames at its ends, and its long edge guides the pencil." },
     { key: "wheels", color: "#5E7387", name: "Ridged wheels", note: "They sit in slots in the ruler and stick out a little underneath. The ridges grip the paper, so the wheels cannot slip sideways." },
     { key: "axle", color: "#D9B13B", name: "Rod", note: "Joins the two wheels so they always turn together and at the same speed." },
-    { key: "pencil", color: "#C2503F", name: "Pencil", note: "Draws along the top edge of the ruler. Watch the lines pile up." }
+    { key: "pencil", color: "#C2503F", name: "Pencil", note: "Draws along the back edge of the ruler, so the lines stay in view as it rolls on. Watch them pile up." }
   ],
   controls: [{ type: "range", id: "step", label: "Space between lines", min: 8, max: 24, step: 2, value: 16, unit: " mm", presets: [[8, "Close"], [16, "Medium"], [24, "Wide"]] }],
   speed: { min: 2, max: 16, value: 6, label: "Speed", unit: " cycles/min" },
@@ -52,11 +52,11 @@ M507.define({
     if (st !== o.st) { o.st = st; o.ph = 0; }
     o.ph += S.w * dt / (2 * Math.PI);
     var cy = P.ruleCycle(o.ph, o.N);
-    function edge(pos) { return { x0: -170, x1: 170, y: o.Y0 + pos * st + o.YW }; }
+    function edge(pos) { return { x0: -170, x1: 170, y: o.Y0 + pos * st - o.YW }; }   // the back edge: the ruler rolls away from the lines, so they stay in view
     var d = cy.pos * st;
     o.ruler.position.y = o.Y0 + d;
     o.wheels.forEach(function (w) { w.rotation.x = -d / o.R; });
-    P.ruleDraw({ n: o.N, cyc: cy, edge: edge, lines: o.lines, pen: o.pen, out: 1 });
+    P.ruleDraw({ n: o.N, cyc: cy, edge: edge, lines: o.lines, pen: o.pen, out: -1 });
     S.set("s", Math.round(d) + " mm");
     S.set("n", Math.min(o.N, cy.k < 0 ? cy.lines : cy.k + (cy.frac > .98 ? 1 : 0)) + " of " + o.N);
   }

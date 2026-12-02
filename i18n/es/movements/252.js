@@ -5,7 +5,7 @@ M507.tr(252, {
   parts: {
     frame: { name: "Armazón deslizante", note: "Un armazón en forma de triángulo con una ranura inclinada en cada brazo. Una varilla de abajo se desliza arriba y abajo en una guía." },
     guide: { name: "Ranura recta", note: "Una barra fija con una ranura horizontal. Los pasadores de los rodillos solo pueden deslizarse a lo largo de ella." },
-    roller: { name: "Rodillos", note: "Fíjate en estos dos. Cada uno tiene un pasador que atraviesa a la vez la ranura recta y la ranura inclinada." }
+    roller: { name: "Rodillos", note: "Fíjate en estos dos. Cada uno tiene un pasador que atraviesa a la vez la ranura recta y la ranura inclinada. El pasador se apoya en el fondo de la ranura recta, así que el rodillo rueda mientras se mueve." }
   },
   controls: { k: { label: "Inclinación de las ranuras", options: { a: "Poca", b: "Como en el dibujo", c: "Mucha" } } },
   speed: { label: "Carreras", unit: " por min" },

@@ -6,7 +6,7 @@ M507.tr(323, {
     ruler: { name: "Règle", note: "Une large planche plate. La tige est tenue dans des montures à ses bouts, et son long bord guide le crayon." },
     wheels: { name: "Roues striées", note: "Elles se logent dans des fentes de la règle et dépassent un peu en dessous. Les stries accrochent le papier, donc les roues ne peuvent pas glisser de côté." },
     axle: { name: "Tige", note: "Elle relie les deux roues pour qu’elles tournent toujours ensemble et à la même vitesse." },
-    pencil: { name: "Crayon", note: "Il trace le long du bord du haut de la règle. Regarde les lignes s’accumuler." }
+    pencil: { name: "Crayon", note: "Il trace le long du bord arrière de la règle, donc les lignes restent visibles pendant qu’elle roule. Regarde les lignes s’accumuler." }
   },
   controls: { step: { label: "Espace entre les lignes", presets: { "8": "Serré", "16": "Moyen", "24": "Large" } } },
   speed: { label: "Vitesse", unit: " cycles/min" },

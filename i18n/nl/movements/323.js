@@ -6,7 +6,7 @@ M507.tr(323, {
     ruler: { name: "Liniaal", note: "Een brede platte plank. De staaf zit in frames aan de uiteinden, en zijn lange rand leidt het potlood." },
     wheels: { name: "Wielen met groeven", note: "Ze zitten in sleuven in de liniaal en steken er onderaan een beetje uit. De groeven grijpen het papier, zodat de wielen niet opzij kunnen slippen." },
     axle: { name: "Staaf", note: "Verbindt de twee wielen zodat ze altijd samen en even snel draaien." },
-    pencil: { name: "Potlood", note: "Tekent langs de bovenrand van de liniaal. Kijk hoe de lijnen zich opstapelen." }
+    pencil: { name: "Potlood", note: "Tekent langs de achterrand van de liniaal, zodat de lijnen zichtbaar blijven terwijl hij verder rolt. Kijk hoe de lijnen zich opstapelen." }
   },
   controls: { step: { label: "Ruimte tussen de lijnen", presets: { "8": "Klein", "16": "Gemiddeld", "24": "Groot" } } },
   speed: { label: "Snelheid", unit: " cycli/min" },
