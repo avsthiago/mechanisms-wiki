@@ -5,7 +5,7 @@ M507.tr(252, {
   parts: {
     frame: { name: "Gleitender Rahmen", note: "Ein dreieckiger Rahmen mit einem schrägen Schlitz in jedem Arm. Eine Stange darunter gleitet in einer Führung auf und ab." },
     guide: { name: "Gerader Schlitz", note: "Ein fester Balken mit einem waagerechten Schlitz. Die Rollenstifte können nur darin entlanggleiten." },
-    roller: { name: "Rollen", note: "Achte auf diese zwei. Jede hat einen Stift, der zugleich durch den geraden Schlitz und den Schrägschlitz geht." }
+    roller: { name: "Rollen", note: "Achte auf diese zwei. Jede hat einen Stift, der zugleich durch den geraden Schlitz und den Schrägschlitz geht. Der Stift liegt unten im geraden Schlitz, deshalb rollt die Rolle, während sie sich bewegt." }
   },
   controls: { k: { label: "Neigung der Schlitze", options: { a: "Wenig", b: "Wie gezeichnet", c: "Viel" } } },
   speed: { label: "Hübe", unit: " pro Minute" },

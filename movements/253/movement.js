@@ -24,11 +24,11 @@ M507.define({
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, o = this.o = {
-      th: .62, w: 1.26, psi: 1.31, dpsi: 0, caught: -1,
-      RP: 68, L: 128, HW: 4, RS: 178, RD: 12, PSI_IN: 1.31, WN: 1.26, WC: 2.3, R: 205
+      th: .62, w: 1.26, psi: 1.5, dpsi: 0, caught: -1,
+      RP: 68, L: 140, HW: 4, RS: 178, RD: 12, PSI_IN: 1.5, WN: 1.26, WC: 2.3, R: 205
     };
     o.pivots = [92, 212, 332].map(function (d) { return d * Math.PI / 180; });
-    o.studs = [125, 0, 239].map(function (d) { return d * Math.PI / 180; });
+    o.studs = [120, 0, 240].map(function (d) { return d * Math.PI / 180; });
     // ---- frame plate (z -20 .. -10) with a bore for the shaft, and pegs z -10 .. 8 ----
     var sh = new T.Shape(); sh.absarc(0, 0, o.R, 0, 2 * Math.PI, false);
     var bore = new T.Path(); bore.absarc(0, 0, 8.5, 0, 2 * Math.PI, true); sh.holes.push(bore);
@@ -44,7 +44,9 @@ M507.define({
     P.at(P.box(5, 22, 1, c.mat("drum", "mark")), 0, 22, 70.4, o.drum);           // red stripe on the barrel's end face (z 70), z 69.9 .. 70.9
     // ---- hooks: arm along local +X from the pin, crook at the end bent towards +Y (the way the drum turns) ----
     var mh = c.mat("hooks"), L = o.L;
-    var barb = [[L - 4, 0], [L + 4, 0], [L + 4, 26], [L - 10, 32], [L - 4, 22]];
+    var BL = o.BL = 40;                                                             // barb length: deep enough for a whole peg (24 across) beside the arm
+    var barb = [[L - 4, 0], [L + 4, 0], [L + 4, BL], [L - 10, BL + 6], [L - 6, BL - 4]];   // the tip curls back over the peg
+    // a peg is never nearer the pin than RS - RP = 110, and the crook ends at L - 4, so L = 140 leaves room for the whole peg
     o.hooks = []; o.springs = []; o.anchor = [];
     function polar(r, a) { return [r * Math.cos(a), r * Math.sin(a)]; }
     function local(p0, ang, x, y) { var cs = Math.cos(ang), sn = Math.sin(ang); return [p0[0] + x * cs - y * sn, p0[1] + x * sn + y * cs]; }
@@ -74,7 +76,7 @@ M507.define({
     o.segs = function (k, psi) {                                                  // capsules [ax, ay, bx, by, radius] making up hook k
       var h = o.hooks[k], a = h.pa + psi, P0 = h.p0;
       function q(x, y) { return local(P0, a, x, y); }
-      var t = q(L, 0), b1 = q(L, 26), b2 = q(L - 7, 29);
+      var t = q(L, 0), b1 = q(L, o.BL), b2 = q(L - 8, o.BL + 3);
       return [[P0[0], P0[1], t[0], t[1], o.HW], [t[0], t[1], b1[0], b1[1], o.HW], [b1[0], b1[1], b2[0], b2[1], 3]];
     };
     o.gap = function (k, psi, th, j) {                                            // clearance between hook k and peg j (negative = overlap); side: +1 peg ahead of the arm
@@ -87,6 +89,11 @@ M507.define({
       var h = o.hooks[k], ang = h.pa + psi;
       side = (-(sx - h.p0[0]) * Math.sin(ang) + (sy - h.p0[1]) * Math.cos(ang)) > 0 ? 1 : -1;
       return { d: best, side: side };
+    };
+    o.inCrook = function (k, psi, th, j) {                                       // the peg sits inside the hook's crook: between the arm and the barb
+      var a = o.studs[j] - th, sx = o.RS * Math.cos(a) - o.hooks[k].p0[0], sy = o.RS * Math.sin(a) - o.hooks[k].p0[1], ang = o.hooks[k].pa + psi;
+      var x = sx * Math.cos(ang) + sy * Math.sin(ang), y = -sx * Math.sin(ang) + sy * Math.cos(ang);
+      return x < L - 4 - o.RD + 2 && y > 0 && y < o.BL;
     };
     o.touch = function (psi, th) {                                                // first hook and peg in contact, or null
       for (var k = 0; k < 3; k++) for (var j = 0; j < 3; j++) { var r = o.gap(k, psi, th, j); if (r.d < 0) return { k: k, j: j, side: r.side }; }
@@ -114,7 +121,11 @@ M507.define({
       var th = o.th + (o.caught >= 0 ? 0 : o.w * h);
       var hit = o.touch(psi, th);
       if (hit && (hit.side < 0 || o.caught >= 0)) { psi = o.psi; dpsi = 0; hit = o.touch(psi, th); }   // a peg behind the arm only holds it back; a caught hook stays put
-      if (hit && o.caught < 0) {                                                    // a peg ahead: find where it touched, and stop
+      if (hit && o.caught < 0 && !o.inCrook(hit.k, psi, th, hit.j)) {               // the peg met the outside of a hook: it knocks the hooks back in, and they slide past
+        for (var q = psi; q <= o.PSI_IN + 1e-6; q += .01) if (!o.touch(Math.min(q, o.PSI_IN), th)) { psi = Math.min(q, o.PSI_IN); break; }
+        dpsi = 0; hit = o.touch(psi, th);
+      }
+      if (hit && o.caught < 0) {                                                    // a peg in the crook: find where it touched, and stop
         var lo = o.th, hi = th;
         for (var k = 0; k < 20; k++) { var m = (lo + hi) / 2; if (o.touch(psi, m)) hi = m; else lo = m; }
         th = lo; o.caught = hit.k; o.cj = hit.j; o.w = 0; dpsi = 0;

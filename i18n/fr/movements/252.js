@@ -5,7 +5,7 @@ M507.tr(252, {
   parts: {
     frame: { name: "Cadre coulissant", note: "Un cadre en forme de triangle avec une fente inclinée dans chaque bras. Une tige en dessous coulisse de haut en bas dans un guide." },
     guide: { name: "Fente droite", note: "Une barre fixe avec une fente horizontale. Les chevilles des galets ne peuvent que glisser le long d’elle." },
-    roller: { name: "Galets", note: "Regarde ces deux-là. Chacun a une cheville qui traverse à la fois la fente droite et la fente inclinée." }
+    roller: { name: "Galets", note: "Regarde ces deux-là. Chacun a une cheville qui traverse à la fois la fente droite et la fente inclinée. La cheville repose au fond de la fente droite, donc le galet roule en se déplaçant." }
   },
   controls: { k: { label: "Inclinaison des fentes", options: { a: "Faible", b: "Comme sur le dessin", c: "Forte" } } },
   speed: { label: "Courses", unit: " par minute" },

@@ -6,7 +6,7 @@ M507.tr(323, {
     ruler: { name: "Régua", note: "Uma tábua larga e chata. O eixo fica preso em armações nas pontas, e a borda longa dela guia o lápis." },
     wheels: { name: "Rodas serrilhadas", note: "Ficam em aberturas na régua e saem um pouco por baixo. As serrilhas agarram o papel, então as rodas não escorregam para o lado." },
     axle: { name: "Eixo", note: "Liga as duas rodas, para que elas girem sempre juntas e com a mesma velocidade." },
-    pencil: { name: "Lápis", note: "Traça ao longo da borda de cima da régua. Observe as linhas se acumularem." }
+    pencil: { name: "Lápis", note: "Traça ao longo da borda de trás da régua, então as linhas ficam à vista enquanto ela rola. Observe as linhas se acumularem." }
   },
   controls: { step: { label: "Espaço entre as linhas", presets: { "8": "Pequeno", "16": "Médio", "24": "Grande" } } },
   speed: { label: "Velocidade", unit: " ciclos/min" },

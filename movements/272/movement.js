@@ -31,6 +31,7 @@ M507.define({
     o.disc = new T.Mesh(new T.BufferGeometry(), c.mat("cam")); o.disc.material.side = T.DoubleSide; o.disc.userData.live = true; o.spin.add(o.disc);
     o.line = P.at(P.rod(1.5, c.mat("cam", "mark")), 0, 0, 0, o.spin);                 // red line along the rim at phi = 0, set with the disc
     P.at(P.cylX(25, 30, c.mat("shaft")), 55, 0, 0, o.spin);                           // hub x 40..70 on the flat face
+    P.at(P.cylX(25, 30, c.mat("shaft")), o.XL0 - 14.5, 0, 0, o.spin);                 // hub x -77..-47 on the wavy face, 1 into its flat middle (x -48)
     P.at(P.cylX(10, 310, c.mat("shaft")), 15, 0, 0, o.spin);                          // shaft x -140..170, bearing face to bearing face
     P.at(P.box(30, 1, 6, c.mat("shaft", "mark")), 120, 10.5, 0, o.spin);              // red stripe on the shaft x 105..135, y 10..11 (off the shaft)
     // rod and its red end band
@@ -57,12 +58,14 @@ M507.define({
 
   // Rebuild the disc for wave depth A: wavy left face, sloping rim, flat right face, each with its own vertices so edges stay sharp.
   shape: function (A) {
-    var o = this.o, T = this.T, self = this, NA = 96, NR = 6, pos = [], idx = [], i, j;
+    var o = this.o, T = this.T, self = this, NA = 96, NR = 14, pos = [], idx = [], i, j;
     o.A = A;
     function v(x, r, p) { pos.push(x, r * Math.cos(p), r * Math.sin(p)); return pos.length / 3 - 1; }
     function rim(x) { return o.R1 + o.K * (o.XR - x); }
-    var start = 0;                                                                   // left face: rings from the centre out
-    for (i = 0; i <= NA; i++) { var p = i / NA * 2 * Math.PI, x = self.xl(p); for (j = 0; j <= NR; j++) v(x, rim(x) * j / NR, p); }
+    // left face: flat in the middle round the hub, the waves rising in from 55% of the radius and full from 85% out to the rim
+    function ramp(f) { var t = Math.max(0, Math.min(1, (f - .55) / .3)); return t * t * (3 - 2 * t); }
+    var start = 0;
+    for (i = 0; i <= NA; i++) { var p = i / NA * 2 * Math.PI, x = self.xl(p); for (j = 0; j <= NR; j++) { var f = j / NR; v(o.XL0 + (x - o.XL0) * ramp(f), rim(x) * f, p); } }
     for (i = 0; i < NA; i++) for (j = 0; j < NR; j++) { var a0 = start + i * (NR + 1) + j, b0 = a0 + NR + 1; idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); }
     start = pos.length / 3;                                                          // rim: left edge to right edge
     for (i = 0; i <= NA; i++) { var q = i / NA * 2 * Math.PI, xq = self.xl(q); v(xq, rim(xq), q); v(o.XR, o.R1, q); }

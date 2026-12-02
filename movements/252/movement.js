@@ -6,7 +6,7 @@ M507.define({
   parts: [
     { key: "frame", color: "#5E7387", name: "Sliding frame", note: "A triangle-shaped frame with a slanting slot in each arm. A rod below it slides up and down in a guide." },
     { key: "guide", color: "#4FA58A", name: "Straight slot", note: "A fixed bar with a level slot. The roller pins can only slide along it." },
-    { key: "roller", color: "#C8873A", name: "Rollers", note: "Watch these two. Each has a pin that goes through the straight slot and the slanting slot at once." }
+    { key: "roller", color: "#C8873A", name: "Rollers", note: "Watch these two. Each has a pin that goes through the straight slot and the slanting slot at once. The pin rests on the bottom of the straight slot, so the roller rolls as it moves." }
   ],
   controls: [{ id: "k", label: "Slots lean", value: "b", options: [["a", "A little"], ["b", "As drawn"], ["c", "A lot"]] }],
   speed: { min: 5, max: 60, value: 20, label: "Strokes", unit: " a min" },
@@ -69,6 +69,8 @@ M507.define({
     ["a", "b", "c"].forEach(function (q) { o.sets[q].visible = q === key; });
     var px = 60 - k * (h - o.H0);                          // half the roller spacing
     o.rollers[0].position.x = -px; o.rollers[1].position.x = px;
+    // each pin rests on the lower edge of the level slot and rolls along it: turn = distance moved / pin radius
+    o.rollers[0].rotation.z = px / 8; o.rollers[1].rotation.z = -px / 8;
     S.set("f", (o.H0 - h >= 0 ? "+" : "−") + Math.abs(o.H0 - h).toFixed(0) + " mm");
     S.set("g", (2 * px).toFixed(0) + " mm");
   }

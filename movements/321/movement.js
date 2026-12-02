@@ -25,7 +25,7 @@ M507.define({
 
   build: function (c) {
     var T = c.THREE, P = c.P, scene = c.scene, D = Math.PI / 180, k;
-    var o = this.o = { G: 0, d0: 52 * D, rb: 90.5, U: 240, aS: 85 * D, aS2: 207 * D, aR: -22 * D, rR: 164, aT: 41 * D, rT: 326, eps: .002, T3: T };
+    var o = this.o = { G: 0, d0: 52 * D, rb: 90.5, U: 240, aS: 85 * D, aS2: 207 * D, aR: -22 * D, rR: 164, aT: 41 * D, rT: 260, eps: .002, T3: T };
     // clock plate x -270..300, y -255..285, z -40..-30; the arbor and the long holding pawl's stud start on its front face z = -30
     P.at(P.box(570, 540, 10, c.fixed), 15, 15, -35, scene);
     // great wheel, in front of everything: toothed ring (inside 215) z 50..58 on three spokes and a hub that turns loose on the arbor
@@ -47,7 +47,7 @@ M507.define({
     }
     P.at(P.cylZ(4, 29, c.mat("big")), 165 * Math.cos(o.aS), 165 * Math.sin(o.aS), 18.5, o.L);   // spring's pin, z 4..33, on the ring's front face
     // short pawl on the big ratchet: hub z 4..15 sits on the ring's front face, body 5..14 in the small ratchet's plane
-    o.R = P.pawl({ length: 126, thick: 8, width: 7.4, side: 1, material: c.mat("clicks") });
+    o.R = P.pawl({ length: 64, thick: 8, width: 7.4, side: 1, material: c.mat("clicks") });
     P.at(o.R, o.rR * Math.cos(o.aR), o.rR * Math.sin(o.aR), 9.5, o.L);
     // barrel group: small ratchet z 6..14 (tips 128, roots 112), barrel 14..40, flange 40..43, arbor -30..66 (through the great wheel's hub), square 66..74
     o.B = P.at(new T.Group(), 0, 0, 0, scene);
@@ -56,10 +56,10 @@ M507.define({
     P.at(P.cylZ(97, 3, c.mat("barrel")), 0, 0, 41.5, o.B);
     P.at(P.cylZ(10, 96, c.mat("barrel", "dark")), 0, 0, 18, o.B);
     P.at(P.box(20, 20, 8, c.mat("barrel", "dark")), 0, 0, 70, o.B);
-    // long holding pawl from the frame: stud z -30..-4.3 at radius 326, hub z -4.3..4.3, body -3.3..3.3, inside the big ratchet (z -4..4) so no faces share a plane
+    // long holding pawl from the frame: stud z -30..-4.3 at radius 260 (pin and length chosen so the whole body stays clear of the teeth), hub z -4.3..4.3, body -3.3..3.3, inside the big ratchet (z -4..4) so no faces share a plane
     var tx = o.rT * Math.cos(o.aT), ty = o.rT * Math.sin(o.aT);
     P.at(P.cylZ(5, 25.7, c.fixed), tx, ty, -17.15, scene);
-    o.T = P.at(P.pawl({ length: 335, thick: 12, width: 6.6, side: -1, material: c.mat("clicks") }), tx, ty, 0, scene);
+    o.T = P.at(P.pawl({ length: 124, thick: 12, width: 6.6, side: -1, material: c.mat("clicks") }), tx, ty, 0, scene);
     // spring: a bent strip from its pin on the big ratchet to its pin on the great wheel, in the plane z 31, between the barrel's flange and the great wheel
     o.spring = P.at(P.mesh(new T.BufferGeometry(), c.mat("spring")), 0, 0, 0, scene); o.spring.userData.live = true;
     // cord (wound part on the barrel and the hanging part, at z 22) and the weight
@@ -80,12 +80,13 @@ M507.define({
     o.g.rotation.z = o.G; o.L.rotation.z = o.Lth; o.B.rotation.z = o.Bth;
     // short pawl, in the big ratchet's frame: its nose rides on the small ratchet
     var psi = o.Bth - o.Lth, r = o.rimR, an;
-    for (k = 0; k < 3; k++) { an = o.aR - o.R.reach(o.rR, r); r = o.Sr.rimAt(an - psi); }
+    // each catch drops as far as it can: the lowest nose radius where the nose is not inside a tooth
+    for (r = 115; r < 126; r += .02) { an = o.aR - o.R.reach(o.rR, r); if (o.Sr.rimAt(an - psi) <= r + 1e-6) break; }
     o.rimR = r; an = o.aR - o.R.reach(o.rR, r);
     o.R.rotation.z = Math.atan2(r * Math.sin(an) - o.rR * Math.sin(o.aR), r * Math.cos(an) - o.rR * Math.cos(o.aR));
     // long holding pawl: its nose rides on the big ratchet
     r = o.rimT;
-    for (k = 0; k < 3; k++) { an = o.aT + o.T.reach(o.rT, r); r = o.Lr.rimAt(an - o.Lth); }
+    for (r = 180; r < 194; r += .02) { an = o.aT + o.T.reach(o.rT, r); if (o.Lr.rimAt(an - o.Lth) <= r + 1e-6) break; }
     o.rimT = r; an = o.aT + o.T.reach(o.rT, r);
     o.T.rotation.z = Math.atan2(r * Math.sin(an) - o.rT * Math.sin(o.aT), r * Math.cos(an) - o.rT * Math.cos(o.aT));
     // spring from its pin on the big ratchet to its pin on the great wheel, bowing in towards the barrel
@@ -116,6 +117,7 @@ M507.define({
         var mv = Math.max(0, Math.min(budget, o.G + o.d0 - o.Lth));
         o.Lth += mv; o.Bth += mv;
       }
+      if (room - fast <= 1e-9) S.setControl("mode", "wind");               // the weight is down: the key winds it up again by itself
     } else {
       // the spring pulls the big ratchet back until a tooth rests on the long holding pawl; the key winds the barrel back
       var m = Math.floor((o.Lth - o.nT0 - o.eps) / o.stL + 1e-9), Lf = o.nT0 + o.eps + m * o.stL;
@@ -123,6 +125,7 @@ M507.define({
       o.Lth -= Math.min(fast, Math.max(0, o.Lth - Math.max(Lf, o.G)));   // a slack spring no longer pulls it back
       o.Bth -= Math.min(fast, Math.max(0, o.Bth - o.Btop));
       if (o.Bth - o.Lth > psiF) o.Bth = o.Lth + psiF;                     // the short pawl drags the barrel back with it
+      if (o.Bth - o.Btop < 1e-6 && S.playing) S.setControl("mode", "run");  // wound to the top: let it run again
     }
     this.place();
     if (dt > 0) S.set("g", (Math.round((o.G - G0) / dt * 300 / Math.PI) / 10) + " rpm");

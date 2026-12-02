@@ -6,7 +6,7 @@ M507.tr(323, {
     ruler: { name: "Lineal", note: "Ein breites, flaches Brett. Die Stange wird in Rahmen an seinen Enden gehalten, und seine lange Kante führt den Bleistift." },
     wheels: { name: "Geriffelte Räder", note: "Sie sitzen in Schlitzen im Lineal und ragen unten ein wenig heraus. Die Riffeln greifen ins Papier, darum können die Räder nicht seitlich rutschen." },
     axle: { name: "Stange", note: "Sie verbindet die beiden Räder, damit sie sich immer gemeinsam und gleich schnell drehen." },
-    pencil: { name: "Bleistift", note: "Er zeichnet an der Oberkante des Lineals entlang. Achte darauf, wie sich die Linien häufen." }
+    pencil: { name: "Bleistift", note: "Er zeichnet an der hinteren Kante des Lineals entlang, so bleiben die Linien sichtbar, während es weiterrollt. Achte darauf, wie sich die Linien häufen." }
   },
   controls: { step: { label: "Abstand zwischen den Linien", presets: { "8": "Eng", "16": "Mittel", "24": "Weit" } } },
   speed: { label: "Tempo", unit: " Zyklen/min" },

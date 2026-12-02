@@ -5,7 +5,7 @@ M507.tr(252, {
   parts: {
     frame: { name: "Armação deslizante", note: "Uma armação em forma de triângulo com uma fenda inclinada em cada braço. Uma haste embaixo dela desliza para cima e para baixo numa guia." },
     guide: { name: "Fenda reta", note: "Uma barra fixa com uma fenda na horizontal. Os pinos dos roletes só podem deslizar ao longo dela." },
-    roller: { name: "Roletes", note: "Observe estes dois. Cada um tem um pino que passa ao mesmo tempo pela fenda reta e pela fenda inclinada." }
+    roller: { name: "Roletes", note: "Observe estes dois. Cada um tem um pino que passa ao mesmo tempo pela fenda reta e pela fenda inclinada. O pino se apoia no fundo da fenda reta, então o rolete rola enquanto anda." }
   },
   controls: { k: { label: "Inclinação das fendas", options: { a: "Pouca", b: "Como no desenho", c: "Muita" } } },
   speed: { label: "Cursos", unit: " por min" },
